@@ -1,6 +1,6 @@
 ---
 title: "Meldingsutveksling i endring — arkitekturgrunnlag for felles meldingsutveksling på Peppol"
-versjon: 0.3 (disposisjon med utkast til tekst)
+versjon: 0.4 (disposisjon med utkast til tekst)
 dato: 2026-10-16
 forfattar: Rune Kjørlaug, Emning AS
 status: Arbeidsutkast — ikkje til distribusjon
@@ -50,6 +50,20 @@ Mulighetsstudien (2025) definerer meldingsutveksling som forsending der «det al
 - Meldingsutveksling treng **bevis for overlevering** (kven, kva, når) — kjem att i lag 2.
 - Meldingsutveksling treng **adressering til ein kapabilitet**, ikkje til ein person eller eit system.
 - Meldingsutveksling kan vere ein **dialog** før overleveringa (å finne rett mottakar) — kjem att i lag 3.
+
+### 1.4 Ønskte bruksmønster: meldinga ber ansvaret, ikkje nødvendigvis dataa
+Når meldingsutveksling er overlevering av ansvar, følgjer eit tilrådd mønster for store mengder data: **send ein referanse til dataa, ikkje dataa sjølve.** Meldinga ber stafettpinnen — kven som tek over, kva saka gjeld og kvar grunnlaget ligg. Store filer blir henta frå der dei ligg, når mottakaren treng dei.
+
+- **Dei fleste meldingar er små.** 94 % av DPO-meldingane er under 100 kB, og 89–94 % av DPV-meldingane er under 1 MB (Altinn 3, feb.–sep. 2026). Infrastrukturen bør dimensjonerast for det vanlege, ikkje for unntaket.
+- **Store filer er i praksis datadeling.** Røntgenbilete, kartdata, byggjesaksteikningar og videoopptak er data som blir gjort tilgjengelege — ikkje sjølve overleveringa. Mulighetsstudien opnar alt for dette: ei melding kan bestå av «kun metadata som refererer til dokument(er) lagret et annet sted».
+- **Det er mogleg å sende store filer** — Digdir sin test med strøymande Oxalis-NG klarte opptil 1 GB — men det flyttar kostnad og risiko (diskplass, tidsavbrot, krav til alle aksesspunkt) inn i eit nettverk som er laga for mange små overleveringar. Meldingsutveksling eignar seg dårleg for store filer. *(advisory)*
+- **Referansen må vere like trygg som meldinga.** Det krev:
+  - tilgangsstyring: berre mottakaren (eller den hen delegerer til) kan hente,
+  - integritet: ein hash av fila ligg i den signerte meldinga,
+  - levetid og arkiv: kor lenge fila er tilgjengeleg, og kven som har arkivansvaret (originalen blir hos avsendaren, jf. arkivlova),
+  - lagring i tråd med lag 3 dersom innhaldet er sensitivt (t.d. kryptert til mottakaren).
+
+Mønsteret gjer at stafettpinnen kan gå raskt og sikkert, medan tunge data går den vegen som passar for dei. **[Figur: melding med referanse + hash → mottakar hentar fil frå lager/teneste. Avklar rolla til Altinn Formidling, som mulighetsstudien føreslår å slå saman med Altinn Melding.]**
 
 **[Figur: stafettpinne over fire hjørne — C1 gir frå seg, C4 tek over, AP-ane ber pinnen.]**
 
@@ -219,7 +233,7 @@ Mulighetsstudien vurderer alternativ for *postkassene*. Her er alternativa for *
 | Autorisasjon | 0012/0017 | Løyvet høyrer til lag 3: verifiser hos hj.4; attestasjon på sikt | P1, P2, P3 |
 | Referanse-API | 0013 | Sjekk behovet; vurder å flytte eksisterande API til hj.2 | P5 |
 | PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
-| Store meldingar | ope #7 | Ta utgangspunkt i reelle bruksmønster; store filer høyrer ikkje heime i meldinga | P1 |
+| Store meldingar | ope #7 | Tilrådd mønster: referanse (med hash og tilgangsstyring) i meldinga, fila hentast frå lager. Dimensjoner nettverket for vanlege meldingar (sjå 1.4) | P1, P3 |
 
 ### 5.6 Vegkart
 **[Kort: no (lag 1, migrering) — neste (lag 2-bevis, profil for lag 3) — seinare (lommebok, forhandling). Kva Digdir kan forankre i digitaliseringsrundskrivet før EU-regelverket er på plass.]**
