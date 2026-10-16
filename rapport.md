@@ -1,6 +1,6 @@
 ---
 title: "Meldingsutveksling i endring — arkitekturgrunnlag for felles meldingsutveksling på Peppol"
-versjon: 0.1 (disposisjon med utkast til tekst)
+versjon: 0.2 (disposisjon med utkast til tekst)
 dato: 2026-10-16
 forfattar: Rune Kjørlaug, Emning AS
 status: Arbeidsutkast — ikkje til distribusjon
@@ -59,8 +59,11 @@ Mulighetsstudien (2025) definerer meldingsutveksling som forsending der «det al
 Produktgruppestrategien (vedteken 7.12.2023) og mulighetsstudien (januar–juli 2025) peikar begge på EU-initiativ, digitale lommebøker og nye utvekslingsmønster, men tek ikkje stilling til korleis dei påverkar arkitekturen. Studien seier sjølv: «Vi vet i dag for eksempel ikke hvordan innføringen av eIDAS 2.0 forordningen og Digital Lommebok vil kunne påvirke behov og muligheter». Denne delen tek opp tre trendar.
 
 ### 2.1 Kunstig intelligens og språkmodellar
+> [!note] Scenario, ikkje prognose
+> Del 2.1 skildrar moglege effektar. Dei er tekne med fordi dei påverkar kva arkitektur som er robust, ikkje fordi dei er sikre.
+
 **Effekt 1 — fagsystem kan lagast på ein ny måte.** Med agentisk koding kan nye fagsystem byggjast og endrast i eit tempo som ikkje var mogleg før. Domenekunnskap blir viktigare, utviklarkompetanse relativt mindre viktig. *(advisory)*
-- Det kan utfordre dagens forretningsmodell i sak/arkiv-marknaden: billeg hyllevare per etat/kommune, med inntening på tilpassingar og integrasjonar. *(advisory — scenario, ikkje prognose)*
+- *Scenario:* Det kan utfordre dagens forretningsmodell i sak/arkiv-marknaden: billeg hyllevare per etat/kommune, med inntening på tilpassingar og integrasjonar. *(advisory — scenario, ikkje prognose)*
 - **Konsekvens for meldingsutveksling:** når fleire og meir varierte fagsystem dukkar opp raskare, må grensesnittet mot infrastrukturen vere *stabilt, opent og enkelt*. Det talar for standardar (eDelivery) og mot særnorske integrasjonspunkt.
 
 **Effekt 2 — agentar kan forhandle.** Før kravde samhandling streng interoperabilitet avtalt på førehand: detaljerte metadata for ruting bak døra, eller streng kapabilitetsregistrering slik at avsendaren sender rett. KI-agentar kan i større grad avklare dette undervegs, inspirert av Model Context Protocol (MCP). *(advisory)*
@@ -76,17 +79,21 @@ eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (CO
 - **Signering og forsegling** som teneste.
 
 Konsekvensar for meldingsutveksling:
-- Autorisasjon kan uttrykkjast som attestasjon («approved supplier», autorisert tenesteleverandør) i staden for token frå ein nasjonal teneste. *(sjå 5.x om ADR 0012/0017)*
+- Autorisasjon kan uttrykkjast som attestasjon («approved supplier», autorisert tenesteleverandør) i staden for token frå ein nasjonal teneste. *(sjå 5.5 om ADR 0012/0017)*
 - Lommebøker kan bli endepunkt for sikker kommunikasjon — ein «reinkarnasjon av integrasjonspunktet». *(advisory)*
-- EBW-forslaget legg opp til ein kvalifisert kanal for elektronisk rekommandert levering (QERDS) mellom lommebøker og offentlege organ. **[stadfest artikkel og formulering i COM(2025) 838]**
+
+**EBW og «secure communication channel».** Forslaget til forordning om European Business Wallets (COM(2025) 838) gir kvar lommebok ein eigen sikker kommunikasjonskanal med digital adresse og eit felles europeisk katalog (European Digital Directory, art. 10). Juridisk er kanalen ei kvalifisert teneste for elektronisk rekommandert levering (QERDS): vedlegget, punkt 11 «Secure Legal Communication Channel», seier at kommisjonen skal «designate one qualified electronic registered delivery service that shall serve as the mandatory secure legal communication channel». Offentlege organ skal etter art. 16 kunne ta imot dokument og sende og motta varsel via lommebøker innan 24 månader etter at forordninga trer i kraft, med overgangsordning for sjølve kanalen til 36 månader.
+
+- **Tidslinja er lang og usikker:** forslaget er ikkje vedteke, finansieringsoversikta reknar med oppstart 2028–2029, og verken eIDAS 2, EBW eller ViDA er tekne inn i EØS-avtalen enno. Den juridiske tidslinja for Noreg er difor uklar.
+- **Lag 3 i denne rapporten er tenkt å liggje nær «secure communication channel», men i forkant av reguleringa.** Noreg kan byggje kapabiliteten no og tilpasse han når regelverket er klart (P4).
+- **Merk:** i forslaget dekkjer kanalen både bevis med rettsverknad (lag 2, QERDS) og sikker kommunikasjon mellom lommebøker (lag 3). Det støttar at laga må hengje saman — men det er ikkje gitt at forvaltningsmeldingar treng kvalifisert nivå. *(advisory)*
 
 ### 2.3 Internasjonalisering — digitale landegrenser blir bygde ned
 - EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden: Single Digital Gateway (forordning (EU) 2018/1724), Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EBW.
 - **Europeiske borgarar og verksemder kjem til Noreg med rettar knytte til identiteten og informasjonen sin.** Strategien har allereie «utenlandske personer med tilknytning til Norge» og «nordiske og europeiske virksomheter» som målgrupper — men løysingane er bygde for norske identifikatorar og norske tenester (KRR, Maskinporten, Altinn).
 - Norsk digitalisering har hittil vore god på særnorske problem. **Den neste endringsbølgja er å leggje til rette for data- og tillitsdeling på tvers av landegrenser — sikkert og tillitsvekkjande.** *(advisory)*
 - Peppol er alt eit globalt nettverk: 1029 medlemmer i 47 land, og 34 % av medlemmene utanfor Europa (OpenPeppol, mai 2026).
-
-**[EØS-status for EBW, IEA og ViDA må stadfestast før del 2 blir ferdig.]**
+- **EØS-status:** eIDAS 2, EBW og ViDA er ikkje tekne inn i EØS-avtalen enno. Noreg kan likevel førebu seg, og Digdir kan forankre retninga med eigne verkemiddel (digitaliseringsrundskrivet) før regelverket gjeld.
 
 ---
 
@@ -124,7 +131,7 @@ Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A). Utfallet treng ikk
 ### 4.1 Lag 1 — eDelivery: dør til dør
 - Mange-til-mange, oppslag via SML/SMP, PKI og avtaleverk. Peppol er implementasjonen.
 - **Teknisk sikkert:** signert og kryptert transport mellom aksesspunkt (AS4), sertifikat utferda under Peppol-PKI.
-- **Juridisk sikkert:** tenesteleverandøren er under **kontrakt med kunden sin** og under Peppol-avtaleverket. I tillegg gjeld generell regelverksutvikling for alle: eIDAS, GDPR og NIS2. ISO 27001 blir obligatorisk for Peppol-tenesteleverandørar frå 1.10.2027. **[stadfest]**
+- **Juridisk sikkert:** tenesteleverandøren er under **kontrakt med kunden sin** og under Peppol-avtaleverket. I tillegg gjeld generell regelverksutvikling for alle: eIDAS, GDPR og NIS2. ISO 27001 blir obligatorisk for Peppol-tenesteleverandørar frå 1.10.2027 — eit krav som følgjer med når ein vel Peppol.
 - **Aksesspunktet er ikkje utan ansvar.** Det kan regulerast med godkjenning/akkreditering av tenesteleverandørar og standardkontraktar — ikkje berre med teknologi.
 
 ### 4.2 Lag 2 — ERDS: bevis med rettsverknad
@@ -140,14 +147,17 @@ Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A). Utfallet treng ikk
 - **Dialog i staden for melding.** Moderne protokollar som IETF MLS (Messaging Layer Security, RFC 9420) og Wallet Messaging Protocol (WMP, uavhengig utkast) gjer det mogleg å føre ein sikker dialog — ikkje berre sende ei melding. WMP har utvidingar for ERDS-bevis og eDelivery/AS4. *(WMP er eit utkast, ikkje standard.)*
 
 ### 4.4 Ein idé: agentar som finn rett mottakar
-**Døme: bekymringsmelding i barnevernet.** Bekymringsmeldingar blir samla inn i ei nasjonal teneste hos Bufdir. **[stadfest namn og rolle]** Utfordringa er å finne *kva kontor eller saksbehandlar* i ein kommune som skal ha saka — utan at avsendaren må kjenne kommunen si interne organisering.
+*Hypotetisk døme — kan bytast ut.*
 
-1. Avsendaren sin agent og mottakaren sin agent opprettar ein sikker kanal.
-2. Agentane forhandlar med **reinska (sanitized) data** — t.d. kommune, sakstype, ev. bydel — aldri innhaldet i meldinga.
+**Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». Løysinga er utvikla av KS Digital på vegne av Bufdir. I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. For ein privatperson kan det vere ein barriere: hen veit ikkje alltid kva kommune, kva interkommunalt samarbeid eller kva kontor som har ansvaret. *(Bufdir.no; KS Digital-rolla og mottakarvalet: Rune, ikkje stadfesta skriftleg)*
+
+Ein mogleg framtidig flyt:
+1. Meldaren oppgir det hen veit (t.d. adresse eller skule). Agenten til tenesta opprettar ein sikker kanal mot agentar hos aktuelle mottakarar.
+2. Agentane forhandlar med **reinska data** — t.d. kommune og sakstype — aldri innhaldet i meldinga.
 3. Mottakaren sin agent svarar med eit konkret endepunkt og ein nøkkel.
-4. Meldinga blir send ende-til-ende-kryptert direkte til rett mottakar, med bevis for overlevering (lag 2).
+4. Meldinga blir send ende-til-ende-kryptert direkte til rett mottakar, med bevis for overlevering (lag 2) og kvittering til meldaren.
 
-Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsendaren treng ikkje vite noko om han. **[Avgrensing: ein idé til utprøving, ikkje ei tilråding. Krev juridisk vurdering av ansvar, logging og kva som er sensitive opplysningar i forhandlingssteget.]**
+Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsendaren treng ikkje kjenne korleis kommunen er organisert. Stafettpinnen kjem fram sjølv om løparen ikkje veit kven som står klar. **[Avgrensing: ein idé til utprøving, ikkje ei tilråding. Krev juridisk vurdering av ansvar ved feilruting, logging og kva som er sensitive opplysningar i forhandlingssteget.]**
 
 ### 4.5 Kven eig kva lag?
 | Lag | Kven eig | Kva Digdir kan gjere no |
@@ -168,7 +178,7 @@ Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), med
 - **Denne rapporten byggjer på begge og vurderer dei mot prinsippa (del 3) og trelagsmodellen (del 4).**
 
 ### 5.2 Kvifor Peppol — direkte argument
-- **Lag 1 finst og fungerer i skala:** 1195 verksemder i Peppol eGovernment, DPI over Peppol, Noreg nest største jurisdiksjon i nettverket (14,6 mill. dokument i april 2026). **[sjekk tal mot studien og SPCM]**
+- **Lag 1 finst og fungerer i skala:** 1195 verksemder er knytte til Peppol eGovernment, 795 av dei offentlege (2025); DPI går over Peppol og har 1009 offentlege avsendarverksemder (*Meldinger og muligheter*, tabell 2). Noreg er nest største jurisdiksjon i heile Peppol-nettverket (14,6 mill. mottekne dokument i april 2026, OpenPeppol).
 - **Open standard (eDelivery/AS4), fleire leverandørar, inga sentral hub** — P2, P4, P5.
 - **Grensekryssande frå dag éin** — svarer på del 2.3.
 - Noreg har forplikta seg til auka bruk av eDelivery (jf. studien).
@@ -176,10 +186,21 @@ Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), med
 ### 5.3 Kvifor Peppol — indirekte argument
 - Peppol krev **kapabilitetsadressering og laus kopling**; det tvingar fram gode val (P2, P3) som òg gjer det lettare å byte teknologi seinare.
 - Peppol sitt avtaleverk gir ein **modell for tillit mellom kommersielle aktørar** som eGovernment elles måtte byggje sjølv.
-- **Same arkitektur fungerer utan Peppol:** dersom prinsippa blir følgde, er valet reversibelt (P4). Det er eit argument *for* Peppol, ikkje mot — risikoen ved å velje det er avgrensa.
+- **Valet kan reverserast — og det gjer det tryggare.** Dersom prinsippa blir følgde (kapabilitetsadressering, laus kopling, ende-til-ende uavhengig av transport), kan transportlaget bytast utan at avsendarar og mottakarar må byggje om. Det er eit argument *for* Peppol, ikkje mot: risikoen ved å velje Peppol er avgrensa og kjend.
 
 ### 5.4 Alternativ som er vurderte
-**[Kort og ærleg: vidareføre integrasjonspunktet; Altinn som sentral formidlar; generisk eDelivery/AS4 utan Peppol; QERDS-/lommebokkanal; hybrid. Vurder mot P1–P6.]**
+Mulighetsstudien vurderer alternativ for *postkassene*. Her er alternativa for *transport og tillit* (lag 1–3). Vurderinga er førebels og skal fyllast ut med teamet.
+
+| Alternativ | Kort | Styrke | Svakheit | Prinsipp |
+|---|---|---|---|---|
+| A. Vidareføre eFormidling med integrasjonspunkt | Dagens modell | Kjend, fungerer, ende-til-ende mellom integrasjonspunkt | Særnorsk, Digdir eig all programvare, «ikke egnet for varig, tverrsektoriell meldingsutveksling» (studien) | Bryt P4, P5 |
+| B. Altinn som sentral formidlar for alle | Éin hub | Enkel styring, sterk kontroll | Sentral avhengnad, berre nasjonal, statsstøtte/anskaffing for kommunar | Bryt P2 (kopling til éin plattform), svak på 2.3 |
+| C. Generisk eDelivery/AS4 utan Peppol | Eige nasjonalt nettverk etter EU-standard | Full nasjonal kontroll | Må byggje PKI, avtaleverk og governance sjølv; ingen nettverkseffekt | Bryt P5 |
+| D. Peppol eGovernment (tilrådd) | Peppol for lag 1, profil for lag 2–3 | Finst, skalerer, grensekryssande, marknad av AP-ar | Avhengnad av OpenPeppol-governance; lag 2 manglar | Støttar P1–P5 |
+| E. Lommebok-/QERDS-kanal (EBW) | Vente på EU-kanalen | Rettsverknad, EU-brei | Ikkje vedteke, ikkje i EØS, tidleg 2028+ | P4 på sikt, ikkje no |
+| F. Hybrid D + E | Peppol no, lag 3 i retning EBW | Kombinerer det som finst med det som kjem | Krev disiplin på prinsippa | Støttar P1–P6 |
+
+**Framlegg:** D no, med F som retning. A og B er dei reelle nullalternativa; C har ingen fordel over D; E er for tidleg.
 
 ### 5.5 Konkrete tilrådingar per tema
 | Tema | ADR | Tilråding (kort) | Prinsipp |
@@ -206,7 +227,10 @@ Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), med
 
 **Rolleskilje.** Rådgjevaren arbeider òg i OpenPeppol. Rapporten er skriven innanfor rådgjevingsoppdraget. Forhold som krev endringar i Peppol, må takast vidare i OpenPeppol sine prosessar.
 
-**Bruk av KI-verktøy.** Arbeidet er støtta av KI-assistenten Hermes (Claude-modell frå Anthropic). Verktøyet er brukt til å strukturere kjeldemateriale i ein kunnskapsbase, samanlikne ADR-ar mot kjelder, lage utkast til presentasjonar og tekst, og finne inkonsistensar. Alle faglege vurderingar, tilrådingar og konklusjonar er rådgjevaren sine. Faktapåstandar er kontrollerte mot kjeldene; påstandar utan skriftleg kjelde er merkte. **[Skildr konkret døme på at kontrollen fanga feil — det styrkjer truverdet.]**
+**Bruk av KI-verktøy.** Arbeidet er støtta av KI-assistenten Hermes (Claude-modell frå Anthropic). Verktøyet er brukt til å strukturere kjeldemateriale i ein kunnskapsbase, samanlikne ADR-ar mot kjelder, lage utkast til presentasjonar og tekst, og finne inkonsistensar. Alle faglege vurderingar, tilrådingar og konklusjonar er rådgjevaren sine. Faktapåstandar er kontrollerte mot kjeldene; påstandar utan skriftleg kjelde er merkte. Døme på at kontrollen fanga feil undervegs:
+- KI-assistenten skreiv at Peppol Payment «fjernet sitt API i 2021». Kontroll mot kjelda viste at endringsloggen berre fjerna *omtalen* av SREST frå rulebooken, og at Digdir sitt eige utkast seier API-et er i bruk. Påstanden vart stroken.
+- KI-assistenten skreiv først at Bits slår saman CertPub Locator og Publisher. Brevet frå Bits (10.09.2026) viste at Locator blir vidareført, og at ein Bits-Publisher kjem *i tillegg*. Teksten vart retta.
+- Tal frå OpenPeppol sin statistikk vart transkriberte frå bilete; ein tabell i kjelda viste seg å vere duplisert, og berre den rette vart brukt.
 
 ## Vedlegg B — ADR × prinsipp-matrise
 **[Fyllast ut saman med teamet.]**
