@@ -1,6 +1,6 @@
 ---
 title: "Meldingsutveksling i endring — arkitekturgrunnlag for felles meldingsutveksling på Peppol"
-versjon: 0.2 (disposisjon med utkast til tekst)
+versjon: 0.3 (disposisjon med utkast til tekst)
 dato: 2026-10-16
 forfattar: Rune Kjørlaug, Emning AS
 status: Arbeidsutkast — ikkje til distribusjon
@@ -86,7 +86,7 @@ Konsekvensar for meldingsutveksling:
 
 - **Tidslinja er lang og usikker:** forslaget er ikkje vedteke, finansieringsoversikta reknar med oppstart 2028–2029, og verken eIDAS 2, EBW eller ViDA er tekne inn i EØS-avtalen enno. Den juridiske tidslinja for Noreg er difor uklar.
 - **Lag 3 i denne rapporten er tenkt å liggje nær «secure communication channel», men i forkant av reguleringa.** Noreg kan byggje kapabiliteten no og tilpasse han når regelverket er klart (P4).
-- **Merk:** i forslaget dekkjer kanalen både bevis med rettsverknad (lag 2, QERDS) og sikker kommunikasjon mellom lommebøker (lag 3). Det støttar at laga må hengje saman — men det er ikkje gitt at forvaltningsmeldingar treng kvalifisert nivå. *(advisory)*
+- **Merk:** i forslaget dekkjer kanalen både bevis med rettsverknad (QERDS) og sikker kommunikasjon mellom lommebøker. Denne rapporten skil bevisst: lag 2 er **ikkje-kvalifisert ERDS**, og kvalifisering blir først aktuelt når regelverket krev det (sjå 4.2).
 
 ### 2.3 Internasjonalisering — digitale landegrenser blir bygde ned
 - EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden: Single Digital Gateway (forordning (EU) 2018/1724), Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EBW.
@@ -135,7 +135,13 @@ Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A). Utfallet treng ikk
 - **Aksesspunktet er ikkje utan ansvar.** Det kan regulerast med godkjenning/akkreditering av tenesteleverandørar og standardkontraktar — ikkje berre med teknologi.
 
 ### 4.2 Lag 2 — ERDS: bevis med rettsverknad
-- Elektronisk rekommandert levering gir **bevis for sending og mottak** med juridisk verknad, og kvalifisert variant (QERDS) med presumsjon etter eIDAS.
+- Elektronisk rekommandert levering (ERDS) gir **bevis for sending og mottak**: kven sende, kven tok imot, kva og når.
+- **Lag 2 er ikkje-kvalifisert ERDS — ikkje QERDS.** Valet er bevisst:
+  - *Kostnad:* kvalifisering krev samsvarsvurdering, tilsyn og oppføring på tillitslista. Det er dyrt for tenesteleverandørane og dermed for brukarane.
+  - *Marknad:* det finst, så vidt vi kjenner til, ingen kvalifiserte tilbydarar av ERDS (QERDSP) i Noreg. Til samanlikning har Noreg rundt 60 OpenPeppol-medlemmer, dei fleste tenesteleverandørar. **[stadfest mot tillitslista til Nkom og talet på norske Peppol-tenesteleverandørar]**
+  - *Effekt:* ERDS kombinert med sterk digital identitet (EUBW-identitet og attestasjonar) gir truleg mykje av den same tilliten som kvalifisering — utan kostnaden. *(advisory)*
+  - *Regelverk:* eIDAS 2 gjeld ikkje i Noreg enno. eIDAS-forordninga frå 2014 er gjennomført i norsk rett, og ho seier at bevis frå ei ikkje-kvalifisert ERDS ikkje skal avvisast som prov berre fordi det er elektronisk eller ikkje kvalifisert (art. 43 nr. 1). Kvalifisert nivå gir i tillegg presumsjon for integritet, sending og mottak (art. 43 nr. 2). **[stadfest norsk gjennomføring og ordlyd]**
+- **Prinsipp: ikkje gå i retning QERDS før ein må.** Arkitekturen skal gjere det mogleg å løfte lag 2 til kvalifisert nivå seinare (P4), men kvalifisering blir først aktuelt når regelverk (t.d. EBW-kanalen) krev det.
 - Svarer direkte på stafettpinnen: *når* og *til kven* ansvaret vart overlevert.
 - Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. **[vis gapanalysen kort, utan intern OpenPeppol-detalj]**
 - Utkastet til Digdir har «to og eit halvt lag»: lag 2 manglar som eige lag.
@@ -163,7 +169,7 @@ Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsen
 | Lag | Kven eig | Kva Digdir kan gjere no |
 |---|---|---|
 | 1 | OpenPeppol (globalt), DFØ (nasjonalt), Digdir (eGovernment-domenet) | Bruke dei lovlege dørene: domenekrav, PASR, lokale utvidingar |
-| 2 | eIDAS/QTSP-regimet + Peppol (gap) | Definere kva bevis forvaltninga treng; følgje ERDS-arbeidet |
+| 2 | Peppol (ERDS-profil) og eIDAS — kvalifisert nivå først når det krevst | Definere kva bevis forvaltninga treng; krevje ikkje-kvalifisert ERDS; følgje ERDS-arbeidet |
 | 3 | Partane og plattformene | Profil for ende-til-ende, nøkkeldistribusjon, attestasjonar |
 
 Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), medan lag 1 og 2 må løysast av Peppol som heilskap.
@@ -196,8 +202,8 @@ Mulighetsstudien vurderer alternativ for *postkassene*. Her er alternativa for *
 | A. Vidareføre eFormidling med integrasjonspunkt | Dagens modell | Kjend, fungerer, ende-til-ende mellom integrasjonspunkt | Særnorsk, Digdir eig all programvare, «ikke egnet for varig, tverrsektoriell meldingsutveksling» (studien) | Bryt P4, P5 |
 | B. Altinn som sentral formidlar for alle | Éin hub | Enkel styring, sterk kontroll | Sentral avhengnad, berre nasjonal, statsstøtte/anskaffing for kommunar | Bryt P2 (kopling til éin plattform), svak på 2.3 |
 | C. Generisk eDelivery/AS4 utan Peppol | Eige nasjonalt nettverk etter EU-standard | Full nasjonal kontroll | Må byggje PKI, avtaleverk og governance sjølv; ingen nettverkseffekt | Bryt P5 |
-| D. Peppol eGovernment (tilrådd) | Peppol for lag 1, profil for lag 2–3 | Finst, skalerer, grensekryssande, marknad av AP-ar | Avhengnad av OpenPeppol-governance; lag 2 manglar | Støttar P1–P5 |
-| E. Lommebok-/QERDS-kanal (EBW) | Vente på EU-kanalen | Rettsverknad, EU-brei | Ikkje vedteke, ikkje i EØS, tidleg 2028+ | P4 på sikt, ikkje no |
+| D. Peppol eGovernment (tilrådd) | Peppol for lag 1, ikkje-kvalifisert ERDS for lag 2, profil for lag 3 | Finst, skalerer, grensekryssande, marknad med rundt 60 norske aktørar | Avhengnad av OpenPeppol-governance; lag 2 manglar i dag | Støttar P1–P5 |
+| E. Lommebok-/QERDS-kanal (EBW) | Vente på EU-kanalen | Rettsverknad, EU-brei | Ikkje vedteke, ikkje i EØS, tidleg 2028+; krev QERDS, som ingen tilbyr i Noreg i dag | P4 på sikt, ikkje no |
 | F. Hybrid D + E | Peppol no, lag 3 i retning EBW | Kombinerer det som finst med det som kjem | Krev disiplin på prinsippa | Støttar P1–P6 |
 
 **Framlegg:** D no, med F som retning. A og B er dei reelle nullalternativa; C har ingen fordel over D; E er for tidleg.
