@@ -1,0 +1,91 @@
+## Vedlegg D — Bruk av KI i arbeidet med rapporten
+
+Dette vedlegget handlar om openheit. Det forklarer korleis rapporten er laga, og kva omgrep og idear som kjem frå Rune Kjørlaug, frå Digdir-teamet og andre bidragsytarar, frå eksterne kjelder eller frå KI-assistenten. Vedlegget skildrar rapporten slik han står i **utkast v0.4 (16. oktober 2026)** og blir oppdatert fortløpande. Alle endringar i rapporten og i vedlegget blir sporte i git (sjå D.1).
+
+### D.1 Arbeidsprosess
+
+**Verktøy og modell.** KI-assistenten er Claude, ein stor språkmodell frå Anthropic, brukt gjennom skrivebordsappen Hermes. Rapportutkasta (v0.1–v0.4) er laga og reviderte med Claude Opus 5.5 (modellidentifikator `claude-opus-5-5`). Hermes fører logg over sesjonane. **[Rune: stadfest modellfamilien for heile perioden frå 5.10.2026 mot sesjonsloggen.]**
+
+**Steg 1: Kunnskapsbase (5. oktober 2026).** Rune gav oppdraget og peika på Digdir sitt arbeidsutkast *eFormidling til Peppol* og samarbeid.digdir.no. KI-en henta og konverterte utkastet og dei tilhøyrande repoa, og bygde ein kunnskapsbase på nynorsk i Obsidian (kjelder, omgrep, ADR-register, analysar). Rune styrte fokuset og retta utkast: m.a. at DPE (eInnsyn) er utanfor scope, at oppdraget handlar om ein veg vidare og ikkje om å finne feil, og at det alltid skal stå «IETF MLS» eller «Peppol MLS». Rune la fram **trelagsmodellen** som målbilete.
+
+**Steg 2: Presentasjonar og ADR-kommentarar (6.–13. oktober 2026).** KI-en laga utkast til oppstartsdeck og kunnskapsdeck frå Rune sine eigne presentasjonar (arkitekturstyring, ViDA, BIS-kurs, WE BUILD). Rune kommenterte ADR-ane éin for éin. Kvar kommentar er Rune sin idé; KI-en henta kjelder (Bits-brevet om CertPub, CertPub-spesifikasjonane, Peppol Payment Rulebook, Peppol-kodelister, WMP-spesifikasjonane, EUR-Lex), samanlikna dei med ADR-ane og skreiv analysesider. Kommentarane vart sende til teamet i ein e-post som Rune skreiv om sjølv.
+
+**Steg 3: Nytt utkast frå Digdir (8. oktober 2026).** KI-en henta utkastet på nytt, arkiverte førre versjon og laga ei oversikt over endringane (ADR 0014–0018). Rune supplerte med vurderingar (KRR som kopling til postkasseleverandøren, kvantesikring per lag, store meldingar).
+
+**Steg 4: Sesjonar og diskusjonar (12.–16. oktober 2026).** Oppstartsmøte 12.10 og tre doble sesjonar med Digdir-teamet. Rune delte ein Slack-diskusjon med Randi Eggum (Digdir) om ADR 0004, der han formulerte prinsippa P1–P4. KI-en sette opp prinsippa mot Peppol-, Digdir- og EIF-prinsipp og laga tavleslidar.
+
+**Steg 5: Rapporten (16. oktober 2026).** Rune og Digdir-teamet vart samde om fem delar og vedlegg. Rune gav innhaldet i kvar del (sjå D.2). KI-en las produktgruppestrategien (2023) og mulighetsstudien *Meldinger og muligheter* (2025), henta EBW-forslaget (COM(2025) 838), og skreiv utkast v0.1. Rune las og gav merknader; KI-en innarbeidde dei i v0.2–v0.4. Frå v0.4 går arbeidet føre seg i markdown under versjonskontroll (git). KI-ens endringar blir lagde inn som eigne commits med forfattarnamnet «Hermes (KI-utkast for Rune Kjørlaug)».
+
+**Kvalitetskontroll og avgrensingar.**
+- Kunnskapsbasen merkjer opphav med tre verdiar: *anchored* (kjelde), *digdir-draft* (Digdir sitt utkast) og *advisory* (rådgjevarvurdering). Opplysningar frå Rune utan skriftleg kjelde er merkte «ikkje stadfesta skriftleg».
+- I rapporten er rådgjevarvurderingar merkte *(advisory)*, og fakta som må sjekkast, er merkte **[stadfest]**.
+- Sitat står ordrett og på originalspråket.
+- KI-en kan lese kjelder feil eller trekkje for sterke konklusjonar. Døme på feil som vart fanga:
+  - KI-en skreiv at Peppol Payment «fjernet sitt API i 2021». Kontroll mot kjelda viste at endringsloggen berre fjerna *omtalen* av SREST frå rulebooken, og at Digdir sitt eige utkast seier at API-et er i bruk. Påstanden vart stroken.
+  - KI-en skreiv først at Bits slår saman CertPub Locator og Publisher. Brevet frå Bits (10.09.2026) viste at Locator blir vidareført, og at ein Bits-Publisher kjem *i tillegg*.
+  - KI-en kalla ADR 0017 sitt nye alternativ «E», sjølv om ADR-en alt hadde eit alternativ E. Retta til F.
+  - KI-en framstilte QERDS som lag 2. Rune retta: lag 2 er bevisst ikkje-kvalifisert ERDS.
+  - OpenPeppol-statistikk vart transkribert frå bilete; ein tabell i kjelda var duplisert, og berre den rette vart brukt.
+- Ansvaret for innhaldet ligg hos forfattaren.
+
+### D.2 Logg over nøkkelomgrep og opphav
+
+Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namngitt person der; **Kjelde** = eksternt dokument; **KI** = føreslått eller utforma av KI-assistenten. Der KI-en har lagt til grunngjeving eller kjelder til ein idé frå andre, står begge. Kvar rad bør stadfestast av eigaren.
+
+| Omgrep eller idé | Opphav | Merknad | Del |
+|---|---|---|---|
+| Fem delar + vedlegg som grovstruktur | RK og Digdir | Avtalt i sesjonane, oktober 2026 | Heile |
+| Meldingsutveksling som overlevering av ansvar for neste steg («stafettpinnen») | RK | Ordbiletet og koplinga til bevis (lag 2) og adressering til kapabilitet utforma av KI | 1.1, 1.3 |
+| Skilje mellom meldingsutveksling, datadeling og informasjonsforvaltning | RK | Tabellen av KI; forankra i definisjonen i *Meldinger og muligheter* | 1.2 |
+| Ønskt bruksmønster: referer til store filer i staden for å overføre dei | RK | Krava til referansen (tilgangsstyring, hash i signert melding, levetid/arkiv, kryptering) føreslått av KI; volumtal frå Digdir-utkastet | 1.4, 5.5 |
+| Store meldingar: ta utgangspunkt i reelle bruksmønster; meldingsutveksling eignar seg dårleg for store filer | RK | Testresultatet (Oxalis-NG, 1 GB) frå Digdir-utkastet | 1.4 |
+| KI som trend: agentisk koding, domenekunnskap viktigare enn utviklarkompetanse, press på forretningsmodellen i sak/arkiv | RK | Merkt som scenario etter framlegg frå KI | 2.1 |
+| KI-agentar som forhandlar over sikre liner med reinska data (MCP-inspirert) i staden for streng metadata og kapabilitetsregistrering | RK | | 2.1, 4.4 |
+| Tillitstenester blir allemannseige: identitet, attestasjonar (fakta og mandat), signering/forsegling | RK | | 2.2 |
+| EBW «secure communication channel» er juridisk ei QERDS utpeika av kommisjonen; art. 10 og 16; oppstart 2028–2029 | Kjelde (COM(2025) 838) | Funne og sitert av KI | 2.2 |
+| Lag 3 ligg nær «secure communication channel», men i forkant av reguleringa | RK | | 2.2, 4.3 |
+| Lommebok som «reinkarnasjonen av integrasjonspunktet» | RK | Frå Slack-diskusjonen med Randi Eggum | 2.2 |
+| Internasjonalisering som den neste endringsbølgja; europeiske borgarar kjem med rettar | RK | | 2.3 |
+| Ingen av eIDAS 2, EBW eller ViDA er tekne inn i EØS | RK | | 2.2, 2.3 |
+| Peppol-tal (1029 medlemmer, 47 land, 34 % utanfor Europa, Noreg nest største jurisdiksjon) | Kjelde (OpenPeppol SPCM 9.6.2026) | Transkribert av KI | 2.3, 5.2 |
+| Prinsipp i staden for berre løysingsval; prinsipp frå Peppol architecture governance brukte på ADR-ane | RK | | 3 |
+| Tre sett prinsipp (EIF, Digdir, Peppol) | KI | Framlegg i kunnskapsdecket; Digdir sine prinsipp henta frå digdir.no | 3.1 |
+| Skilje mellom mulighetsstudien sine kriterium (portefølje) og prinsipp (arkitektur) | KI | | 3 |
+| P1 Tre lag, stram til per lag · P2 Lausast mogleg kopling · P3 Kompleksitet nær kjelda · P4 Hald dører opne | RK | Frå Slack 13.10; koplinga til Peppol-, Digdir- og EIF-prinsipp av KI | 3.2 |
+| P5 Gjenbruk det som finst · P6 Tillit må vere eksplisitt | KI | P6 byggjer på RK: «ingen automatikk i at ein kan stole meir på ei offentleg plattform enn ei privat» | 3.2 |
+| Tese: kostnaden stig kraftig for kvart lag fordi laga gir tettare kopling | RK | Merkt som tese | 3.3 |
+| Trelagsmodellen: eDelivery, ERDS, ende-til-ende | RK | | 4 |
+| Lag 1 er teknisk og juridisk sikkert: tenesteleverandøren under kontrakt; eIDAS, GDPR og NIS2 gjeld alle | RK | | 4.1 |
+| Aksesspunktet er ikkje utan ansvar; godkjenning og standardkontraktar som alternativ til teknologi | RK | | 4.1 |
+| ISO 27001-kravet frå 1.10.2027 følgjer med valet av Peppol | RK | | 4.1 |
+| Lag 2 er ikkje-kvalifisert ERDS; ikkje mot QERDS før ein må; ERDS + EUBW-identitet gir truleg same effekt | RK | | 4.2 |
+| Ingen QERDSP i Noreg; rundt 60 Peppol-tenesteleverandørar | RK | Merkt «stadfest» | 4.2 |
+| eIDAS (2014) art. 43 gir ikkje-kvalifisert ERDS rettsverknad | KI | Ikkje kontrollert mot norsk gjennomføring | 4.2 |
+| Digdir-utkastet har «to og eit halvt lag»; lag 2 manglar | KI | Observasjon i kunnskapsbasen; RK slutta seg til | 4.2 |
+| Prisen for ekte ende-til-ende: kapabiliteten må finnast hos både avsendar og mottakar; òg innhald og pakking; aksesspunktet blir rein transport | RK | | 4.3 |
+| Sei alltid kvar ende-til-ende sluttar | RK og KI | Presisering frå RK; liste over endepunkt av KI | 4.3 |
+| Dialog i staden for melding med IETF MLS og WMP | RK | WMP-utvidingane (ERDS, eDelivery) funne av KI | 4.3 |
+| Barnevernsdømet: meldar må i dag velje mottakar; agentar finn rett kontor | RK | Hypotetisk; KS Digital for Bufdir oppgitt av RK; Bufdir-sitat henta av KI | 4.4 |
+| Kvantesikring: lag 3 kan Digdir løyse (ADR 0016); lag 1–2 må Peppol løyse | RK | | 4.5 |
+| Peppol argumentert både direkte og indirekte | RK | | 5.2, 5.3 |
+| Valet kan reverserast, og det gjer Peppol til eit tryggare val | KI | RK slutta seg til | 5.3 |
+| Eige kapittel om alternativ; tabell A–F | KI | RK slutta seg til | 5.4 |
+| CertPub blir vidareført av Bits; same oppslag uansett mottakar; ein generasjon nyare enn Virksert | RK | Bits-brevet og spesifikasjonane henta av KI | 5.5 |
+| Hentemelding og mellombels nøkkel i Altinn (ADR 0004) | RK | Variantane E/F utforma av KI | 5.5 |
+| ADR 0004: alternativ D er godt nok no; skriv at ende-til-ende sluttar i plattforma; aktivt val vs. default | RK og Digdir (Randi Eggum) | Slack 13.10 | 5.5 |
+| Lærdom frå Peppol Payment: minimalt signert hovud, resten kryptert til hj. 4 (ADR 0005/0007) | RK (spørsmål), KI (analyse) | Frå Payment Rulebook | 5.5 |
+| Adressering: kapabilitet, styrte roller, underining, tredje ledd i ISO 6523 (ADR 0006) | RK | Kodelista og døma frå FI/DE/FR kontrollerte av KI | 5.5 |
+| Forhandling (WMP) publisert i SMP | RK | Vegane A–D utforma av KI | 5.5 |
+| Taushetsbelagt som eigen kapabilitet med plikter, inkl. varsling (ADR 0010/0011) | RK | | 5.5 |
+| Autorisasjon av avsendaren høyrer til lag 3; same mønster som «approved supplier» i EUBW (ADR 0012/0017) | RK | Vurderinga mot prinsippa og alternativ F av KI | 5.5 |
+| DPoP er kanaltryggleik; signaturen gir «proof of possession» på meldingsnivå | RK (spørsmål), KI (analyse) | NHN som drivar: RK | 5.5 |
+| Flytte eFormidling 2-API-et til hj. 2 i staden for nytt (ADR 0013); sjekk behovet | RK | | 5.5 |
+| KRR som kopling mellom innbyggjar og postkasseleverandør, som er hj. 4 (ADR 0014/0015) | RK | | 5.5 |
+| Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
+| Openheit om KI, med logg over opphav som blir halden oppdatert | RK | Mønster frå eit anna dokument av RK; vedlegget utforma av KI | Vedlegg D |
+
+### D.3 Endringslogg for vedlegget
+
+| Dato | Versjon | Endring |
+|---|---|---|
+| 16.10.2026 | v0.4 | Vedlegget oppretta: arbeidsprosess (D.1) og logg over opphav (D.2), 49 rader. KI-avsnittet i vedlegg A er flytta hit. Rapporten er lagd under git. |

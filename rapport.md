@@ -1,6 +1,6 @@
 ---
 title: "Meldingsutveksling i endring — arkitekturgrunnlag for felles meldingsutveksling på Peppol"
-versjon: 0.4 (disposisjon med utkast til tekst)
+versjon: 0.4 (git) (disposisjon med utkast til tekst)
 dato: 2026-10-16
 forfattar: Rune Kjørlaug, Emning AS
 status: Arbeidsutkast — ikkje til distribusjon
@@ -247,13 +247,13 @@ Mulighetsstudien vurderer alternativ for *postkassene*. Her er alternativa for *
 
 **Rolleskilje.** Rådgjevaren arbeider òg i OpenPeppol. Rapporten er skriven innanfor rådgjevingsoppdraget. Forhold som krev endringar i Peppol, må takast vidare i OpenPeppol sine prosessar.
 
-**Bruk av KI-verktøy.** Arbeidet er støtta av KI-assistenten Hermes (Claude-modell frå Anthropic). Verktøyet er brukt til å strukturere kjeldemateriale i ein kunnskapsbase, samanlikne ADR-ar mot kjelder, lage utkast til presentasjonar og tekst, og finne inkonsistensar. Alle faglege vurderingar, tilrådingar og konklusjonar er rådgjevaren sine. Faktapåstandar er kontrollerte mot kjeldene; påstandar utan skriftleg kjelde er merkte. Døme på at kontrollen fanga feil undervegs:
-- KI-assistenten skreiv at Peppol Payment «fjernet sitt API i 2021». Kontroll mot kjelda viste at endringsloggen berre fjerna *omtalen* av SREST frå rulebooken, og at Digdir sitt eige utkast seier API-et er i bruk. Påstanden vart stroken.
-- KI-assistenten skreiv først at Bits slår saman CertPub Locator og Publisher. Brevet frå Bits (10.09.2026) viste at Locator blir vidareført, og at ein Bits-Publisher kjem *i tillegg*. Teksten vart retta.
-- Tal frå OpenPeppol sin statistikk vart transkriberte frå bilete; ein tabell i kjelda viste seg å vere duplisert, og berre den rette vart brukt.
+**Bruk av KI-verktøy.** Arbeidet er støtta av KI-assistenten Hermes (Claude, Anthropic). Arbeidsprosessen, kontrollane og opphavet til nøkkelomgrepa er skildra i vedlegg D.
 
 ## Vedlegg B — ADR × prinsipp-matrise
 **[Fyllast ut saman med teamet.]**
 
 ## Vedlegg C — Ordliste
 eDelivery, ERDS/QERDS, EUBW/EBW, attestasjon, kapabilitet, hjørne 1–4, IETF MLS, Peppol MLS, SMP/SML, WMP, …
+
+## Vedlegg D — Bruk av KI
+Sjå [vedlegg-d-bruk-av-ki.md](vedlegg-d-bruk-av-ki.md).
