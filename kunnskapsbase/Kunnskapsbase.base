@@ -1,0 +1,68 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("kunnskapsbase")
+views:
+  - type: table
+    name: Alle sider
+    filters:
+      and:
+        - '!file.inFolder("kunnskapsbase/raw")'
+    order:
+      - file.name
+      - type
+      - provenance
+      - confidence
+      - updated
+      - tags
+  - type: table
+    name: Publisert (anchored — kan siterast som fakta)
+    filters:
+      and:
+        - provenance == "anchored"
+    order:
+      - file.name
+      - type
+      - updated
+  - type: table
+    name: Digdir-utkast (forslag, ikkje vedteke)
+    filters:
+      and:
+        - provenance == "digdir-draft"
+    order:
+      - file.name
+      - type
+      - confidence
+      - updated
+  - type: table
+    name: Rådgjevar (advisory — ikkje Digdir-posisjon)
+    filters:
+      and:
+        - provenance == "advisory"
+    order:
+      - file.name
+      - type
+      - confidence
+      - updated
+  - type: table
+    name: Til gjennomgang (contested / låg tiltru)
+    filters:
+      or:
+        - contested == true
+        - confidence == "low"
+        - confidence == "medium"
+    order:
+      - file.name
+      - provenance
+      - confidence
+      - contested
+  - type: table
+    name: Kjelder i raw
+    filters:
+      and:
+        - file.inFolder("kunnskapsbase/raw")
+        - file.hasProperty("source_url")
+    order:
+      - file.path
+      - ingested
+      - sha256

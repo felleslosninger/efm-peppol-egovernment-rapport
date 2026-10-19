@@ -1,0 +1,17 @@
+# Logg
+
+> Kronologisk og berre tillegg. Format: `## [YYYY-MM-DD] handling | emne`. Handlingar: ingest, update, query, lint, create, archive, delete.
+
+## [2026-10-05 – 2026-10-16] create | Historikk før repoet (samandrag)
+- 05.10: Kunnskapsbase bygd frå Digdir-utkastet *eFormidling til Peppol*, meldingsformat-repoet og docs.digdir.no.
+- 06.10: CertPub, Peppol Payment, Peppol-kodelister og WMP lagde til; analysar per ADR 0003–0013 etter innspel frå Rune.
+- 08.–12.10: Nytt utkast (ADR 0014–0018); førre versjon arkivert i `raw/_arkiv/`.
+- 13.10: Prinsippa P1–P4 frå diskusjon med Randi Eggum (Digdir); DPoP og autorisasjon.
+- 16.10: EBW-forslaget henta frå EUR-Lex. Rapportstruktur avtalt.
+
+## [2026-10-19] create | Bygd om til LLM-Wiki i repoet felleslosninger/efm-peppol-egovernment-rapport
+- Ny struktur: einingar/, omgrep/, samanlikningar/, sporsmal/, vurderingar/, adr/, kjelder/; ny SCHEMA, index, log.
+- Flytta: veg-vidare-trelagsmodell → omgrep/trelagsmodellen; prinsipp-for-vegen-vidare → omgrep/arkitekturprinsipp; prisen-for-ende-til-ende → omgrep/; adr-0005, forhandling, endringar, adr-0013 → samanlikningar/; observasjonar, inkonsistensar, opne spørsmål → vurderingar/; certpub → einingar/.
+- Nye sider: einingar/digdir, openpeppol, altinn, ks-fiks, norsk-helsenett, peppol-payment, wmp, ebw; omgrep/meldingsutveksling-som-overlevering; sporsmal/adr-0017-dpop-og-autorisasjon; kjelder/digdir-strategi-og-mulighetsstudie, kjelder/ebw-forslaget.
+- Teke ut (ikkje offentleg eller unnateke): mulighetsstudien (PDF sletta også frå den lokale kunnskapsbasen), produktgruppestrategien (PDF), Bits-brevet om CertPub, OpenPeppol SPCM-materialet, leveranseplanen, presentasjonane og deck-skripta, koplingar til interne OpenPeppol-arbeid (CIWG). Fakta frå Bits og SPCM står att med kjeldetilvising.
+- `sha256` lagt til på 165 raw-filer som mangla det.

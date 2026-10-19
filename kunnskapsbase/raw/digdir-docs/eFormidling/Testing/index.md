@@ -1,0 +1,113 @@
+---
+title: Kom i gang med testing
+description: ""
+summary: ""
+product: eFormidling
+sidebar: eformidling_sidebar
+redirect_from:
+- /eformidling_testing_env
+- /eformidling_verifisere_forsendelser
+sha256: 2d0caa890b24f81fba1123b97cb3f11c4b59a46db793e7e56a975dfc0cb64d3c
+---
+
+Formålet med denne siden er å støtte de som utvikler egne integrasjoner mot eFormidling å teste at disse fungerer som de
+skal.
+
+1. TOC
+{:toc}
+
+## Teststrategier
+
+Det er flere mulige strategier for å teste eFormidling og de passer gjerne i ulike faser av arbeidet med å ta i bruk
+eFormidling.
+
+### Teste i eFormidlings testmiljø
+
+For å verifisere at en integrasjon mot eFormidling fungerer er det nødvendig å teste i eFormidlings testmiljø. 
+
+For å teste i eFormidlings testmiljø må en installere et integrasjonspunkt og konfigurere det til å benytte testmiljø.
+Vanlig installasjonveiledning kan følges, men før en går i gang må en sørge for å ha en fullverdig testvirksomhet. En
+må først velge om en ønsker å bruke ekte eller syntetisk organisasjonsnummer. Dersom en ikke har et behov for å benytte
+ekte organisasjonsnummer i sitt testmiljø anbefales bruk av syntetisk organisasjonsnummer.
+
+#### Teste i eFormidlings testmiljø med ekte organisasjonsnummer
+
+For KS SvarUt og SvarInn benyttes testmiljø som bare støtter syntetiske organisasjonsnummer. En kan benytte brukernavn og passord for testvirksomhet hos KS SvarUt og SvarInn med
+et annet organisasjonsnummer enn det integrasjonspunktet kjører.
+
+<!-- TODO burde vert meir utdypende? Skal det ligge ein anna plass? -->
+Ved eFormidlings meldingstjeneste så kan man benytte ekte org, men da må man opprette system og systembruker med tenor testorg. Da setter man ``partyOrgNo`` i requesten til tenor organisasjonen.
+
+#### Teste i eFormidlings testmiljø med syntetisk organisasjonsnummer
+
+1. Logg inn på [TENOR](https://www.skatteetaten.no/testdata/)
+2. Plukk ett orgnummer fra TENOR.
+3. Bestill testvirksomhetssertifikat (SHA-256) på det orgnummeret fra enten [Buypass](https://www.buypass.no/produkter/virksomhetssertifikat-esegl/bestill-testsertifikat-vid) eller [Commfides](https://www.commfides.com/bestilling-av-testsertifikatseid20/)
+4. Send navn, orgnummer og meldingstyper dere ønsker å teste (DPO, DPV osv) til servicedesk@digdir.no. Legg ved public del av virksomhetssertifikatet.
+5. Servicedesk vil gi en lyd når alt er klart.
+
+
+### Teste i eFormidlings produksjonsmiljø
+
+En virksomhet som er klar til å ta i bruk eFormidling eller som skal gjøre endringer i oppsettet sitt anbefales å gjøre
+noen enkle tester i produksjonsmiljøet for å bekrefte at kommunikasjon, tilganger og sertifikatoppsett fungerer som forventet. 
+
+Ved testing før første gangs bruk av en ny meldingstjeneste kan det være greit å huske på:
+
+- Dette bør gjøres sammen med en person fra arkivet som er kjent med sak/arkiv/fagsystemet til virksomheten.
+- Avtal med <a href="mailto:servicedesk@digdir.no">servicedesk@digdir.no</a> når dere vil verifisere så vi kan åpne tilganger på vår side. Definer en tidsramme for testing.
+- Husk å teste alle meldingstjenester som virksomheten skal benytte
+- Test gjerne flere forsendelser per meldingstype og varier størrelse, vedlegg osv.
+- **NB!** Når testing foregår kan virksomheten motta reelle forsendelser i dette tidsrommet. Det er viktig at virksomheten er obs på dette så de ikke går glipp av viktige forsendelser.
+- Om noe ikke skulle fungere gi straks beskjed til <a href="mailto:servicedesk@digdir.no">servicedesk@digdir.no</a> så vi kan fjerne tilganger og feilsøke problemet.
+- Reelle forsendelser som mottas under testperioden uten at alt fungerer må sjekkes. Varsle avsender og be de sende på nytt.
+- Hvordan vet jeg at det fungerer?
+  - Ved forsendelser må en høre med mottaker at meldingen er kommet frem
+  - Ved mottak skal meldingene bli pushet fra integrasjonspunktet inn i sak/arkiv/fagsystem
+- Når en har verifisert at både mottak og sending av forsendelser fungerer melder en fra til <a href="mailto:servicedesk@digdir.no">servicedesk@digdir.no</a>.
+
+## Test-oppsett
+
+Merk at ved behov for flere installasjoner av integrasjonspunktet (f.eks. to utviklere med hver sin installasjon) i
+samme miljø så vil en oppleve at installasjonene "stjeler" meldinger fra hverandre dersom de deler testvirksomhet. En
+kan løse dette ved å bruke [kanaler](../Utvikling/kanal) eller ved å å benytte en testvirksomhet per installasjon.
+
+Avhengig av hvilke meldingstjenester som brukes vil det være behov for testbrukere og testvirksomheter å sende til og
+motta fra:
+
+| Test                                                                          | Krav til testbruker                                                                                                                                                                                                     |
+|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Sende post til innbygger med Digipost for å se hvordan det ser ut             | Fødselsnummer tilgjengelig i Digipost, Kontakt- og reservasjonsregisteret (uten reservasjon og valgt Digipost som postkasse) og ID-porten                                                                               |
+| Sende post til innbygger med eBoks for å se hvordan det ser ut                | Fødselsnummer tilgjengelig i eBoks, Kontakt- og reservasjonsregisteret (uten reservasjon og valgt eBoks som postkasse) og ID-porten                                                                                     |
+| Sende post til innbygger med Altinn Digital Post for å se hvordan det ser ut  | Fødselsnummer tilgjengelig i Altinn Digital Post, Kontakt- og reservasjonsregisteret (uten reservasjon og uten postkasse valgt) og ID-porten                                                                            |
+| Sende post til virksomhet med Altinn Digital Post for å se hvordan det ser ut | Organisasjonsnummer (et annet enn ens eget) tilgjengelig i Altinn Digital Post, fødselsnummer med rettigheter til å lese post for virksomheten i Altinn Digital Post, Kontakt- og reservasjonsregisteret og ID-porten   |                                                 
+| Sende post til og motta post fra annen virksomhet med KS SvarUt og SvarInn    | Organisasjonsnummer (et annet enn ens eget) tilgjengelig i KS SvarUt og SvarInn, fødselsnummer med rettigheter til å lese post for virksomheten i KS SvarUt og SvarInn, Kontakt- og reservasjonsregisteret og ID-porten |                                                 
+|                                                                               | Eventuelt kan en samarbeide med en annen virksomhet som bruker KS SvarUt og SvarInn testmiljø                                                                                                                           | 
+| Sende post til og motta post fra annen virksomhet med eFormidling             | Organisasjonsnummer (et annet enn ens eget) tilgjengelig i Altinn Formidling slik at en har to testvirksomheter med hvert sitt integrasjonspunkt                                                                        |                                                 
+|                                                                               | Eventuelt kan en sende til/fra seg selv                                                                                                                                                                                 | 
+|                                                                               | Eventuelt kan en sende til/fra et integrasjonspunkt som er tilgjengelig i eFormidlings testmiljø                                                                                                                        | 
+|                                                                               | Eventuelt kan en samarbeide med en annen virksomhet som bruker eFormidlings testmiljø                                                                                                                                   | 
+| Motta post fra innbygger og virksomheter fra KS eDialog                       | Fødselsnummer tilgjengelig i ID-porten                                                                                                                                                                                  | 
+
+For å teste varsling og reservasjon for innbyggere kan en selv registrere reservasjon, mobilnummer og/eller
+e-postadresse for egne testbrukere i kontakt- og reservasjonsregisteret.
+
+For å teste varsling for virksomheter kan en selv registrere mobilnummer og/eller e-postadresse i Altinn.
+
+For å teste på vegne av må en ha to testvirksomheter i Altinn.
+
+Ønskede tilganger bestilles fra:
+
+- eFormidling, eInnsyn, Altinn Formidling, Altinn Digital Post,  og Digital Post til Innbyggere: <a href="mailto:servicedesk@digdir.no">servicedesk@digdir.no</a>
+- KS SvarUt og SvarInn: <a href="mailto:fiks@ks.no">fiks@ks.no</a>
+
+### Lenker til testmiljø
+
+- Altinn <https://tt02.altinn.no>
+- eBoks (Digital Post til Innbyggere) <http://demo2-www.e-boks.no/>
+- Digipost (Digital Post til Innbyggere) <http://www.difitest.digipost.no/>
+- KS SvarUt og SvarInn <https://test.svarut.ks.no/>
+
+## Neste steg
+
+- [Krav og testbeskrivelser](krav)

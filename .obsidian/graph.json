@@ -1,0 +1,86 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:rapport",
+      "color": {
+        "a": 1,
+        "rgb": 13647937
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/einingar",
+      "color": {
+        "a": 1,
+        "rgb": 9323693
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/omgrep",
+      "color": {
+        "a": 1,
+        "rgb": 3046593
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/samanlikningar",
+      "color": {
+        "a": 1,
+        "rgb": 14701138
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/vurderingar",
+      "color": {
+        "a": 1,
+        "rgb": 15105570
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/sporsmal",
+      "color": {
+        "a": 1,
+        "rgb": 16766720
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/adr",
+      "color": {
+        "a": 1,
+        "rgb": 11674146
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/kjelder",
+      "color": {
+        "a": 1,
+        "rgb": 2667619
+      }
+    },
+    {
+      "query": "path:kunnskapsbase/raw",
+      "color": {
+        "a": 1,
+        "rgb": 10070709
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.52,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.3779035557409753,
+  "close": false
+}

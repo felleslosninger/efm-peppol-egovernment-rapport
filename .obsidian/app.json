@@ -1,0 +1,11 @@
+{
+  "attachmentFolderPath": "kunnskapsbase/raw/assets",
+  "newLinkFormat": "absolute",
+  "useMarkdownLinks": false,
+  "alwaysUpdateLinks": true,
+  "showFrontmatter": false,
+  "readableLineLength": true,
+  "userIgnoreFilters": [
+    "kunnskapsbase/raw/_arkiv/"
+  ]
+}
