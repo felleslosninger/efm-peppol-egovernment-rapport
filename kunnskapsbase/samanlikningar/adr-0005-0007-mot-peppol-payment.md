@@ -1,7 +1,7 @@
 ---
 title: ADR 0005 og 0007 samanlikna med Peppol Payment (Enhanced Peppol eDelivery)
 created: 2026-10-06
-updated: 2026-10-06
+updated: 2026-10-20
 type: samanlikning
 tags: [analyse, adr, meldingsformat, kryptering, integritet, status, peppol]
 sources:
@@ -109,6 +109,21 @@ Payment løyser autorisasjon på forretningsnivå med ein **signatur** frå bank
 1. Del D i to: **D1** felt for hj.2/3 i signert klartekst (minimalt, gjerne som SBDH-kopi), og **D2** felt for hj.4 i den krypterte delen (instruksjonar, finkorna adressering, referansar, autorisasjon).
 2. Ta inn Payment som eit vurdert alternativ: «minimalt hovud, resten kryptert til hj.4», med erfaring frå drift.
 3. Avklar prioritet og status saman med lag 2 (bevis), ikkje som felt i hovudet.
+
+## Oppfølging 20.10: JWT og ASiC i arbeidsutkastet til teamet
+Frå Slack-diskusjon 20.10.2026 (Randi Eggum, Joachim Hagheim, Rune):
+- **Randi:** i AdministrativeMessage er det tenkt ein JWT med det hj.3 treng, og ein ASiC med resten — altså alt i same retning som framlegget. JWT-skjemaet seier «kun ting som er nødvendig for å rute meldingen», men inneheld òg hj.4-spesifikke felt, t.d. `asicEntryPoint` (kvar hj.4 skal byrje i ASiC-en). Alternativ: alt (JWT og ASiC) er til hj.4, og hj.3 rutar på vegner av hj.4. *(Arbeidsutkast, ikkje i det publiserte utkastet.)*
+- **Joachim:** rart å kode JSON inn i XML når hj.3 alt handterer XML; signering kan gjerast i XML òg. Viss alt utanom SBDH er til hj.4, er det som i e-faktura. Signert JWT betyr at han må vere tilgjengeleg for hj.4 for å samanlikne med ev. transformert innhald.
+- **Randi:** signerer hj.1, kan ikkje hj.2 transformere.
+
+**Rune si oppklaring:**
+1. Poenget er å vere medviten om **kva informasjon som blir lagd kvar, for kva bruk**. I Payment er det tre nivå: ytre konvolutt for ruting (hj.2/hj.3), indre konvolutt for ruting *inne i* hj.4, og nyttelast for prosessering i mottakarsystemet.
+2. Når treng hj.3 eigentleg informasjon? Truleg berre når same aktør er hj.3+4.
+3. Hj.3 sitt ansvar er avgrensa — sjå [[kunnskapsbase/omgrep/hjorne-ansvar]].
+4. **Kryptering stoppar transformasjon, ikkje signering.** Er innhaldet berre signert, kan hj.2 transformere og signere på nytt, og ta vare på originalen som bevis.
+5. Opphavet til JWT-en må teamet spørje Espen om; Rune er samd med Joachim i at det er uklart kvifor han trengst.
+
+**Konsekvens for framlegget D1/D2:** utkastet er nærare framlegget enn det e-posten gav inntrykk av. Det som står att, er å (a) flytte hj.4-felt som `asicEntryPoint` inn i den krypterte delen, (b) avklare om hj.3 treng noko anna enn SBDH, og (c) vurdere XML-signatur i staden for JWT.
 
 ## Relatert
 [[kunnskapsbase/omgrep/administrativemessage-og-meldingsstruktur]] · [[kunnskapsbase/omgrep/signert-meldingshovud]] · [[kunnskapsbase/einingar/certpub]] · [[kunnskapsbase/omgrep/transport-og-store-meldingar]] · [[kunnskapsbase/vurderingar/inkonsistensar-i-utkastet]] · [[kunnskapsbase/adr/adr-register]]
