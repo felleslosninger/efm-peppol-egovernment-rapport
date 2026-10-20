@@ -1,7 +1,7 @@
 ---
 title: Indeks
 created: 2026-10-05
-updated: 2026-10-19
+updated: 2026-10-20
 type: indeks
 tags: [ordliste]
 sources:
@@ -12,7 +12,7 @@ provenance: advisory
 # Indeks — kunnskapsbase for rapporten om meldingsutveksling og Peppol
 
 > Innhaldskatalog. Kvar side står under typen sin med éi line samandrag. Les denne først.
-> Sist oppdatert: 2026-10-19 | Sider: 42
+> Sist oppdatert: 2026-10-20 | Sider: 44
 
 **Start her:** [[kunnskapsbase/omgrep/trelagsmodellen]] · [[kunnskapsbase/omgrep/meldingsutveksling-som-overlevering]] · [[kunnskapsbase/omgrep/arkitekturprinsipp]] · [[rapport/rapport|Rapporten]]
 
@@ -43,6 +43,7 @@ provenance: advisory
 - [[kunnskapsbase/omgrep/dpi-som-presedens]] — DPI som modell: KRR koplar innbyggjar til postkasseleverandør (hj.4)
 - [[kunnskapsbase/omgrep/eformidling-i-dag]] — Integrasjonspunktet, SR og kanalane DPO/DPV/DPF/DPH/DPI
 - [[kunnskapsbase/omgrep/finkorna-adressering]] — Seks mekanismar for adressering bak døra (ADR 0006)
+- [[kunnskapsbase/omgrep/hjorne-ansvar]] — Kven gjer kva i firehjørnemodellen; kryptering stoppar transformasjon, signering ikkje
 - [[kunnskapsbase/omgrep/kryptering-og-nokkeldistribusjon]] — CMS, plattformsertifikat, nøkkeloppslag, PQC
 - [[kunnskapsbase/omgrep/kvitteringar-og-status]] — AS4-kvittering, Peppol MLS og kvifor det ikkje er ERDS-bevis
 - [[kunnskapsbase/omgrep/malarkitektur]] — Firehjørnemodellen for eFormidling i utkastet
@@ -52,6 +53,7 @@ provenance: advisory
 - [[kunnskapsbase/omgrep/prisen-for-ende-til-ende]] — Ekte E2E krev kapabilitet hos begge partar; sei alltid kvar E2E sluttar
 - [[kunnskapsbase/omgrep/signert-meldingshovud]] — JWT-hovudet, Maskinporten-token, DPoP vs meldingsnivå
 - [[kunnskapsbase/omgrep/sr-light-og-dpv-fallback]] — SR-light som oppslag og regelmotor; reservevegar
+- [[kunnskapsbase/omgrep/strukturerte-data-og-innebygde-attestasjonar]] — Bli kvitt PDF-ar; verifiserbare fakta (VC) i nyttelasta
 - [[kunnskapsbase/omgrep/taushetsbelagt-som-kapabilitet]] — Taushetsbelagt som kapabilitet med plikter, inkl. varsling
 - [[kunnskapsbase/omgrep/transport-og-store-meldingar]] — AS4, storleiksgrenser; store filer som referanse
 - [[kunnskapsbase/omgrep/trelagsmodellen]] — Hovudinngang: eDelivery · ERDS · ende-til-ende, metadata per lag, vegkart
@@ -68,7 +70,7 @@ provenance: advisory
 ## Vurderingar (rådgjevar)
 - [[kunnskapsbase/vurderingar/inkonsistensar-i-utkastet]] — Arbeidsliste over hol og motseiingar, med status
 - [[kunnskapsbase/vurderingar/opne-sporsmal]] — Samla register over opne spørsmål
-- [[kunnskapsbase/vurderingar/radgjevar-observasjonar]] — Rådgjevarobservasjonar O1–O19
+- [[kunnskapsbase/vurderingar/radgjevar-observasjonar]] — Rådgjevarobservasjonar O1–O21
 
 ## ADR
 - [[kunnskapsbase/adr/adr-register]] — Alle ADR 0001–0018 med status, avhengnader og merknader

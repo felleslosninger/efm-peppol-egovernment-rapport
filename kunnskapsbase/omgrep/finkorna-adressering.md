@@ -1,7 +1,7 @@
 ---
 title: Finkorna (utvida) adressering
 created: 2026-10-05
-updated: 2026-10-06
+updated: 2026-10-20
 type: omgrep
 tags: [adressering, personvern, adr, peppol]
 sources:
@@ -84,6 +84,22 @@ I staden for å slå opp eller kjenne verdiar på førehand *forhandlar* partane
 4. **Tredje ledd** som eit spørsmål på lengre sikt, saman med identifikatorpolitikken i Peppol.
 
 Utfallet i ADR 0006 (verksemdsnivå i SBDH, ingen interne destinasjonar i SML/SMP) kan i hovudsak stå. Men ADR-en bør skilje mellom **mottakaren si interne struktur** (bør ikkje eksponerast) og **styrte roller/kapabilitetar** (bør eksponerast), og vurdere alternativ 2 og 3 eksplisitt. Sjå [[kunnskapsbase/vurderingar/radgjevar-observasjonar]] O15.
+
+## Oppfølging 20.10: kva «kapabilitet» betyr i lista *(advisory)*
+Randi Eggum spurde korleis kapabilitet i SMP kan gi finkorna adressering. Rune si presisering (Slack-diskusjon 20.10.2026 (Randi Eggum, Joachim Hagheim, Rune)):
+- **Kapabilitet** = publisering av prosesstype + dokumenttype i SMP. Det gir grovkorna adressering.
+- **Finkorninga** ligg i konvolutten/«fraktbrevet»: data avsendaren har, som mottakaren brukar til intern ruting. Ansvaret blir flytta til mottakaren. Fraktbrevet er berre ein måte å overføre det avsendaren veit — uansett adresseringsmekanisme.
+- Publiserer ein fleire prosessar per mottakar, blir det i praksis eit **rollesett**. Rollesettet gjer at begge partar «mappar» til noko felles; undereiningar deler inn på geografi; **tredje ledd i ISO 6523** er berre ein måte å *identifisere* (og dermed adressere) dei to føregåande; **forhandling** er det nyaste.
+- Poenget i lista er *breidda i alternativa*.
+
+**Rune si sjølvkritikk:** innspelet i e-posten blanda saman *identifikasjon* og *oppdaging*. WE BUILD-ADR-en om European Digital Directory (Rune er forfattar) skil tre steg: ^[kunnskapsbase/raw/articles/webuild-adr-edd-identification-discovery-connection.md]
+| Steg | Spørsmål | Mekanisme (WE BUILD) | eFormidling-motstykke |
+|---|---|---|---|
+| 1 Identifikasjon | Kven er mottakaren? | EDD: EUID / ISO 6523 | orgnr (0192), ev. undereining eller tredje ledd |
+| 2 Oppdaging | Kva nettverk og prosess? | BDXL 2.0: nettverk + prosess | SML/SMP, kapabilitet = prosess + dokumenttype |
+| 3 Tilkopling | Kva endepunkt og sertifikat? | Økosystem-SMP | SMP-endepunkt; nøkkel via Virksert/CertPub |
+
+Finkorna adressering *bak døra* (rolle, kontor, saksbehandlar) ligg etter steg 3, i fraktbrevet eller i forhandling. Det gir ein ryddigare måte å plassere dei fem–seks mekanismane over på. Sjå [[kunnskapsbase/einingar/ebw]] og [[kunnskapsbase/samanlikningar/forhandling-wmp-og-smp]].
 
 ## ADR 0001 — ingen eigen «kanal» i formatet (besluttet 14.09.2026)
 DPI har `kanal`, Payment sitt SREST-API har `channel`, Tieto/Unit4 har kanal i hj.2-API. Valt: **ikkje del av formatet** — avsendarsida si finkorna adressering eller AP-funksjonalitet dekkjer behovet. Ulempe: AP-ar løyser «kanal» ulikt → vanskelegare å byte AP. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsender.md]
