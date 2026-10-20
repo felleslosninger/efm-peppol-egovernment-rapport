@@ -24,14 +24,7 @@ status: Arbeidsutkast — ikkje til distribusjon
 
 ## Del 1 — Kva er meldingsutveksling?
 
-Digitalisering og digital transformasjon er vanskelig. Domenet meldingsutveksling er eit resultat av lange og stolte tradisjonar der postmannen og postmottaket har vore i sentrum. På den eine sida er det freisatande å tenke heilt nytt når ein får tilgang til dagens tekniske løysingar, men det er og grunnar til å reflektere over fordelande av den gamle tankegangen. Ansvarsdelinga mellom partane var klar - postmannen fraktar brevet (data) frå avsendar til mottkar. Konvolutten hadde nok informasjon til at postmannen kunne frakte brevet fram. Postmottaket opna brevet, journalførte og la det i innkorga til den sakshandsamaren som hadde ansvaret for vidare oppfølgjing.
-
-Når vi har digitalisert så har vi i første omgang gjort brevet om til ei samling av PDFar. Sidan me ikkje lengre betalar porto basert på vekta på brevet, så er det ingen grunn til å avgrense det vi legg ved, det er like greitt å gje mottakar ein kopi av alt som han måtte tenkast å ha behov for. Tanken er god, det er ei grunn til at informasjonen er der, og det å levere alt framfor å oppsummere det viktigaste i eit eige brev gjer både sjansen for oppfølgjande kontakt og ansvarsgjering mindre - i alle fall for den som sender. For den som tar i mot informasjonen er situasjonen kanskje litt annarleis. 
-
-Det er i dette universet meldingsutveksling held til, i drakampen mellom det å utnytte kontrollen og kapasiteten som digitalisering legg til rette for, opp mot å tenke nytt rundt måten ein utvekslar meldingar på. 
-
 ### 1.1 Stafettpinnen: overlevering av ansvar
-
 Ein prosess i forvaltninga går gjennom fleire partar. På eit tidspunkt er ein part ferdig med sitt steg, og ein annan må ta over. **Meldingsutveksling er handlinga der ansvaret for neste steg blir overlevert** — som når stafettpinnen går frå ein løpar til den neste.
 
 Det gir tre kjenneteikn:
