@@ -14,7 +14,12 @@ Dette vedlegget handlar om openheit. Det forklarer korleis rapporten er laga, og
 
 **Steg 4: Sesjonar og diskusjonar (12.–16. oktober 2026).** Oppstartsmøte 12.10 og tre doble sesjonar med Digdir-teamet. Rune delte ein Slack-diskusjon med Randi Eggum (Digdir) om ADR 0004, der han formulerte prinsippa P1–P4. KI-en sette opp prinsippa mot Peppol-, Digdir- og EIF-prinsipp og laga tavleslidar.
 
-**Steg 5: Rapporten (16. oktober 2026).** Rune og Digdir-teamet vart samde om fem delar og vedlegg. Rune gav innhaldet i kvar del (sjå D.2). KI-en las produktgruppestrategien (2023) og mulighetsstudien *Meldinger og muligheter* (2025), henta EBW-forslaget (COM(2025) 838), og skreiv utkast v0.1. Rune las og gav merknader; KI-en innarbeidde dei i v0.2–v0.4. Frå v0.4 går arbeidet føre seg i markdown under versjonskontroll (git). KI-ens endringar blir lagde inn som eigne commits med forfattarnamnet «Hermes (KI-utkast for Rune Kjørlaug)».
+**Steg 5: Rapporten (16. oktober 2026).** Rune og Digdir-teamet vart samde om fem delar og vedlegg. Rune gav innhaldet i kvar del (sjå D.2). KI-en las produktgruppestrategien (2023) og mulighetsstudien *Meldinger og muligheter* (2025), henta EBW-forslaget (COM(2025) 838), og skreiv utkast v0.1. Rune las og gav merknader; KI-en innarbeidde dei i v0.2–v0.4. Frå v0.4 går arbeidet føre seg i markdown under versjonskontroll (git). Forfattarnamnet på kvar commit viser kven som står bak endringa:
+- **Rune Kjørlaug:** tekst og innhald frå Rune.
+- **Hermes (KI-utkast for Rune Kjørlaug):** innhald som KI-en har skrive utkast til.
+- **Hermes (språkvask):** språkleg bearbeiding av tekst Rune har skrive. Innhaldet er uendra.
+
+KI-en committar berre etter at Rune har godkjent endringa. Alle commits er signerte av Rune.
 
 **Steg 6: Delt repo og ny kunnskapsbase (19. oktober 2026).** Rune fekk tilgang til eit GitHub-repo hos Digdir og bad om at kunnskapsbasen blir delt der. KI-en bygde kunnskapsbasen om etter LLM-Wiki-mønsteret (Karpathy) med Obsidian som verktøy, og la han som undermappe til rapporten. Etter Rune sine avgjerder vart følgjande halde utanfor: mulighetsstudien (delvis unnateken offentlegheit), produktgruppestrategien, Bits-brevet om CertPub, OpenPeppol-materiale for medlemmer, presentasjonane (ikkje klarerte OpenPeppol-slidar) og koplingar til interne OpenPeppol-arbeid. Fakta frå ikkje-offentlege kjelder står med kjeldetilvising.
 
@@ -94,3 +99,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 |---|---|---|
 | 16.10.2026 | v0.4 | Vedlegget oppretta: arbeidsprosess (D.1) og logg over opphav (D.2), 49 rader. KI-avsnittet i vedlegg A er flytta hit. Rapporten er lagd under git. |
 | 19.10.2026 | v0.5 | Steg 6 (delt repo, ny kunnskapsbase, kva som er halde utanfor) lagt til i D.1. To nye rader i D.2. Rapporten: to setningar som viste til alternativa for postkasse i mulighetsstudien, er omskrivne. |
+| 20.10.2026 | v0.5 | D.1: forfattarnamna i git forklarte (Rune, KI-utkast, språkvask), og at KI-en berre committar etter godkjenning. |
