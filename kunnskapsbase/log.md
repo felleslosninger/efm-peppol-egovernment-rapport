@@ -15,9 +15,3 @@
 - Nye sider: einingar/digdir, openpeppol, altinn, ks-fiks, norsk-helsenett, peppol-payment, wmp, ebw; omgrep/meldingsutveksling-som-overlevering; sporsmal/adr-0017-dpop-og-autorisasjon; kjelder/digdir-strategi-og-mulighetsstudie, kjelder/ebw-forslaget.
 - Teke ut (ikkje offentleg eller unnateke): mulighetsstudien (PDF sletta også frå den lokale kunnskapsbasen), produktgruppestrategien (PDF), Bits-brevet om CertPub, OpenPeppol SPCM-materialet, leveranseplanen, presentasjonane og deck-skripta, koplingar til interne OpenPeppol-arbeid (CIWG). Fakta frå Bits og SPCM står att med kjeldetilvising.
 - `sha256` lagt til på 165 raw-filer som mangla det.
-
-## [2026-10-20] ingest | Slack-diskusjon om ADR 0006 og 0007 (Randi Eggum, Joachim Hagheim, Rune)
-- Ikkje lagra i raw/ (ikkje offentleg); sitert som «Slack-diskusjon 20.10.2026 (Randi Eggum, Joachim Hagheim, Rune)».
-- Ny kjelde: raw/articles/webuild-adr-edd-identification-discovery-connection.md (WE BUILD wp4-architecture, commit cc4f7ee).
-- Nye sider: omgrep/hjorne-ansvar, omgrep/strukturerte-data-og-innebygde-attestasjonar.
-- Oppdatert: omgrep/finkorna-adressering (kapabilitet, fraktbrev, identifikasjon/oppdaging/tilkopling), samanlikningar/adr-0005-0007-mot-peppol-payment (JWT+ASiC i arbeidsutkastet, asicEntryPoint), vurderingar/radgjevar-observasjonar (O20, O21), einingar/ebw, ordliste, index.

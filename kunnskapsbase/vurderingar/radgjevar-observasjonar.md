@@ -1,7 +1,7 @@
 ---
 title: Rådgjevarobservasjonar — strategiske tema for Digdir
 created: 2026-10-05
-updated: 2026-10-20
+updated: 2026-10-13
 type: vurdering
 tags: [analyse, governance, autorisasjon, personvern, kryptering, migrering, peppol]
 sources:
@@ -163,12 +163,6 @@ Drivaren «utveksling over landegrenser» står mot ei løysing som er sterkt na
 **Framlegg:** Bruk presise nemningar (E2E til fagsystem, verksemd eller plattform), gjer splitten eksplisitt i kapittel 4 per teneste, pris kapabiliteten i migreringsplanen, og la ekte E2E vere eit val per prosess.
 
 **Kopling:** O13 (nøkkelpublisering), O14 (hentemelding som veg til kapabilitet hos mottakaren), O17 (eigen nøkkel for taushetsbelagt), O18 (kvar API-et ligg, avgjer kvar kapabiliteten ligg).
-
-## O20 — Ansvar per hjørne og kva informasjon som ligg kvar *(ny 2026-10-20)*
-Ver medviten om kva informasjon som blir lagd i ytre konvolutt, indre konvolutt og nyttelast, og for kven. H3 skal aldri gjere oppgåver for C1/H2. Kryptering stoppar transformasjon, signering gjer det ikkje. Sjå [[kunnskapsbase/omgrep/hjorne-ansvar]].
-
-## O21 — Strukturerte data og innebygde attestasjonar *(ny 2026-10-20)*
-Mål om å bli kvitt PDF-ar; verifiserbare fakta (VC) inne i nyttelasta. Sjå [[kunnskapsbase/omgrep/strukturerte-data-og-innebygde-attestasjonar]].
 
 ## Relatert
 [[kunnskapsbase/vurderingar/inkonsistensar-i-utkastet]] · [[kunnskapsbase/vurderingar/opne-sporsmal]] · [[kunnskapsbase/omgrep/malarkitektur]]

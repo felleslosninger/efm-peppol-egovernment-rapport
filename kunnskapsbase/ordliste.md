@@ -1,7 +1,7 @@
 ---
 title: Ordliste
 created: 2026-10-05
-updated: 2026-10-20
+updated: 2026-10-06
 type: indeks
 tags: [ordliste]
 sources:
@@ -59,5 +59,3 @@ provenance: anchored
 | **SR-light** | Slanka Service Registry: eitt oppslag som gir leveringsveg + nøkkel | [[kunnskapsbase/omgrep/sr-light-og-dpv-fallback]] |
 | **Taushetsbelagt** | Teiepliktig innhald; eigen prosess i utkastet (`administration-confidential`), varslingskrav | [[kunnskapsbase/adr/adr-register]] |
 | **Virksert** | Digdir sin sertifikatkatalog; nøkkelregister i målmodellen (ADR 0003) | [[kunnskapsbase/omgrep/kryptering-og-nokkeldistribusjon]] |
-| **Identifikasjon / oppdaging / tilkopling** | Tre steg i oppslag (WE BUILD EDD-ADR): kven er mottakaren · kva nettverk og prosess · kva endepunkt og sertifikat | [[kunnskapsbase/omgrep/finkorna-adressering]] |
-| **Fraktbrev** | Informasjon frå avsendaren i konvolutten som mottakaren brukar til intern ruting | [[kunnskapsbase/omgrep/finkorna-adressering]] |
