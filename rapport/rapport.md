@@ -28,11 +28,11 @@ Digitalisering og digital transformasjon er vanskeleg. Meldingsutveksling byggje
 
 Då vi digitaliserte, gjorde vi i første omgang brevet om til ei samling PDF-ar. Sidan vi ikkje lenger betaler porto etter kor mykje brevet veg, er det heller ingen grunn til å avgrense det vi legg ved. Det er like greitt å gi mottakaren ein kopi av alt hen kan tenkjast å trenge. Tanken er god – informasjonen finst av ein grunn. Å levere alt, i staden for å samanfatte det viktigaste i eit eige brev, gjer at sjansen for oppfølgingsspørsmål og ansvarleggjering blir mindre – i alle fall for den som sender. For den som tek imot informasjonen, kan situasjonen vere ein annan.
 
-Det er i dette universet meldingsutveksling høyrer heime: i dragkampen mellom å utnytte kontrollen og kapasiteten som digitaliseringa gir, og å tenkje nytt om korleis vi utvekslar meldingar. Det er og her vi kan finne inspirasjon i korleis dette alltid har fungert.
+Det er i dette universet meldingsutveksling høyrer heime: i dragkampen mellom å utnytte kontrollen og kapasiteten som digitaliseringa gir, og å tenkje nytt om korleis vi utvekslar meldingar. Det er òg her vi kan hente inspirasjon frå korleis dette alltid har fungert.
 
 ### 1.1 Stafettpinnen: overlevering av ansvar
 
-Ein prosess i forvaltninga går gjennom fleire partar. På eit tidspunkt er ein part ferdig med sitt steg, og ein annan skal ta over. **Meldingsutveksling er handlinga der ansvaret for neste steg blir overlevert**. Tenk på prosessen som ein 4x400m stafett. Meldingsutvekslinga er det same som å overlevere stafettpinnen frå den som har han no til den som står klar til å springe neste etappe. Det er ikkje nok at ein spring ein perfekt 400m, vekslinga må og skje effektivt og smertefritt for at laget skal levere godt. Dette fordrar og at både avsendar og mottakar veit korleis dei skal oppføre seg, og stolar på at den andre gjer som avtalt. 
+Ein prosess i forvaltninga går gjennom fleire partar. På eit tidspunkt er ein part ferdig med steget sitt, og ein annan skal ta over. **Meldingsutveksling er handlinga der ansvaret for neste steg blir overlevert.** Tenk på prosessen som ein stafett på 4 × 400 meter. Meldingsutvekslinga svarar til vekslinga: stafettpinnen går frå den som har han, til den som står klar til å springe neste etappe. Det er ikkje nok at kvar løpar spring ein perfekt etappe – vekslinga må òg gå raskt og utan feil om laget skal hevde seg. Det krev at både avsendaren og mottakaren veit korleis dei skal opptre, og at kvar av dei stolar på at den andre gjer som avtalt.
 
 Analogien gir oss tre kjenneteikn for meldingsutveksling:
 1. **Det finst ein avsendar som gir frå seg noko, og ein mottakar som tek over.** Etter overleveringa er det mottakaren som har ansvaret for neste steg.
@@ -41,9 +41,9 @@ Analogien gir oss tre kjenneteikn for meldingsutveksling:
 
 ### 1.2 Skiljet mot datadeling og informasjonsforvaltning
 
-I den verklege verden er bildet litt meir komplisert. Det kan vera føremålsteneleg å finne skillelinjene mellom denne definisjonen av meldingsutveksling og datadeling og informasjonsforvaltning/dokumentforvaltning. Som det står i innleiinga så er det fristande å legge med all den dokumentasjon som ein tenkjer at mottakar skal ha behov for. For meldingsutveksling internt i forvaltninga så er dette arva etter forvaltningslova og arkivlova. Litt forenkla så seier forvaltningslova at sakshandsamar skal samle inn nok informasjon til å kunne sette seg objektivt og uavhengig inn i saka før han gjer eit vedtak. Arkivlova seier, igjen litt forenkla, at dei bitane av denne dokumentasjonen som var utslagsgjevande for utfallet av saka skal takast vare på. Går ein tilbake til i dei analoge dagar så blei dette gjort ved at ein laga til vedtaksbrev der relevant underlag anten blei referert til (ofte til lovverk) eller lagt med som vedlegg i saka.
+I røynda er biletet litt meir samansett. Difor er det nyttig å trekkje skiljelinjer mellom meldingsutveksling slik ho er definert her, og datadeling og informasjons- eller dokumentforvaltning. Som innleiinga peikar på, er det freistande å leggje ved all dokumentasjon ein trur mottakaren kan trenge. Innanfor forvaltninga er dette ein arv frå forvaltningslova og arkivlova. Litt forenkla seier forvaltningslova at sakshandsamaren skal hente inn nok informasjon til å setje seg objektivt og sjølvstendig inn i saka før vedtak blir gjort. Arkivlova seier, òg litt forenkla, at dei delane av dokumentasjonen som var avgjerande for utfallet av saka, skal takast vare på. I den analoge tida løyste ein dette med eit vedtaksbrev der relevant grunnlag anten vart vist til (ofte lovverk) eller lagt ved saka.
 
-Den meir moderne varianten av dette er datadeling - der sakshandamande part hentar relevant data/informsjon/dokumentasjon frå kjente kjelder slik som dei ser behov for det. Dette har gjort informasjonsforvaltning til eit viktig område, såkalla "orden i eige hus" gjer at ein har kontroll på kva informasjon ein har sjølv, og enklare å publisere metadata om kva ein har å tilby andre gjennom datadeling (ved å legge ut på den felles datakatalogen), framfor å sende dette som vedlegg gjennom meldingsutveksling.
+Den meir moderne varianten er datadeling: den som handsamar saka, hentar relevante data og relevant dokumentasjon frå kjende kjelder etter kvart som behovet melder seg. Det har gjort informasjonsforvaltning til eit viktig fagområde. «Orden i eige hus» gir kontroll over kva informasjon ein sjølv har, og gjer det enklare å publisere metadata om kva ein kan tilby andre gjennom datadeling (i den felles datakatalogen), i staden for å sende det som vedlegg i meldingsutvekslinga.
 
 | | Meldingsutveksling | Datadeling | Informasjonsforvaltning |
 |---|---|---|---|
@@ -58,25 +58,25 @@ Mulighetsstudien (2025) definerer meldingsutveksling som forsending der «det al
 > [!info] Kvifor dette er nyttig
 > Fleire verksemder seier at «meldingsutveksling er gammeldags» (Politiet) og at ein må «slutte å sende så mange meldinger fram og tilbake» (Statsforvaltaren) (*Meldinger og muligheter*, vedlegg 2). Stafettpinnen gir eit presist svar: meldingar som berre kopierer data, bør bli datadeling. Meldingar som overleverer ansvar, kan ikkje erstattast av datadeling — dei treng tvert om sterkare garantiar.
 
-### 1.3 Ynskja bruksmønster: meldinga ber ansvaret, ikkje nødvendigvis alle data
-Sjølv om det ikkje er ynskjeleg, så er det ein underliggjande teknisk skranke som det er naudsynet å kommentere på spesielt sidan den legg føringar for korleis meldingsutveksling fungerar grunnleggjande teknisk - storleik på meldingar.
+### 1.3 Ønskte bruksmønster: meldinga ber ansvaret, ikkje nødvendigvis alle dataa
+Ein underliggjande teknisk skranke må kommenterast særskilt, sjølv om han ikkje er ønskt, fordi han legg føringar for korleis meldingsutveksling fungerer teknisk: storleiken på meldingane.
 
 Det er to grunnleggjande tekniske løysingsmønster som kan brukast når data skal flyttast mellom to partar:
 
-* Overføring som dokument. Data blir samla opp i ei avgrensa mengd, pakka og sikra for så å bli overført som ein samla pakke. Dette er den digitale versjonen av eit brev.
-* Overføring som datastraum. Data blir "spelt av" frå avsendar og "tatt opp" hjå mottakar. Dette er den digitale versjonen av ein telefonsamtale.
+* **Overføring som dokument.** Dataa blir samla i ei avgrensa mengd, pakka og sikra, og deretter overførte som éin pakke. Dette er den digitale versjonen av eit brev.
+* **Overføring som datastraum.** Dataa blir «spelte av» hos avsendaren og «tekne opp» hos mottakaren. Dette er den digitale versjonen av ein telefonsamtale.
 
- Forskjellen teknisk er mengda data som det er mogleg å overføre. Når ein overfører som eit dokument, så må mottakar ha heile "brevet" tilgjengeleg før han kan behandle eller tolke det. I denne samanhengen så betyr det å sikre at mottatt informasjon er autentisk (ekte), at integriteten er intakt (ingen har klussa med innhaldet på vegen) og at ingen har hatt anledning til å lese innhaldet på vegen. Teknisk skjer dette i konvolutten som omsluttar dokumenta som blir formidla. Når ein overfører som datastraum så skjer denne sikringa på telefonlinja i stadan for i sjølve meldinga.
+Den tekniske skilnaden ligg i kor mykje data som kan overførast. Ved overføring som dokument må mottakaren ha heile «brevet» før det kan handsamast eller tolkast. Her betyr det å sikre at informasjonen er autentisk (ekte), at integriteten er intakt (ingen har tukla med innhaldet undervegs), og at ingen har hatt høve til å lese innhaldet undervegs. Teknisk skjer dette i konvolutten rundt dokumenta som blir formidla. Ved overføring som datastraum skjer sikringa på «telefonlinja», ikkje i sjølve meldinga.
 
-Som analogien tilseier så er datastraumar ein meir moderne versjon av dokument utveksling. Samstundes så er den tekniske realiteten at dei fleste løysingar som er tilknytt økosystemet for meldingsutveksling er baserte på brevtankegangen. 
+Som analogien tilseier, er datastraumar ein meir moderne variant av dokumentutveksling. Samstundes er den tekniske røynda at dei fleste løysingane i økosystemet for meldingsutveksling byggjer på brevtankegangen.
 
-Den tekniske utfordringa ein har med dokumentutveksling er storleik. Ein må på eitt eller anna nivå sette ei grense for kor store breva er, slik at mottakar kan skalere evna si til å opne og sjekke brevet ved mottak på ein robust og forsvarleg måte. Di større breva er, di høgre blir desse krava, både teknisk og kompetansemessig. 
+Den tekniske utfordringa med dokumentutveksling er storleiken. På eit eller anna nivå må det setjast ei grense for kor store breva kan vere, slik at mottakaren kan skalere evna si til å opne og kontrollere brevet ved mottak på ein robust og forsvarleg måte. Di større breva er, di strengare blir krava, både teknisk og kompetansemessig.
 
-Når meldingsutveksling er overlevering av ansvar, følgjer det dermed med eit tilrådd mønster for store mengder data: **send ein referanse til data, ikkje data sjølve.** Meldinga ber stafettpinnen: kven som tek over, kva saka gjeld og kvar grunnlaget ligg. Store filer blir henta frå der dei ligg, når mottakaren treng dei.
+Når meldingsutveksling er overlevering av ansvar, følgjer det dermed eit tilrådd mønster for store mengder data: **send ein referanse til dataa, ikkje dataa sjølve.** Meldinga ber stafettpinnen: kven som tek over, kva saka gjeld og kvar grunnlaget ligg. Store filer blir henta frå der dei ligg, når mottakaren treng dei.
 
 - **Dei fleste meldingar er små.** 94 % av DPO-meldingane er under 100 kB, og 89–94 % av DPV-meldingane er under 1 MB (Altinn 3, feb.–sep. 2026). Infrastrukturen bør dimensjonerast for det vanlege, ikkje for unntaket.
 - **Store filer er i praksis datadeling.** Røntgenbilete, kartdata, byggjesaksteikningar og videoopptak er data som blir gjort tilgjengelege — ikkje sjølve overleveringa. Mulighetsstudien opnar alt for dette: ei melding kan bestå av «kun metadata som refererer til dokument(er) lagret et annet sted».
-- **Det er mogleg å sende store filer** — Digdir sin test med strøymande Oxalis-NG klarte opptil 1 GB — men det flyttar kostnad og risiko (diskplass, tidsavbrot, krav til alle aksesspunkt) inn i eit nettverk som er laga for mange små overleveringar. Det grunnleggande poenget er uansett at det må settast ei grense, og testing dokumenterer at denne ikkje bør vera for høg av operasjonelle grunnar.
+- **Det er mogleg å sende store filer** — Digdir sin test med strøymande Oxalis-NG klarte opptil 1 GB — men det flyttar kostnad og risiko (diskplass, tidsavbrot, krav til alle aksesspunkt) inn i eit nettverk som er laga for mange små overleveringar. Det grunnleggjande poenget er uansett at det må setjast ei grense, og testinga viser at ho av operasjonelle omsyn ikkje bør vere for høg.
 - **Referansen må vere like trygg som meldinga.** Det krev:
   - tilgangsstyring: berre mottakaren (eller den hen delegerer til) kan hente,
   - integritet: ein hash av fila ligg i den signerte meldinga,
@@ -89,7 +89,7 @@ Mønsteret gjer at stafettpinnen kan gå raskt og sikkert, medan tunge data går
 
 ### 1.4 Konsekvensar for arkitekturen
 
-Meldingsutveksling føregår i eit mange til mange økosystem der det er varierande grad av digitale kapabilitetar og modenhetsgrad. Utfordringsbildet når ein skal lage fellesløysing for meldingsutveksling handlar like mykje om å sette krav til (eller løfte) den enkelte deltakar opp på eit nivå som gjer at både dei og dei mest avanserte verksemdene kan vera med i same økosystemet, som at det omhandlar å identifisere kva teknisk løysing som skal nyttast. Dette er på dette grunnlaget vi har landa på definisjonen av meldingsutveksling, og har identifisert følgjande som sentrale element som ei valgt løysing må støtte: 
+Meldingsutveksling skjer i eit mange-til-mange-økosystem der deltakarane har ulike digitale kapabilitetar og ulik modenheit. Når ein skal lage ei fellesløysing for meldingsutveksling, handlar utfordringa like mykje om å stille krav til (eller løfte) den enkelte deltakaren opp på eit nivå der både dei minst og dei mest avanserte verksemdene kan vere med i same økosystemet, som om å finne ut kva teknisk løysing som skal brukast. Det er på dette grunnlaget vi har landa på definisjonen av meldingsutveksling, og vi har identifisert følgjande sentrale element som den valde løysinga må støtte:
 
 - Meldingsutveksling treng **bevis for overlevering** (kven, kva, når) — kjem att i lag 2.
 - Meldingsutveksling treng **adressering til ein kapabilitet**, ikkje til ein person eller eit system.
