@@ -76,7 +76,7 @@ Når meldingsutveksling er overlevering av ansvar, følgjer det dermed eit tilr�
 
 - **Dei fleste meldingar er små.** 94 % av DPO-meldingane er under 100 kB, og 89–94 % av DPV-meldingane er under 1 MB (Altinn 3, feb.–sep. 2026). Infrastrukturen bør dimensjonerast for det vanlege, ikkje for unntaket.
 - **Store filer er i praksis datadeling.** Røntgenbilete, kartdata, byggjesaksteikningar og videoopptak er data som blir gjort tilgjengelege — ikkje sjølve overleveringa. Mulighetsstudien opnar alt for dette: ei melding kan bestå av «kun metadata som refererer til dokument(er) lagret et annet sted».
-- **Det er mogleg å sende store filer** — Digdir sin test med strøymande Oxalis-NG klarte opptil 1 GB — men det flyttar kostnad og risiko (diskplass, tidsavbrot, krav til alle aksesspunkt) inn i eit nettverk som er laga for mange små overleveringar. Det grunnleggjande poenget er uansett at det må setjast ei grense, og testinga viser at ho av operasjonelle omsyn ikkje bør vere for høg. 
+- **Det er mogleg å sende store filer** — Digdir sin test med strøymande Oxalis-NG klarte opptil 1 GB — men det flyttar kostnad og risiko (diskplass, tidsavbrot, krav til alle aksesspunkt) inn i eit nettverk som er laga for mange små overleveringar. Det grunnleggjande poenget er uansett at det må setjast ei grense, og testinga viser at ho av operasjonelle omsyn ikkje bør vere for høg.
 - **Referansen må vere like trygg som meldinga.** Det krev:
   - tilgangsstyring: berre mottakaren (eller den hen delegerer til) kan hente,
   - integritet: ein hash av fila ligg i den signerte meldinga,
@@ -85,9 +85,9 @@ Når meldingsutveksling er overlevering av ansvar, følgjer det dermed eit tilr�
 
 Mønsteret gjer at stafettpinnen kan gå raskt og sikkert, medan tunge data går den vegen som passar for dei.
 
-Anbefalt løysing er at tilrådinga er at ein introduserer ei anbefalt maksimumgrense for meldingar på t.d. 50 MB, men at dei tekniske løysingane blir skalerte til å kunne handtere vesentleg større meldingar, t.d. opp mot 1 GB. Tanken er at løysinga då handterer dei avvik som kan oppstå. Operasjonelt så bør ein følgje opp avsendarar som konsekvent sender meldingar som er stårre enn anbefalt maksimumgrense slik at ein får avklart om det er avsendar som må vurdere om meldingsutveksling er rett løysing, eller om ein må løfte anbefalt grense for heile økosystemet.
+Tilrådinga er å innføre ei tilrådd øvre grense for meldingar på til dømes 50 MB, men å dimensjonere dei tekniske løysingane for vesentleg større meldingar, til dømes opp mot 1 GB. Då kan løysinga handtere avvik når dei oppstår. Operasjonelt bør ein følgje opp avsendarar som jamt sender meldingar over den tilrådde grensa. Slik får ein avklart om avsendaren bør vurdere om meldingsutveksling er rett løysing, eller om grensa bør hevast for heile økosystemet.
 
- **[Figur: melding med referanse + hash → mottakar hentar fil frå lager/teneste. Avklar rolla til Altinn Formidling, som mulighetsstudien føreslår å slå saman med Altinn Melding.]**
+**[Figur: melding med referanse + hash → mottakar hentar fil frå lager/teneste. Avklar rolla til Altinn Formidling, som mulighetsstudien føreslår å slå saman med Altinn Melding.]**
 
 **[Figur: stafettpinne over fire hjørne — C1 gir frå seg, C4 tek over, AP-ane ber pinnen.]**
 
@@ -102,17 +102,17 @@ Meldingsutveksling skjer i eit mange-til-mange-økosystem der deltakarane har ul
 ---
 
 ## Del 2 — Trendar som endrar føresetnadene
-Produktgruppestrategien (vedteken 7.12.2023) og mulighetsstudien (januar–juli 2025) peikar begge på EU-initiativ, digitale lommebøker og nye utvekslingsmønster, men tek ikkje stilling til korleis dei påverkar arkitekturen. Studien seier sjølv: «Vi vet i dag for eksempel ikke hvordan innføringen av eIDAS 2.0 forordningen og Digital Lommebok vil kunne påvirke behov og muligheter». Basert på dette så tek vi i denne rapporten opp tre trendar som vi no har meir innsikt i og kan vudrere korleis dei påverkar meldingsutveksling.
+Produktgruppestrategien (vedteken 7.12.2023) og mulighetsstudien (januar–juli 2025) peikar begge på EU-initiativ, digitale lommebøker og nye utvekslingsmønster, men tek ikkje stilling til korleis dei påverkar arkitekturen. Studien seier sjølv: «Vi vet i dag for eksempel ikke hvordan innføringen av eIDAS 2.0 forordningen og Digital Lommebok vil kunne påvirke behov og muligheter». Denne rapporten tek difor opp tre trendar som vi no veit meir om, og vurderer korleis dei påverkar meldingsutveksling.
 
 ### 2.1 Kunstig intelligens og språkmodellar
 > [!note] Scenario, ikkje prognose
 > Del 2.1 skildrar moglege effektar. Dei er tekne med fordi dei påverkar kva arkitektur som er robust, ikkje fordi dei er sikre.
 
-Kunstig intelligens (KI) utviklar seg i eit rasande tempo. Endringar som før blei sett på som syklusar over fleire år er no nede på iterasjonar på månadar. Dette påverkar samfunnet på mange måtar, men i konteksten av meldingsutveksling så er det to effektar som er særskilt interessante:
+Kunstig intelligens (KI) utviklar seg i eit rasande tempo. Endringar som før gjekk i syklusar over fleire år, skjer no i iterasjonar på nokre månader. Dette påverkar samfunnet på mange måtar, men for meldingsutveksling er to effektar særleg interessante:
 
-**Effekt 1 — fagsystem kan lagast på ein ny måte.** Med agentisk koding kan nye skreddarsydde fagsystem byggjast og endrast i eit tempo og til ein kvalitet som ikkje var mogleg før, gitt at ein kompetent utviklar med domeneskunnskap er kodaren. 
+**Effekt 1 — fagsystem kan lagast på ein ny måte.** Med agentisk koding kan nye, skreddarsydde fagsystem byggjast og endrast i eit tempo og med ein kvalitet som ikkje var mogleg før – gitt at det er ein kompetent utviklar med domenekunnskap som styrer arbeidet.
 
-- *Scenario:* Det kan utfordre dagens forretningsmodell i sak/arkiv-marknaden: billeg hyllevare per etat/kommune, med inntening på tilpassingar og integrasjonar for kvar enkel kunde.
+- *Scenario:* Det kan utfordre dagens forretningsmodell i sak/arkiv-marknaden: billeg hyllevare per etat/kommune, med inntening på tilpassingar og integrasjonar for kvar enkelt kunde.
 - **Konsekvens for meldingsutveksling:** når fleire og meir varierte fagsystem dukkar opp raskare, må grensesnittet mot infrastrukturen vere *dokumentert, stabilt, opent og enkelt*. Det talar for standardar (eDelivery) og mot særnorske integrasjonspunkt eller tilpassingar.
 
 **Effekt 2 — agentar kan forhandle.** Før kravde samhandling streng interoperabilitet avtalt på førehand: detaljerte metadata for ruting bak døra, eller streng kapabilitetsregistrering slik at avsendaren sender rett. KI-agentar kan i større grad avklare dette undervegs, inspirert av Model Context Protocol (MCP).
@@ -120,17 +120,17 @@ Kunstig intelligens (KI) utviklar seg i eit rasande tempo. Endringar som før bl
 - Føresetnad: agentane forhandlar over sikre liner og **utvekslar ikkje sensitive data**, berre det som trengst for å finne rett mottakar.
 - Det flyttar kompleksitet frå førehandsstandardisering til køyretid, og ut av nettverket, nærare partane.
 
-Det er viktig å presisere at bruken av denne type teknologi ikkje fråtar dei kommuniserande partane for ansvar. Det er viktig å ha nok kontroll til å unngå feilruting, ha fokus på sporbarheit og etterleve forvaltnings og arkivlov. Samstundes er det potensielt store gevinstar å hente ved å legge til rette for bruken av denne type teknologi, både med tanke på sikkerheit, kvalitet og effektivitet.
+Det må presiserast at bruk av slik teknologi ikkje fritek partane som kommuniserer, for ansvar. Det trengst nok kontroll til å unngå feilruting, merksemd på sporbarheit, og etterleving av forvaltningslova og arkivlova. Samstundes kan det vere store gevinstar å hente ved å leggje til rette for slik teknologi, både for tryggleik, kvalitet og effektivitet.
 
-**Moglege konskevensar for meldingsutveksling**:
+**Moglege konsekvensar for meldingsutveksling:**
 
-* Ein kan fokusere meir på å legge til rette for nye og moderne løysingar og mindre på utfordringar med eldre fagsystem. God dokumentasjon av integrasjon og bruk vil gjere det lettare å lage lokale adapter, eller utvikle nye fagløysingar.
-* Ein må ha ein strategi for å handtere bruken av KI agentar.
+* Ein kan leggje meir vekt på å leggje til rette for nye og moderne løysingar, og mindre på utfordringane med eldre fagsystem. God dokumentasjon av integrasjon og bruk gjer det lettare å lage lokale adapterar eller utvikle nye fagløysingar.
+* Ein treng ein strategi for bruk av KI-agentar.
 
 ### 2.2 Tillitstenester blir allemannseige
 eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (COM(2025) 838) gjer tre ting tilgjengelege for alle på ein ny måte:
-- **Digital identitet** for personar og verksemder gjort enkelt og standardisert tilgjengeleg gjennom digitale lommebøker. For verksemder er dette ei "virtuell" lommebok, tenk på det som ei skyteneste. 
-- **Attestasjonar**, verifiserbare fakta om identiteten som kan delast med andre. Attestasjonane kan utstedast av frå offentlege registre (slik som verksemdsattest og skattettest), eller utstedast av verksemda sjølv (slik som ein attest på at ein kontrakt eksisterar). Ein kan og nytte attestatsjonar til **delegering av mandat** (fullmakt).
+- **Digital identitet** for personar og verksemder, gjort enkelt og standardisert tilgjengeleg gjennom digitale lommebøker. For verksemder er dette ei «virtuell» lommebok – tenk på ho som ei skyteneste.
+- **Attestasjonar**: verifiserbare fakta om identiteten som kan delast med andre. Attestasjonane kan utferdast av offentlege register (til dømes firmaattest og skatteattest) eller av verksemda sjølv (til dømes ein attest på at ein kontrakt finst). Attestasjonar kan òg brukast til **delegering av mandat** (fullmakt).
 - Tillitstenester slik som **tidsstempling, signering og forsegling**.
 
 **EBW og «secure communication channel».** Forslaget til forordning om European Business Wallets (COM(2025) 838) gir kvar lommebok ein eigen sikker kommunikasjonskanal med digital adresse som er tilgjengeleg gjennom ein felles europeisk katalog (European Digital Directory, art. 10). Juridisk er kanalen ei kvalifisert teneste for elektronisk rekommandert levering (QERDS): vedlegget, punkt 11 «Secure Legal Communication Channel», seier at kommisjonen skal «designate one qualified electronic registered delivery service that shall serve as the mandatory secure legal communication channel». Offentlege organ skal etter art. 16 kunne ta imot dokument og sende og motta varsel via lommebøker innan 24 månader etter at forordninga trer i kraft, med overgangsordning for sjølve kanalen til 36 månader.
@@ -139,24 +139,24 @@ eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (CO
 - **Lag 3 i denne rapporten er tenkt å liggje nær «secure communication channel», men i forkant av reguleringa.** Noreg kan byggje kapabiliteten no og tilpasse han når regelverket er klart (P4).
 - **Merk:** i forslaget dekkjer kanalen både bevis med rettsverknad (QERDS) og sikker kommunikasjon mellom lommebøker. Denne rapporten skil bevisst: lag 2 er **ikkje-kvalifisert ERDS**, og kvalifisering blir først aktuelt når regelverket krev det (sjå 4.2).
 
-**Moglege konsekvensar for meldingsutveksling**:
+**Moglege konsekvensar for meldingsutveksling:**
 
 - Autorisasjon kan uttrykkjast som attestasjon («approved supplier», autorisert tenesteleverandør) i staden for token frå ein nasjonal teneste. *(sjå 5.5 om ADR 0012/0017)*
 - Lommebøker kan bli endepunkt for sikker kommunikasjon — ein «reinkarnasjon av integrasjonspunktet».
 
 ### 2.3 Internasjonalisering — digitale landegrenser blir bygde ned
 
-Dei mykje omtalte Letta og Draghi rapportane som omtalar EU sitt behov for å bli meir konkurransedyktig, set søkelyset på viktigheita av å få EU sitt indre marknad til å fungere meir smertefritt. Det er identifisert fleire både tekniske og juridiske barrierar som no blir søkt fjerna. Noreg er gjennom EØS avtalen tilknytt den indre marknaden, og er dermed innafor "problemet", men når svaret er nye tverrgåande reguleringar for å etablere og utbreie digitale infrastrukturar og løysingar så gir EØS prosessen oss utfordringar. Dømer på konsekvensar er:
+Dei mykje omtalte Letta- og Draghi-rapportane om korleis EU kan bli meir konkurransedyktig, set søkjelyset på kor viktig det er at den indre marknaden fungerer smidigare. Fleire tekniske og juridiske barrierar er identifiserte, og EU arbeider no med å fjerne dei. Gjennom EØS-avtalen er Noreg ein del av den indre marknaden og dermed innanfor «problemet». Men når svaret er nye, tverrgåande reguleringar for å etablere og spreie digitale infrastrukturar og løysingar, gir EØS-prosessen oss utfordringar. Døme på konsekvensar:
 
-- EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden med Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EUBW. Desse har allereie eller snart tredd i kraft i EU, medan det er ukjent tidslinje for korleis desse blir ein del av EØS avtalen, og deretter norsk rett.
+- EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden med Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EUBW. Desse har alt tredd i kraft i EU eller gjer det snart, medan det er ukjent når dei blir ein del av EØS-avtalen og deretter norsk rett.
 - **Europeiske borgarar og verksemder kjem til Noreg med rettar knytte til identiteten og informasjonen sin.** Strategien har allereie «utenlandske personer med tilknytning til Norge» og «nordiske og europeiske virksomheter» som målgrupper, men løysingane er bygde for norske identifikatorar og norske tenester (KRR, Maskinporten, Altinn).
 - Norsk digitalisering har hittil vore god på særnorske problem. **Den neste endringsbølgja er å leggje til rette for data- og tillitsdeling på tvers av landegrenser — sikkert og tillitsvekkjande.**
 - **EØS-status:** eIDAS 2, EBW og ViDA er ikkje tekne inn i EØS-avtalen enno. Noreg kan likevel førebu seg, og Digdir kan forankre retninga med eigne verkemiddel (digitaliseringsrundskrivet) før regelverket gjeld.
 
-**Moglege konsekvensar for meldingsutveksling**:
+**Moglege konsekvensar for meldingsutveksling:**
 
-* Ein må vera i stand til å både ta i mot og sende meldingar til utanlandske personar og verksemder. 
-* Ein må halde oversikt over korleis andre fellesløysingar utviklar seg for å sikre heilheitleg arkitektur og ansvarsdeling for handtering av utanlandske personar og verksemder.
+* Ein må kunne både ta imot meldingar frå og sende meldingar til utanlandske personar og verksemder.
+* Ein må følgje med på korleis andre fellesløysingar utviklar seg, for å sikre heilskapleg arkitektur og ansvarsdeling i handteringa av utanlandske personar og verksemder.
 
 ---
 
@@ -165,7 +165,7 @@ Mulighetsstudien har seks vurderingskriterium for porteføljen (tilgjengelegheit
 
 ### 3.1 Tre sett prinsipp
 
-Rapporten baserer seg på følgjande kjelder: 
+Rapporten byggjer på desse kjeldene:
 
 | Nivå | Kjelde | Status |
 |---|---|---|
@@ -173,7 +173,7 @@ Rapporten baserer seg på følgjande kjelder:
 | Noreg | Digdir sine overordna arkitekturprinsipp — 7 prinsipp | «obligatoriske for statlig sektor og anbefalte for kommunesektoren» |
 | Nettverk | OpenPeppol sine *characteristics* og *principles* | Styrande for Peppol-arkitekturen |
 
-I denne samanhengen så er OpenPeppol sine prinsipp tatt inn fordi Peppol-nettverket er eit eksisterande storskala eDelivery/meldingsutvekslingsnettverk.
+OpenPeppol sine prinsipp er tekne med fordi Peppol-nettverket er eit eksisterande eDelivery- og meldingsutvekslingsnettverk i stor skala.
 
 ### 3.2 Dei viktigaste for dette problemområdet
 
@@ -186,9 +186,9 @@ I denne samanhengen så er OpenPeppol sine prinsipp tatt inn fordi Peppol-nettve
 | P5 | **Gjenbruk det som finst** | Nye særløysingar har kosta mykje og fått lita utbreiing (strategien, prioritert område 3). | Digdir 5 · EIF: gjenbruk |
 | P6 | **Tillit må vere eksplisitt** | Kven stolar på kven, og kvifor? Offentleg er ikkje automatisk meir til å stole på enn privat. | Digdir 7 · Peppol: confidentiality, integrity, authenticity, authorisation |
 
-Prinsippa er ikkje ein fasit, men gir eit rammeverk for å vurdere og samanlikne forskjellige alternative løysingar. Prinsippa synleggjer også spenningar, slik som P4 - halde dører opne - sett opp mot kostnadseffektivitet. 
+Prinsippa er ingen fasit, men eit rammeverk for å vurdere og samanlikne alternative løysingar. Dei synleggjer òg spenningar, til dømes mellom P4 (hald dører opne) og kostnadseffektivitet.
 
-Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A). 
+Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A).
 
 ---
 
