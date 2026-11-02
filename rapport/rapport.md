@@ -148,15 +148,15 @@ eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (CO
 
 Dei mykje omtalte Letta- og Draghi-rapportane om korleis EU kan bli meir konkurransedyktig, set søkjelyset på kor viktig det er at den indre marknaden fungerer smidigare. Fleire tekniske og juridiske barrierar er identifiserte, og EU arbeider no med å fjerne dei. Gjennom EØS-avtalen er Noreg ein del av den indre marknaden og dermed innanfor «problemet». Men når svaret er nye, tverrgåande reguleringar for å etablere og spreie digitale infrastrukturar og løysingar, gir EØS-prosessen oss utfordringar. Døme på konsekvensar:
 
-- EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden med Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EUBW. Desse har alt tredd i kraft i EU eller gjer det snart, medan det er ukjent når dei blir ein del av EØS-avtalen og deretter norsk rett.
+- EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden med regulatoriske verkemiddel som til dømes Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EUBW. Desse har alt tredd i kraft i EU eller gjer det snart, medan det er ukjent når dei blir ein del av EØS-avtalen og deretter norsk rett.
 - **Europeiske borgarar og verksemder kjem til Noreg med rettar knytte til identiteten og informasjonen sin.** Strategien har allereie «utenlandske personer med tilknytning til Norge» og «nordiske og europeiske virksomheter» som målgrupper, men løysingane er bygde for norske identifikatorar og norske tenester (KRR, Maskinporten, Altinn).
 - Norsk digitalisering har hittil vore god på særnorske problem. **Den neste endringsbølgja er å leggje til rette for data- og tillitsdeling på tvers av landegrenser — sikkert og tillitsvekkjande.**
 - **EØS-status:** eIDAS 2, EBW og ViDA er ikkje tekne inn i EØS-avtalen enno. Noreg kan likevel førebu seg, og Digdir kan forankre retninga med eigne verkemiddel (digitaliseringsrundskrivet) før regelverket gjeld.
 
 **Moglege konsekvensar for meldingsutveksling:**
 
-* Ein må kunne både ta imot meldingar frå og sende meldingar til utanlandske personar og verksemder.
-* Ein må følgje med på korleis andre fellesløysingar utviklar seg, for å sikre heilskapleg arkitektur og ansvarsdeling i handteringa av utanlandske personar og verksemder.
+* Ein må kunne både ta imot meldingar frå og sende meldingar til europeiske personar og verksemder.
+* Ein må følgje med på korleis andre fellesløysingar utviklar seg, for å sikre heilskapleg arkitektur og ansvarsdeling i handteringa av europeiske personar og verksemder.
 
 ---
 
@@ -196,15 +196,43 @@ Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A).
 
 **[Figur: tre lag med kva som blir sett/garantert per lag og kven som eig laget.]**
 
-
+Diskusjonen rundt meldingsutveksling er komplisert. For å gjere dette enklare og meir strukturert, så legg denne rapporten ein tredelt lagdeling til grunn. Tenke gjerne på dette som ei trapp der ein for kvart trinn skrur til eigenskapane og kapabilitetane. Laga er ikkje ekskluderande i den forstand at alle lag mest sannsynleg kjem til å sameksistere over tid. 
 
 ### 4.1 Lag 1 — eDelivery: dør til dør
-- Mange-til-mange, oppslag via SML/SMP, PKI og avtaleverk. Peppol er implementasjonen.
-- **Teknisk sikkert:** signert og kryptert transport mellom aksesspunkt (AS4), sertifikat utferda under Peppol-PKI.
-- **Juridisk sikkert:** tenesteleverandøren er under **kontrakt med kunden sin** og under Peppol-avtaleverket. I tillegg gjeld generell regelverksutvikling for alle: eIDAS, GDPR og NIS2. ISO 27001 blir obligatorisk for Peppol-tenesteleverandørar frå 1.10.2027 — eit krav som følgjer med når ein vel Peppol.
-- **Aksesspunktet er ikkje utan ansvar.** Det kan regulerast med godkjenning/akkreditering av tenesteleverandørar og standardkontraktar — ikkje berre med teknologi.
+
+Grunnmuren i meldingsutveksling basert på "klassisk" eDelivery, ein postmann som tar i mot ein ferdig adressert konvolutt og sørgjer for at denne kjem fram til mottakaren som den er adressert til. Dette gir ein felles infrastruktur for mange til mange kommunikasjon der avsendar og mottakar ikkje treng å kjenne til kvarandre på førehand for å kommunisere digitalt. For å gjere analysen enkelt legg vi Peppol-nettverket til grunn (eDelivery som teknisk løysing er og noko som EU har som "standard" byggestein i sin arkitektur). Poenget er at dette handlar om meir enn berre teknisk løysing, det handlar like mykje om styrings og forvaltningsregime.
+
+Den grunnleggande arkitekturen er det som er kjent som 4-hjørnes modellen. Analogien som kan forklare denne er mobiltelefoni. Alle brukarar som har ein mobiltelefon (hjørne 1 og 4) må knytte seg til ein mobiltelefonoperatør (hjørne 2 og 3) for å kunne kommunisere med andre. Kvar enkelt brukar kan velje eit abonnement som er tilpassa sine eigne behov, både med tanke på kostnad og funksjonalitet, samtidig er det nok at ein kjenner til mobilnummeret til mottakar ein ynskjer å ha kontakt med, uavhengig av kva mobiloperatør mottakar nyttar. OpenPeppol er i denne analogien organet som handterar krava og reglane som ein mobiloperatør må følgje med tanke på teknisk interoperabilitet (AS4), registrering av kven som er ansvarleg for kva brukar (SML/SMP) og økonmiske køyrereglar (fri roaming). 
+
+eDelivery dør til dør gir med andre ord:
+
+* Dynamisk oppslag av kva tjenestetilbydar (hjørne 3) som er ansvarleg for ein gitt mottakar (SML/SMP)
+* Standardisert kommunikasjon mellom tjenestetilbydarar (hjørne 2 og 3) basert på AS4
+* PKI for å bevise at ein er ein gyldig tjenestetilbydar ("medlemsbevis")
+* Standardisert nivå for informasjonssikkerheit, i Pepool betyre dette ISO27001 sertifisering innan 1.10.2027.
+
+Jurisisk blir dette sikra ved at:
+
+* Tjenesteleverandør er under kontrakt med kunden/brukaren sin. Avtalen regulerer ansvarsfordeling og sikring av kommunikasjon mellom dei.
+* Tjenesteleverandør er under kontrakt med OpenPeppol, noko som binder han mot dei felles køyrereglane som det er einigheit om der.
+* Tjenesteleverandør er underlagt gjeldande lova og reglar for den tenesta dei leverer, slik som eIDAS, GDPR og NIS2.
+
+Moglegheiter som sentralforvaltar av eit domene:
+
+* Godkjenning (akkreditering) av tjenesteleverandørar gjennom Peppol sitt avtaleverk. Her kan ein sette høgre krav enn det som blir regulert gjennom standard Peppol avtale. Døme på dette kan vera standardisert API mot brukarar eller bruk av maskinporten til autentisering.
+* Anbefalte standardskontraktar som brukarar kan nytte når dei skal anskaffe tjenestetilbydar, samt veiledning i korleis ein bør forvalte og følgje opp ein slik avtale for å nå ynskja kvalitet og sikkerheitsnivå.
 
 ### 4.2 Lag 2 — ERDS: bevis med rettsverknad
+
+eIDAS inneheld lovhjemlar som blir nytta til å gje forskjellige grader av juridisk virkning av å benytte seg av meldingstjenester. Desse hjemlane peikar i dag på ETSI ERDS standardane (Electronic Registered Delivery Service). Grunntaken er at ein skal ha rettsleg grunnlag for kven sendte, kven tok i mot, kva og når. Dette blir gjort ved å lagring av bevis når handlingar er utførte, samt gjere desse tilgjengelege for sluttbrukarar ved behov.
+
+eIDAS 2.0 opererer med to nivå når det gjeld slike meldingstenester:
+
+* Kvalifiserte meldingstjenester (QERDS). Kan berre leverast av kvalifiserte leverandørar. Kvalifisering blir gjort etter eIDAS 2.0 reguleringa og medfører at ein leverandøren blir lagt inn på lista over kvalifiserte tillitstjenesteleverandørar (QERDSSP). Dette er ein kostbar prosess. Meldingar som er leverte gjennom ein QERDS har automatisk juridisk virkning både i og på tvers av landegrenser i EU/EØS. Litt forenkla - ved tvist er det mottakar som må bevise at noko har gått feil med leveringa.
+* Ikkje-kvalifiserte meldingstjenester (ERDS). Kan leverast av alle som etterlever ETSI ERDS arkitekturen. Ein må ikkje gjennom ein kvalifiseringsprosess, men eIDAS myndigheiten kan gjennomføre tilsyn av tilbydaren for å verifisere at tenesta etterlever lovkrava. Meldingar som blir sende gjennom ein ERDS kan ha juridisk verknad. Ved tvist så er det opp til avsendar å bruke bevisa i infrastrukturen til å dokumentere at meldinga er levert.
+
+
+
 - Elektronisk rekommandert levering (ERDS) gir **bevis for sending og mottak**: kven sende, kven tok imot, kva og når.
 - **Lag 2 er ikkje-kvalifisert ERDS — ikkje QERDS.** Valet er bevisst:
   - *Kostnad:* kvalifisering krev samsvarsvurdering, tilsyn og oppføring på tillitslista. Det er dyrt for tenesteleverandørane og dermed for brukarane.
