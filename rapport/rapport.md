@@ -157,6 +157,7 @@ Dei mykje omtalte Letta- og Draghi-rapportane om korleis EU kan bli meir konkurr
 
 * Ein må kunne både ta imot meldingar frå og sende meldingar til europeiske personar og verksemder.
 * Ein må følgje med på korleis andre fellesløysingar utviklar seg, for å sikre heilskapleg arkitektur og ansvarsdeling i handteringa av europeiske personar og verksemder.
+* Ein må handtere det juridiske gapet mellom norsk og europeisk regulering.
 
 ---
 
@@ -173,20 +174,20 @@ Rapporten byggjer på desse kjeldene:
 | Noreg | Digdir sine overordna arkitekturprinsipp — 7 prinsipp | «obligatoriske for statlig sektor og anbefalte for kommunesektoren» |
 | Nettverk | OpenPeppol sine *characteristics* og *principles* | Styrande for Peppol-arkitekturen |
 
-OpenPeppol sine prinsipp er tekne med fordi Peppol-nettverket er eit eksisterande eDelivery- og meldingsutvekslingsnettverk i stor skala.
+OpenPeppol sine prinsipp er tekne med fordi Peppol-nettverket er eit eksisterande eDelivery- og meldingsutvekslingsnettverk i stor skala som har vist seg å skalere.
 
 ### 3.2 Dei viktigaste for dette problemområdet
 
 | # | Prinsipp | Kvifor det er viktig her | Forankring |
 |---|---|---|---|
-| P1 | **Tre lag — stram til per lag** | Ikkje alle meldingar treng same tryggleik. Krav som gjeld alle, kostar alle. | Peppol: separation of payload and transfer · EIF: proporsjonalitet |
-| P2 | **Lausast mogleg kopling mellom avsendar og mottakar** | Avsendaren skal ikkje kjenne mottakaren sin plattform, organisering eller sertifikat. «Det viktige for avsendar er at meldinga faktisk kjem fram – ikkje kvar den går via.» | Peppol: loose coupling, dynamic discovery, *connect once – reach all* |
-| P3 | **Løys kompleksitet nær kjelda** | Roller, intern ruting og autorisasjonsreglar høyrer til mottakaren. | Digdir 2: rett nivå · EIF: subsidiaritet |
+| P1 | **Tre lag — stram til per lag** | Meldingsutveksling er ikkje "one size fits all", til dømes treng ikkje alle meldingar same tryggleik. Krav som gjeld alle, kostar alle. | Peppol: separation of payload and transfer · EIF: proporsjonalitet |
+| P2 | **Lausast mogleg kopling mellom avsendar og mottakar** | Avsendaren skal ikkje vera avhengig av å kjenne mottakaren sin plattform, organisering eller integrasjonsarkitektur. «Det viktige for avsendar er at meldinga faktisk kjem fram – ikkje kvar den går via.» | Peppol: loose coupling, dynamic discovery, *connect once – reach all* |
+| P3 | **Løys kompleksitet nær kjelda** | Roller, intern ruting og autorisasjonsreglar høyrer til mottakaren. Meldingar går "til døra". | Digdir 2: rett nivå · EIF: subsidiaritet |
 | P4 | **Hald dører opne** | Lommebøker, nye protokollar og EU-krav kjem. Vel det som kan endrast utan omkamp. | Peppol: flexible – adaptable · EIF: teknologinøytralitet |
 | P5 | **Gjenbruk det som finst** | Nye særløysingar har kosta mykje og fått lita utbreiing (strategien, prioritert område 3). | Digdir 5 · EIF: gjenbruk |
-| P6 | **Tillit må vere eksplisitt** | Kven stolar på kven, og kvifor? Offentleg er ikkje automatisk meir til å stole på enn privat. | Digdir 7 · Peppol: confidentiality, integrity, authenticity, authorisation |
+| P6 | **Tillit må vere eksplisitt** | Kven stolar på kven, og kvifor? Offentlege tjenester er ikkje automatisk meir til å stole på enn privat. | Digdir 7 · Peppol: confidentiality, integrity, authenticity, authorisation |
 
-Prinsippa er ingen fasit, men eit rammeverk for å vurdere og samanlikne alternative løysingar. Dei synleggjer òg spenningar, til dømes mellom P4 (hald dører opne) og kostnadseffektivitet.
+Prinsippa er ingen fasit, men eit rammeverk for å vurdere og samanlikne alternative løysingar. Dei kan og nyttast til å synleggjere spenningar, til dømes mellom P4 (hald dører opne) og kostnadseffektivitet.
 
 Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A).
 
@@ -224,6 +225,8 @@ Moglegheiter for den sentrale forvaltaren av eit domene:
 
 ### 4.2 Lag 2 — ERDS: bevis med rettsverknad
 
+Ein ting er å sende eit brev i posten, men om innhaldet er av ein slik karakter at det kan bli ei rettstvist av det i etterkant? Eller der du som avsendar må kunne syne til at det er sendt for å fortsette din eigen interne prosess? Med analogien med postmannen så vil ein tenke på dette som rekommanderte brev med sporing - altså at meldingstenesta kan dokumentere kva ein har gjort for å få fram brevet, og at mottakar har annerkjent at han har mottatt det.
+
 eIDAS har heimlar som gir ulike grader av rettsverknad når ein brukar slike meldingstenester. Heimlane viser i dag til ETSI-standardane for ERDS (Electronic Registered Delivery Service). Grunntanken er at ein skal ha rettsleg grunnlag for kven som sende, kven som tok imot, kva og når. Det skjer ved at bevis blir lagra når handlingane blir utførte, og gjorde tilgjengelege for sluttbrukarane ved behov.
 
 eIDAS skil mellom to nivå for slike meldingstenester (alt i forordninga frå 2014, som gjeld i Noreg):
@@ -231,24 +234,46 @@ eIDAS skil mellom to nivå for slike meldingstenester (alt i forordninga frå 20
 * **Kvalifiserte tenester (QERDS)** kan berre leverast av kvalifiserte tilbydarar. Kvalifiseringa skjer etter eIDAS og fører til at tilbydaren blir oppført på tillitslista som kvalifisert tillitstenesteleverandør (QTSP). ETSI EN 319 521 kallar ein slik tilbydar ein QERDSP. Prosessen er kostbar. Meldingar levert gjennom ei QERDS har automatisk rettsverknad både nasjonalt og over landegrensene i EU/EØS. Litt forenkla: ved tvist er det mottakaren som må prove at noko gjekk gale med leveringa.
 * **Ikkje-kvalifiserte tenester (ERDS)** kan leverast av alle som følgjer ETSI-arkitekturen for ERDS. Det krevst verken kvalifisering eller løyve på førehand. Tilsynsmyndigheita for eIDAS kan likevel føre etterhandstilsyn med tilbydaren for å kontrollere at tenesta oppfyller lovkrava, og kan gripe inn om ho ikkje gjer det. Meldingar sende gjennom ei ERDS kan ha rettsverknad. Ved tvist er det opp til avsendaren å bruke bevisa i infrastrukturen til å dokumentere at meldinga er levert.
 
+Lag 2 i den føreslegne trelagsmodellen er tenkt å gje: 
+
 - Elektronisk rekommandert levering (ERDS) gir **bevis for sending og mottak**: kven sende, kven tok imot, kva og når.
-- **Lag 2 er ikkje-kvalifisert ERDS — ikkje QERDS.** Valet er bevisst:
+- **Laget er ikkje-kvalifisert ERDS — ikkje QERDS.** Valet er bevisst:
   - *Kostnad:* kvalifisering krev samsvarsvurdering, tilsyn og oppføring på tillitslista. Det er dyrt for tenesteleverandørane og dermed for brukarane.
-  - *Marknad:* det finst, så vidt vi kjenner til, ingen kvalifiserte tilbydarar av ERDS (QERDSP) i Noreg. Til samanlikning har Noreg rundt 60 OpenPeppol-medlemmer, dei fleste tenesteleverandørar. **[stadfest mot tillitslista til Nkom og talet på norske Peppol-tenesteleverandørar]**
-  - *Effekt:* ERDS kombinert med sterk digital identitet (EUBW-identitet og attestasjonar) gir truleg mykje av den same tilliten som kvalifisering — utan kostnaden. *(advisory)*
-  - *Regelverk:* eIDAS 2 gjeld ikkje i Noreg enno. eIDAS-forordninga frå 2014 er gjennomført i norsk rett, og ho seier at bevis frå ei ikkje-kvalifisert ERDS ikkje skal avvisast som prov berre fordi det er elektronisk eller ikkje kvalifisert (art. 43 nr. 1). Kvalifisert nivå gir i tillegg presumsjon for integritet, sending og mottak (art. 43 nr. 2). **[stadfest norsk gjennomføring og ordlyd]**
+  - *Marknad:* det finst, så vidt vi kjenner til, ingen kvalifiserte tilbydarar av ERDS (QERDSP) i Noreg. Til samanlikning har Noreg rundt 60 OpenPeppol-medlemmer, dei fleste tenesteleverandørar.
+  - *Effekt:* ERDS kombinert med sterk digital identitet (EUBW-identitet og attestasjonar) gir truleg mykje av den same tilliten som kvalifisering — utan kostnaden.
+  - *Regelverk:* eIDAS 2 gjeld ikkje i Noreg enno. eIDAS-forordninga frå 2014 er gjennomført i norsk rett, og ho seier at bevis frå ei ikkje-kvalifisert ERDS ikkje skal avvisast som prov berre fordi det er elektronisk eller ikkje kvalifisert (art. 43 nr. 1). Kvalifisert nivå gir i tillegg presumsjon for integritet, sending og mottak (art. 43 nr. 2).
 - **Prinsipp: ikkje gå i retning QERDS før ein må.** Arkitekturen skal gjere det mogleg å løfte lag 2 til kvalifisert nivå seinare (P4), men kvalifisering blir først aktuelt når regelverk (t.d. EBW-kanalen) krev det.
 - Svarer direkte på stafettpinnen: *når* og *til kven* ansvaret vart overlevert.
-- Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. **[vis gapanalysen kort, utan intern OpenPeppol-detalj]**
-- Utkastet til Digdir har «to og eit halvt lag»: lag 2 manglar som eige lag.
+- Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. Men det er mogleg å sette krav til tjenestetilbydarane gjennom avtaleverket slik at dette gapet blir dekka.
 
 ### 4.3 Lag 3 — ende-til-ende: hjørne 1 og hjørne 4
+
+Enkelte meldingar inneheld særs sensitiv informasjon, til dømes helseopplysningar, som berre skal kunne opnast av den som er den identifiserte mottakaren. I postmann-analogien vår så er dette eit brev som ikkje berre blir sendt rekommandert med sporing, men at brevet i tillegg er lagt i ei sikker veske med kodelås, der det er berre dei angitte mottakaren som har koden som skal til for å opne låsen.
+
+Teknisk så realiserer ein dette med kryptering. Litt forenkla så blir dette gjort ved at mottakar deler ein offentleg nøkkel som avsendar nyttar til å sikre innhaldet på ein slik måte at det er berre den som innehar den private delen av den same nøkkelen som kan opne det. Det betyr at, i motseting til i lag 1 og 2, så må avsendar i lag 3 kjenne til tekniske detaljar om mottakar. Både avsendar og mottakar må ha den tekniske kapabiliteten som skal til for å både lage, sikre, opne og forstå innhaldet som blir overlevert. Det er fortsatt mogleg å nytte seg av lag 1 eller 2 for å gjere sjølve overlevering av meldinga mellom dei to partane.
+
+Erfaringsmessig så gir dette laget to konkrete utfordringar:
+
+* Utvikling, drift og forvaltning av skal komponenten som skal utføre kryptering og dekryptering er teknisk komplisert og krevjande.
+* Feilsporing av meldingar som ikkje kjem fram er komplisert og involverar fleire parter.
+
+Utfordringane kjem av det enkle fakta at dette må skje heilt ute hjå sluttbrukar av løysinga for at ekte ende til ende sikring skal skje. Det er ein evig balanse mellom kva "sikker" eigentleg betyr - for sikkerheit er meir enn konfidensialitet. Ein må ha ei robust løysing som blir stolt på.
+
+Oppsummert:
+
 - Lag 3 er annleis fordi det **involverer partane sjølve**: kryptering og signering frå C1 til C4.
 - **Prisen for ekte ende-til-ende** er at kapabiliteten må finnast hos både avsendar og mottakar, i deira eigne system — ikkje berre nøklar, men òg innhald og pakking. Ende-til-ende gjer aksesspunktet til rein transport.
 - Ein må alltid seie **kvar ende-til-ende sluttar**: fagsystem, verksemd, plattform (Altinn, KS, NHN, postkasseleverandør) eller lommebok.
 - **Dialog i staden for melding.** Moderne protokollar som IETF MLS (Messaging Layer Security, RFC 9420) og Wallet Messaging Protocol (WMP, uavhengig utkast) gjer det mogleg å føre ein sikker dialog — ikkje berre sende ei melding. WMP har utvidingar for ERDS-bevis og eDelivery/AS4. *(WMP er eit utkast, ikkje standard.)*
 
-### 4.4 Ein idé: agentar som finn rett mottakar
+### 4.4 Dynamisk oppslag - nøkkelfunksjonen som gir fleksibilitet
+
+SML/SMP mønsteret skapar uavhengigheit mellom avsendar og mottakar. Mottakar annonserer kva han støttar, og det er opp til avsendar å handtere kva kapabilitetar han benyttar seg av. Utfordringa med SML/SMP ariktekturen er todelt:
+
+* Den legg opp til at ei verksemd samlar alle sine kapabilitetar i ein SMP instans. I realiteten så kan desse vera spreidde over fleire forskjellige tjenestetilbydarar i økosystemet (for eksempel relatert til forskjellige fagsystem), og det er ingen regel som seier at tjenestetilbydarar får tilgang til den SMPen som har ansvar for den gitte mottakaren. 
+* Den legg opp til at du faktisk veit kva identifikator du skal sende til. Organisasjonar er komplekse strukturar i seg sjølve, og enkelte offentlege tenester er levert gjennom felles organisasjonar som spenner på tvers, slik som interkommunale samarbeid. 
+
+##### Ein idé: agentar som finn rett mottakar
 *Hypotetisk døme — kan bytast ut.*
 
 **Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». Løysinga er utvikla av KS Digital på vegne av Bufdir. I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. For ein privatperson kan det vere ein barriere: hen veit ikkje alltid kva kommune, kva interkommunalt samarbeid eller kva kontor som har ansvaret. *(Bufdir.no; KS Digital-rolla og mottakarvalet: Rune, ikkje stadfesta skriftleg)*
@@ -259,7 +284,7 @@ Ein mogleg framtidig flyt:
 3. Mottakaren sin agent svarar med eit konkret endepunkt og ein nøkkel.
 4. Meldinga blir send ende-til-ende-kryptert direkte til rett mottakar, med bevis for overlevering (lag 2) og kvittering til meldaren.
 
-Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsendaren treng ikkje kjenne korleis kommunen er organisert. Stafettpinnen kjem fram sjølv om løparen ikkje veit kven som står klar. **[Avgrensing: ein idé til utprøving, ikkje ei tilråding. Krev juridisk vurdering av ansvar ved feilruting, logging og kva som er sensitive opplysningar i forhandlingssteget.]**
+Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsendaren treng ikkje kjenne korleis kommunen er organisert. Stafettpinnen kjem fram sjølv om løparen ikkje veit kven som står klar. 
 
 ### 4.5 Kven eig kva lag?
 | Lag | Kven eig | Kva Digdir kan gjere no |
