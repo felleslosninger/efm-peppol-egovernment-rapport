@@ -148,7 +148,7 @@ eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (CO
 
 Dei mykje omtalte Letta- og Draghi-rapportane om korleis EU kan bli meir konkurransedyktig, set søkjelyset på kor viktig det er at den indre marknaden fungerer smidigare. Fleire tekniske og juridiske barrierar er identifiserte, og EU arbeider no med å fjerne dei. Gjennom EØS-avtalen er Noreg ein del av den indre marknaden og dermed innanfor «problemet». Men når svaret er nye, tverrgåande reguleringar for å etablere og spreie digitale infrastrukturar og løysingar, gir EØS-prosessen oss utfordringar. Døme på konsekvensar:
 
-- EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden med regulatoriske verkemiddel, til dømes Interoperable Europe Act (forordning (EU) 2024/903), eIDAS 2 og EUBW. Desse har alt tredd i kraft i EU eller gjer det snart, medan det er ukjent når dei blir ein del av EØS-avtalen og deretter norsk rett.
+- EU arbeider aktivt med å fjerne digitale grenser i den indre marknaden med regulatoriske verkemiddel, til dømes Interoperable Europe Act (forordning (EU) 2024/903) og eIDAS 2, som har tredd i kraft i EU, og forslaga til forordning om europeiske lommebøker for verksemder (EBW, COM(2025) 838) og ny forordning om offentlege anskaffingar (Public Procurement Act, COM(2026) 590). Anskaffingsforslaget byggjer på eit felles interoperabilitetsnettverk for kommunikasjon i anskaffingsprosessen og krev at plattformene støttar lommebøkene for verksemder. Det er ukjent når desse blir ein del av EØS-avtalen og deretter norsk rett.
 - **Europeiske borgarar og verksemder kjem til Noreg med rettar knytte til identiteten og informasjonen sin.** Strategien har allereie «utenlandske personer med tilknytning til Norge» og «nordiske og europeiske virksomheter» som målgrupper, men løysingane er bygde for norske identifikatorar og norske tenester (KRR, Maskinporten, Altinn).
 - Norsk digitalisering har hittil vore god på særnorske problem. **Den neste endringsbølgja er å leggje til rette for data- og tillitsdeling på tvers av landegrenser — sikkert og tillitsvekkjande.**
 - **EØS-status:** eIDAS 2, EBW og ViDA er ikkje tekne inn i EØS-avtalen enno. Noreg kan likevel førebu seg, og Digdir kan forankre retninga med eigne verkemiddel (digitaliseringsrundskrivet) før regelverket gjeld.
@@ -245,6 +245,12 @@ Lag 2 i den føreslegne trelagsmodellen er tenkt å gi:
 - Svarer direkte på stafettpinnen: *når* og *til kven* ansvaret vart overlevert.
 - Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. Det er likevel mogleg å stille krav til tenesteleverandørane gjennom avtaleverket, slik at gapet blir dekt.
 
+**Treng ein krav i forskrift?** Det er drøfta å ta inn krav om ERDS i eForvaltningsforskrifta. Før det bør ein avklare kva eIDAS alt gir:
+
+- eIDAS (2014) gjeld som norsk lov gjennom lov om elektroniske tillitstenester (2018). Rettsverknaden av ERDS-bevis (art. 43) og krava til tilbydarane følgjer difor alt av eIDAS, og treng ikkje gjentakast i ei forskrift.
+- eIDAS seier derimot ikkje *når* forvaltninga skal bruke rekommandert sending. Det er eit nasjonalt spørsmål, og det er her ei forskrift eventuelt kan gjere ein skilnad – til dømes ved å krevje bevis for bestemte meldingstypar.
+- Ei forskrift bør ikkje binde nivået (kvalifisert eller ikkje-kvalifisert) tettare enn nødvendig. EBW-forslaget (art. 16) vil krevje at offentlege organ kan ta imot gjennom QERDS-kanalen når det blir teke inn i EØS-avtalen, og nasjonale krav bør kunne leve side om side med det.
+
 ### 4.3 Lag 3 — ende-til-ende: hjørne 1 og hjørne 4
 
 Enkelte meldingar inneheld særs sensitiv informasjon, til dømes helseopplysningar, som berre den identifiserte mottakaren skal kunne opne. I postmann-analogien er dette eit brev som ikkje berre blir sendt rekommandert med sporing, men som i tillegg ligg i ei veske med kodelås – og berre den oppgitte mottakaren har koden.
@@ -303,7 +309,7 @@ Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), med
 - **Denne rapporten byggjer på begge og vurderer dei mot prinsippa (del 3) og trelagsmodellen (del 4).**
 
 ### 5.2 Kvifor Peppol — direkte argument
-- **Lag 1 finst og fungerer i skala:** 1195 verksemder er knytte til Peppol eGovernment, 795 av dei offentlege (2025); DPI går over Peppol og har 1009 offentlege avsendarverksemder (*Meldinger og muligheter*, tabell 2). Noreg er nest største jurisdiksjon i heile Peppol-nettverket (14,6 mill. mottekne dokument i april 2026, OpenPeppol).
+- **Lag 1 finst og fungerer i skala:** 1195 verksemder er knytte til Peppol eGovernment, 795 av dei offentlege (2025); DPI går over Peppol og har 1009 offentlege avsendarverksemder (*Meldinger og muligheter*, tabell 2). Noreg er nest største jurisdiksjon i heile Peppol-nettverket (14,6 mill. mottekne dokument i april 2026, OpenPeppol). Til samanlikning hadde 204 verksemder teke i bruk eFormidling per 1.1.2026, og det vart sendt over 10,6 millionar forsendingar i 2025 («Høring – forslag til endringer i eForvaltningsforskriften», Digitaliserings- og forvaltningsdepartementet 2.9.2026, høyringsnotatet pkt. 3.8). Tala gjeld ulike populasjonar og kan ikkje leggjast saman.
 - **Open standard (eDelivery/AS4), fleire leverandørar, inga sentral hub** — P2, P4, P5.
 - **Grensekryssande frå dag éin** — svarer på del 2.3.
 - Noreg har forplikta seg til auka bruk av eDelivery (jf. studien).
@@ -340,8 +346,64 @@ Her er alternativa for *transport og tillit* (lag 1–3). Vurderinga er førebel
 | PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
 | Store meldingar | ope #7 | Tilrådd mønster: referanse (med hash og tilgangsstyring) i meldinga, fila hentast frå lager. Dimensjoner nettverket for vanlege meldingar (sjå 1.4) | P1, P3 |
 
-### 5.6 Vegkart
-**[Kort: no (lag 1, migrering) — neste (lag 2-bevis, profil for lag 3) — seinare (lommebok, forhandling). Kva Digdir kan forankre i digitaliseringsrundskrivet før EU-regelverket er på plass.]**
+### 5.6 Digdir si rolle: frå løysingsbyggjar til orkestrator
+
+Digdir ber i dag mykje av kompleksiteten i meldingsutvekslinga på vegner av andre. Døme:
+
+- Service Registry (SR) som fasade på SML/SMP, HER-registeret og KRR
+- digital postkasse til innbyggjar
+- Altinn som reserve når mottakaren ikkje kan ta imot ende-til-ende-kryptert
+- adapter mot Norsk helsenett
+
+Det har gjort det enkelt for avsendarane, men Digdir ber kostnaden og risikoen, og koplinga mellom partane blir tett (P2, P3). Det er rom for forenkling, men kvar forenkling flyttar arbeid til nokon andre. Spørsmålet er kven som skal bere kompleksiteten:
+
+| Alternativ | Kva det inneber | For | Mot |
+|---|---|---|---|
+| Meldingsutveksling tek alt | Digdir held fram med fasadar, reservar og adapterar for alle | Enkelt for avsendarane; ingen krav til andre | Digdir ber kostnad og risiko; tett kopling |
+| Forenkle Digdir sine eigne løysingar | Rydde i det Digdir sjølv eig, til dømes SR-light, KRR-oppslaget og Altinn-reserven | Innanfor Digdir sin kontroll | Brukarane av løysingane må tilpasse seg |
+| Krevje endringar hos andre | Plattformer som NHN og KS tilpassar seg Peppol-modellen sjølve | Kompleksiteten blir løyst nær kjelda (P3) | Krev avtalar og tid; avheng av prioriteringane til andre |
+
+**Framlegg: Digdir som orkestrator.** Digdir bør i større grad samordne, motivere og leggje til rette for overgangen i økosystemet, i staden for å eige all kompleksitet og byggje alle komponentane sjølv. Regelverket opnar for dette: forslaget til ny § 36 i eForvaltningsforskrifta skal gjere tydeleg at Digdir har ansvar for å «drifte, forvalte eller på annen måte stille til rådighet» dei digitale fellesløysingane («Høring – forslag til endringer i eForvaltningsforskriften», Digitaliserings- og forvaltningsdepartementet 2.9.2026). Digdir kan altså sørgje for at funksjonen finst, utan sjølv å drifte alt. Det betyr ikkje at Digdir sleppar taket med ein gong:
+
+- **Ber kompleksiteten i ein overgangsperiode – med ein plan for å flytte han.** Svaret kan vere ulikt for kvar komponent. For kvar av dei bør det vere klart kven som tek over, og i kva takt.
+- **Forenklar integrasjonspunktet, utan nødvendigvis å fjerne det.** Skil mellom *rolla* integrasjonspunktet har i dag og *kapabilitetane* det gir. For kvar kapabilitet kan ein spørje om ho skal
+  - *flyttast* (til dømes til aksesspunktet, hjørne 2, jf. ADR 0013),
+  - *standardiserast* (til dømes i ein profil for lag 3), eller
+  - *tilbydast enklare* (til dømes som eksempelkode eller referansemønster).
+- **Brukar styring for å heve tillit og kvalitet – utan å låse marknaden.** Styringa kan leggjast på fleire nivå, og nivåa kan kombinerast:
+
+| Nivå | Verkemiddel | Kven avgjer |
+|---|---|---|
+| Grunnmur | Peppol-avtaleverket, ISO 27001 for tenesteleverandørar frå 1.10.2027 | OpenPeppol |
+| Nasjonale krav | Krav i avtaleverket for norske tenesteleverandørar (PASR) | DFØ som Peppol-myndigheit |
+| Godkjenning | Akkreditering av tenesteleverandørar for eGovernment, til dømes standardisert API og Maskinporten | Digdir |
+| Forankring | Krav i eForvaltningsforskrifta eller digitaliseringsrundskrivet (sjå 4.2 om ERDS) | Departementet |
+| Eiga drift | Digdir anskaffar eller driftar aksesspunkt sjølv | Digdir |
+
+Framlegget er å liggje i mellomrommet: grunnmuren og nasjonale krav for alle, og godkjenning der tenesta krev det. Eiga drift gjer Digdir til marknadsaktør og bør vere unntaket.
+
+- **Ber mindre sensitive data sjølv.** Høyringsnotatet grunngir at Digdir kan behandle særlege kategoriar personopplysningar (personvernforordninga art. 9), til dømes helseopplysningar, med at fellesløysingane dekkjer «samhandling på tvers av virksomheter», og nemner lagring av meldingar i Altinn-innboksen. *Rådgjevar si vurdering:* når innhaldet er kryptert ende-til-ende (lag 3) og Digdir berre ber konvolutten, behandlar Digdir færre slike opplysningar. Det reduserer både personvernrisikoen og behovet for vide behandlingsgrunnlag.
+- **Skaper insentiv der marknaden ikkje gjer det sjølv.** Fleire etablerte aktørar har lita økonomisk motivasjon til å endre dagens modell. Tekniske argument åleine flyttar ikkje forvaltninga. Det trengst samordning, pilotar og ei tydeleg retning, og aktiv deltaking frå nærliggjande sektorar og tunge aktørar.
+
+### 5.7 Vegkart
+
+Den største kostnaden er ikkje lenger først og fremst teknologien, men sein avgjerdstaking og manglande gjennomføring. Vegkartet legg difor vekt på handlingsrom og modulære val: det som kan startast no, bør ikkje vente på at alt anna er avklart. Trelagsmodellen gjer det mogleg, sidan laga kan eksistere side om side og overgangen kan gå gradvis.
+
+| Fase | Kva | Lag | Føresetnad |
+|---|---|---|---|
+| **No** (2026–2027) | Avgjere styringsnivået (5.6) og kven som ber kva kompleksitet | – | Avgjerd i Digdir |
+| | Migrere frå eFormidling til Peppol eGovernment i den rekkjefølgja Digdir-utkastet legg opp til | 1 | ADR-arbeidet |
+| | Tenesteleverandørane oppfyller ISO 27001 innan 1.10.2027 | 1 | Følgjer av Peppol |
+| **Neste** (2027–2028) | Definere kva bevis forvaltninga treng; krevje ikkje-kvalifisert ERDS gjennom avtaleverket; avklare om det trengst krav i eForvaltningsforskrifta (4.2) | 2 | ERDS-arbeidet i Peppol |
+| | Profil for lag 3: ende-til-ende, nøkkeldistribusjon, kvantesikring (ADR 0016) | 3 | Plattformene med |
+| | Flytte, standardisere eller forenkle kapabilitetane i integrasjonspunktet (5.6) | 1–3 | Plan per komponent |
+| **Seinare** (2028 →) | Lommebok som endepunkt; EBW-kanalen (tidlegast 2028–2029) | 2–3 | EBW vedteke og teke inn i EØS |
+| | Agentar som finn rett mottakar – pilot (4.4) | 3 | Juridiske avklaringar |
+| | QERDS – berre dersom regelverket krev det (P4) | 2 | Regelverk |
+
+**Parallelt:** Europeisk regelverk – eIDAS 2, EBW, Public Procurement Act og vidareutviklinga av Peppol – vil forme dei norske vala uansett. Noreg bør difor posisjonere seg tidleg i staden for å vente på full avklaring. Digdir kan forankre retninga i digitaliseringsrundskrivet før EU-regelverket er teke inn i EØS-avtalen.
+
+*Fasane og årstala er framlegg og skal drøftast med Digdir.*
 
 ---
 
