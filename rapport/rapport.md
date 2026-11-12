@@ -141,7 +141,7 @@ eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (CO
 
 **Moglege konsekvensar for meldingsutveksling:**
 
-- Autorisasjon kan uttrykkjast som attestasjon («approved supplier», autorisert tenesteleverandør) i staden for token frå ein nasjonal teneste. *(sjå 5.5 om ADR 0012/0017)*
+- Autorisasjon kan uttrykkjast som attestasjon («approved supplier», autorisert tenesteleverandør) i staden for token frå ein nasjonal teneste. *(sjå vedlegg B om ADR 0012/0017)*
 - Lommebøker kan bli endepunkt for sikker kommunikasjon — ein «reinkarnasjon av integrasjonspunktet».
 
 ### 2.3 Internasjonalisering — digitale landegrenser blir bygde ned
@@ -189,7 +189,7 @@ OpenPeppol sine prinsipp er tekne med fordi Peppol-nettverket er eit eksisterand
 
 Prinsippa er ingen fasit, men eit rammeverk for å vurdere og samanlikne alternative løysingar. Dei kan òg brukast til å synleggjere spenningar, til dømes mellom P4 (hald dører opne) og kostnadseffektivitet.
 
-Kvar ADR blir vurdert mot prinsippa i ei matrise (vedlegg A).
+Kvar ADR blir vurdert mot prinsippa i vedlegg B.
 
 ---
 
@@ -306,20 +306,9 @@ Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), med
 ### 5.1 Utgangspunktet: Digdir sitt arbeid
 - Mulighetsstudien tilrår seks felles tiltak, mellom anna å «fase ut eFormidling med integrasjonspunkt, og erstatte med aksesspunkter basert på eDelivery-rammeverket (PEPPOL eGovernment)» og å integrere Altinn Melding med Peppol.
 - Arbeidsutkastet *eFormidling til Peppol* med ADR 0001–0018 konkretiserer løysingsarkitekturen.
-- **Denne rapporten byggjer på begge og vurderer dei mot prinsippa (del 3) og trelagsmodellen (del 4).**
+- **Denne rapporten byggjer på begge og vurderer dei mot prinsippa (del 3) og trelagsmodellen (del 4).** Dei konkrete tilrådingane for kvar ADR står i vedlegg B.
 
-### 5.2 Kvifor Peppol — direkte argument
-- **Lag 1 finst og fungerer i skala:** 1195 verksemder er knytte til Peppol eGovernment, 795 av dei offentlege (2025); DPI går over Peppol og har 1009 offentlege avsendarverksemder (*Meldinger og muligheter*, tabell 2). Noreg er nest største jurisdiksjon i heile Peppol-nettverket (14,6 mill. mottekne dokument i april 2026, OpenPeppol). Til samanlikning hadde 204 verksemder teke i bruk eFormidling per 1.1.2026, og det vart sendt over 10,6 millionar forsendingar i 2025 («Høring – forslag til endringer i eForvaltningsforskriften», Digitaliserings- og forvaltningsdepartementet 2.9.2026, høyringsnotatet pkt. 3.8). Tala gjeld ulike populasjonar og kan ikkje leggjast saman.
-- **Open standard (eDelivery/AS4), fleire leverandørar, inga sentral hub** — P2, P4, P5.
-- **Grensekryssande frå dag éin** — svarer på del 2.3.
-- Noreg har forplikta seg til auka bruk av eDelivery (jf. studien).
-
-### 5.3 Kvifor Peppol — indirekte argument
-- Peppol krev **kapabilitetsadressering og laus kopling**; det tvingar fram gode val (P2, P3) som òg gjer det lettare å byte teknologi seinare.
-- Peppol sitt avtaleverk gir ein **modell for tillit mellom kommersielle aktørar** som eGovernment elles måtte byggje sjølv.
-- **Valet kan reverserast — og det gjer det tryggare.** Dersom prinsippa blir følgde (kapabilitetsadressering, laus kopling, ende-til-ende uavhengig av transport), kan transportlaget bytast utan at avsendarar og mottakarar må byggje om. Det er eit argument *for* Peppol, ikkje mot: risikoen ved å velje Peppol er avgrensa og kjend.
-
-### 5.4 Alternativ som er vurderte
+### 5.2 Alternativ som er vurderte
 Her er alternativa for *transport og tillit* (lag 1–3). Vurderinga er førebels og skal fyllast ut med teamet.
 
 | Alternativ | Kort | Styrke | Svakheit | Prinsipp |
@@ -333,20 +322,19 @@ Her er alternativa for *transport og tillit* (lag 1–3). Vurderinga er førebel
 
 **Framlegg:** D no, med F som retning. A og B er dei reelle nullalternativa; C har ingen fordel over D; E er for tidleg.
 
-### 5.5 Konkrete tilrådingar per tema
-| Tema | ADR | Tilråding (kort) | Prinsipp |
-|---|---|---|---|
-| Nøkkeldistribusjon | 0003 | Vurder CertPub på rett grunnlag (Bits vidarefører Locator) | P2, P5 |
-| Plattformsertifikat | 0004 | Behald D, men skriv at ende-til-ende sluttar i plattforma; legg til hentemelding og lommebok som vurderte alternativ | P4, P6 |
-| Konvolutt og hovud | 0005/0007 | Minimalt signert hovud i klartekst, resten kryptert til hj.4 (jf. Peppol Payment) | P1, P6 |
-| Adressering | 0006 | Kapabilitet og styrte roller framfor intern struktur; forhandling på sikt | P2, P3 |
-| Taushetsbelagt | 0010/0011 | Eigen kapabilitet med plikter, inkl. varsling | P3, P6 |
-| Autorisasjon | 0012/0017 | Løyvet høyrer til lag 3: verifiser hos hj.4; attestasjon på sikt | P1, P2, P3 |
-| Referanse-API | 0013 | Sjekk behovet; vurder å flytte eksisterande API til hj.2 | P5 |
-| PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
-| Store meldingar | ope #7 | Tilrådd mønster: referanse (med hash og tilgangsstyring) i meldinga, fila hentast frå lager. Dimensjoner nettverket for vanlege meldingar (sjå 1.4) | P1, P3 |
+### 5.3 Kvifor Peppol
+**Direkte argument**
+- **Lag 1 finst og fungerer i skala:** 1195 verksemder er knytte til Peppol eGovernment, 795 av dei offentlege (2025); DPI går over Peppol og har 1009 offentlege avsendarverksemder (*Meldinger og muligheter*, tabell 2). Noreg er nest største jurisdiksjon i heile Peppol-nettverket (14,6 mill. mottekne dokument i april 2026, OpenPeppol). Til samanlikning hadde 204 verksemder teke i bruk eFormidling per 1.1.2026, og det vart sendt over 10,6 millionar forsendingar i 2025 («Høring – forslag til endringer i eForvaltningsforskriften», Digitaliserings- og forvaltningsdepartementet 2.9.2026, høyringsnotatet pkt. 3.8). Tala gjeld ulike populasjonar og kan ikkje leggjast saman.
+- **Open standard (eDelivery/AS4), fleire leverandørar, inga sentral hub** — P2, P4, P5.
+- **Grensekryssande frå dag éin** — svarer på del 2.3.
+- Noreg har forplikta seg til auka bruk av eDelivery (jf. studien).
 
-### 5.6 Digdir si rolle: frå løysingsbyggjar til orkestrator
+**Indirekte argument**
+- Peppol krev **kapabilitetsadressering og laus kopling**; det tvingar fram gode val (P2, P3) som òg gjer det lettare å byte teknologi seinare.
+- Peppol sitt avtaleverk gir ein **modell for tillit mellom kommersielle aktørar** som eGovernment elles måtte byggje sjølv.
+- **Valet kan reverserast — og det gjer det tryggare.** Dersom prinsippa blir følgde (kapabilitetsadressering, laus kopling, ende-til-ende uavhengig av transport), kan transportlaget bytast utan at avsendarar og mottakarar må byggje om. Det er eit argument *for* Peppol, ikkje mot: risikoen ved å velje Peppol er avgrensa og kjend.
+
+### 5.4 Digdir si rolle: frå løysingsbyggjar til orkestrator
 
 Digdir ber i dag mykje av kompleksiteten i meldingsutvekslinga på vegner av andre. Døme:
 
@@ -385,18 +373,18 @@ Framlegget er å liggje i mellomrommet: grunnmuren og nasjonale krav for alle, o
 - **Ber mindre sensitive data sjølv.** Høyringsnotatet grunngir at Digdir kan behandle særlege kategoriar personopplysningar (personvernforordninga art. 9), til dømes helseopplysningar, med at fellesløysingane dekkjer «samhandling på tvers av virksomheter», og nemner lagring av meldingar i Altinn-innboksen. *Rådgjevar si vurdering:* når innhaldet er kryptert ende-til-ende (lag 3) og Digdir berre ber konvolutten, behandlar Digdir færre slike opplysningar. Det reduserer både personvernrisikoen og behovet for vide behandlingsgrunnlag.
 - **Skaper insentiv der marknaden ikkje gjer det sjølv.** Fleire etablerte aktørar har lita økonomisk motivasjon til å endre dagens modell. Tekniske argument åleine flyttar ikkje forvaltninga. Det trengst samordning, pilotar og ei tydeleg retning, og aktiv deltaking frå nærliggjande sektorar og tunge aktørar.
 
-### 5.7 Vegkart
+### 5.5 Vegkart
 
 Den største kostnaden er ikkje lenger først og fremst teknologien, men sein avgjerdstaking og manglande gjennomføring. Vegkartet legg difor vekt på handlingsrom og modulære val: det som kan startast no, bør ikkje vente på at alt anna er avklart. Trelagsmodellen gjer det mogleg, sidan laga kan eksistere side om side og overgangen kan gå gradvis.
 
 | Fase | Kva | Lag | Føresetnad |
 |---|---|---|---|
-| **No** (2026–2027) | Avgjere styringsnivået (5.6) og kven som ber kva kompleksitet | – | Avgjerd i Digdir |
+| **No** (2026–2027) | Avgjere styringsnivået (5.4) og kven som ber kva kompleksitet | – | Avgjerd i Digdir |
 | | Migrere frå eFormidling til Peppol eGovernment i den rekkjefølgja Digdir-utkastet legg opp til | 1 | ADR-arbeidet |
 | | Tenesteleverandørane oppfyller ISO 27001 innan 1.10.2027 | 1 | Følgjer av Peppol |
 | **Neste** (2027–2028) | Definere kva bevis forvaltninga treng; krevje ikkje-kvalifisert ERDS gjennom avtaleverket; avklare om det trengst krav i eForvaltningsforskrifta (4.2) | 2 | ERDS-arbeidet i Peppol |
 | | Profil for lag 3: ende-til-ende, nøkkeldistribusjon, kvantesikring (ADR 0016) | 3 | Plattformene med |
-| | Flytte, standardisere eller forenkle kapabilitetane i integrasjonspunktet (5.6) | 1–3 | Plan per komponent |
+| | Flytte, standardisere eller forenkle kapabilitetane i integrasjonspunktet (5.4) | 1–3 | Plan per komponent |
 | **Seinare** (2028 →) | Lommebok som endepunkt; EBW-kanalen (tidlegast 2028–2029) | 2–3 | EBW vedteke og teke inn i EØS |
 | | Agentar som finn rett mottakar – pilot (4.4) | 3 | Juridiske avklaringar |
 | | QERDS – berre dersom regelverket krev det (P4) | 2 | Regelverk |
@@ -416,8 +404,20 @@ Den største kostnaden er ikkje lenger først og fremst teknologien, men sein av
 
 **Bruk av KI-verktøy.** Arbeidet er støtta av KI-assistenten Hermes (Claude, Anthropic). Arbeidsprosessen, kontrollane og opphavet til nøkkelomgrepa er skildra i vedlegg D.
 
-## Vedlegg B — ADR × prinsipp-matrise
-**[Fyllast ut saman med teamet.]**
+## Vedlegg B — ADR-ane vurderte mot prinsippa, med tilrådingar
+Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa (del 3) som grunngir dei. Vurderinga er gjort av rådgjevaren og skal gjennomgåast med teamet.
+
+| Tema | ADR | Tilråding (kort) | Prinsipp |
+|---|---|---|---|
+| Nøkkeldistribusjon | 0003 | Vurder CertPub på rett grunnlag (Bits vidarefører Locator) | P2, P5 |
+| Plattformsertifikat | 0004 | Behald D, men skriv at ende-til-ende sluttar i plattforma; legg til hentemelding og lommebok som vurderte alternativ | P4, P6 |
+| Konvolutt og hovud | 0005/0007 | Minimalt signert hovud i klartekst, resten kryptert til hj.4 (jf. Peppol Payment) | P1, P6 |
+| Adressering | 0006 | Kapabilitet og styrte roller framfor intern struktur; forhandling på sikt | P2, P3 |
+| Taushetsbelagt | 0010/0011 | Eigen kapabilitet med plikter, inkl. varsling | P3, P6 |
+| Autorisasjon | 0012/0017 | Løyvet høyrer til lag 3: verifiser hos hj.4; attestasjon på sikt | P1, P2, P3 |
+| Referanse-API | 0013 | Sjekk behovet; vurder å flytte eksisterande API til hj.2 | P5 |
+| PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
+| Store meldingar | ope #7 | Tilrådd mønster: referanse (med hash og tilgangsstyring) i meldinga, fila hentast frå lager. Dimensjoner nettverket for vanlege meldingar (sjå 1.4) | P1, P3 |
 
 ## Vedlegg C — Ordliste
 eDelivery, ERDS/QERDS, EUBW/EBW, attestasjon, kapabilitet, hjørne 1–4, IETF MLS, Peppol MLS, SMP/SML, WMP, …

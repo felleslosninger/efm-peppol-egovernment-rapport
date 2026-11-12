@@ -40,11 +40,11 @@ KI-en committar berre etter at Rune har godkjent endringa. Alle commits er signe
 Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namngitt person der; **Kjelde** = eksternt dokument; **KI** = føreslått eller utforma av KI-assistenten. Der KI-en har lagt til grunngjeving eller kjelder til ein idé frå andre, står begge. Kvar rad bør stadfestast av eigaren.
 
 | Omgrep eller idé | Opphav | Merknad | Del |
-|---|---|---|---|
+|---|---|---| --- |
 | Fem delar + vedlegg som grovstruktur | RK og Digdir | Avtalt i sesjonane, oktober 2026 | Heile |
 | Meldingsutveksling som overlevering av ansvar for neste steg («stafettpinnen») | RK | Ordbiletet og koplinga til bevis (lag 2) og adressering til kapabilitet utforma av KI | 1.1, 1.3 |
 | Skilje mellom meldingsutveksling, datadeling og informasjonsforvaltning | RK | Tabellen av KI; forankra i definisjonen i *Meldinger og muligheter* | 1.2 |
-| Ønskt bruksmønster: referer til store filer i staden for å overføre dei | RK | Krava til referansen (tilgangsstyring, hash i signert melding, levetid/arkiv, kryptering) føreslått av KI; volumtal frå Digdir-utkastet | 1.4, 5.5 |
+| Ønskt bruksmønster: referer til store filer i staden for å overføre dei | RK | Krava til referansen (tilgangsstyring, hash i signert melding, levetid/arkiv, kryptering) føreslått av KI; volumtal frå Digdir-utkastet | 1.4, vedlegg B |
 | Store meldingar: ta utgangspunkt i reelle bruksmønster; meldingsutveksling eignar seg dårleg for store filer | RK | Testresultatet (Oxalis-NG, 1 GB) frå Digdir-utkastet | 1.4 |
 | KI som trend: agentisk koding, domenekunnskap viktigare enn utviklarkompetanse, press på forretningsmodellen i sak/arkiv | RK | Merkt som scenario etter framlegg frå KI | 2.1 |
 | KI-agentar som forhandlar over sikre liner med reinska data (MCP-inspirert) i staden for streng metadata og kapabilitetsregistrering | RK | | 2.1, 4.4 |
@@ -54,7 +54,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Lommebok som «reinkarnasjonen av integrasjonspunktet» | RK | Frå Slack-diskusjonen med Randi Eggum | 2.2 |
 | Internasjonalisering som den neste endringsbølgja; europeiske borgarar kjem med rettar | RK | | 2.3 |
 | Ingen av eIDAS 2, EBW eller ViDA er tekne inn i EØS | RK | | 2.2, 2.3 |
-| Peppol-tal (1029 medlemmer, 47 land, 34 % utanfor Europa, Noreg nest største jurisdiksjon) | Kjelde (OpenPeppol SPCM 9.6.2026) | Transkribert av KI | 2.3, 5.2 |
+| Peppol-tal (1029 medlemmer, 47 land, 34 % utanfor Europa, Noreg nest største jurisdiksjon) | Kjelde (OpenPeppol SPCM 9.6.2026) | Transkribert av KI | 2.3, 5.3 |
 | Prinsipp i staden for berre løysingsval; prinsipp frå Peppol architecture governance brukte på ADR-ane | RK | | 3 |
 | Tre sett prinsipp (EIF, Digdir, Peppol) | KI | Framlegg i kunnskapsdecket; Digdir sine prinsipp henta frå digdir.no | 3.1 |
 | Skilje mellom mulighetsstudien sine kriterium (portefølje) og prinsipp (arkitektur) | KI | | 3 |
@@ -74,30 +74,30 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Dialog i staden for melding med IETF MLS og WMP | RK | WMP-utvidingane (ERDS, eDelivery) funne av KI | 4.3 |
 | Barnevernsdømet: meldar må i dag velje mottakar; agentar finn rett kontor | RK | Hypotetisk; KS Digital for Bufdir oppgitt av RK; Bufdir-sitat henta av KI | 4.4 |
 | Kvantesikring: lag 3 kan Digdir løyse (ADR 0016); lag 1–2 må Peppol løyse | RK | | 4.5 |
-| Peppol argumentert både direkte og indirekte | RK | | 5.2, 5.3 |
+| Peppol argumentert både direkte og indirekte | RK | | 5.3 |
 | Valet kan reverserast, og det gjer Peppol til eit tryggare val | KI | RK slutta seg til | 5.3 |
-| Eige kapittel om alternativ; tabell A–F | KI | RK slutta seg til | 5.4 |
-| CertPub blir vidareført av Bits; same oppslag uansett mottakar; ein generasjon nyare enn Virksert | RK | Bits-brevet og spesifikasjonane henta av KI | 5.5 |
-| Hentemelding og mellombels nøkkel i Altinn (ADR 0004) | RK | Variantane E/F utforma av KI | 5.5 |
-| ADR 0004: alternativ D er godt nok no; skriv at ende-til-ende sluttar i plattforma; aktivt val vs. default | RK og Digdir (Randi Eggum) | Slack 13.10 | 5.5 |
-| Lærdom frå Peppol Payment: minimalt signert hovud, resten kryptert til hj. 4 (ADR 0005/0007) | RK (spørsmål), KI (analyse) | Frå Payment Rulebook | 5.5 |
-| Adressering: kapabilitet, styrte roller, underining, tredje ledd i ISO 6523 (ADR 0006) | RK | Kodelista og døma frå FI/DE/FR kontrollerte av KI | 5.5 |
-| Forhandling (WMP) publisert i SMP | RK | Vegane A–D utforma av KI | 5.5 |
-| Taushetsbelagt som eigen kapabilitet med plikter, inkl. varsling (ADR 0010/0011) | RK | | 5.5 |
-| Autorisasjon av avsendaren høyrer til lag 3; same mønster som «approved supplier» i EUBW (ADR 0012/0017) | RK | Vurderinga mot prinsippa og alternativ F av KI | 5.5 |
-| DPoP er kanaltryggleik; signaturen gir «proof of possession» på meldingsnivå | RK (spørsmål), KI (analyse) | NHN som drivar: RK | 5.5 |
-| Flytte eFormidling 2-API-et til hj. 2 i staden for nytt (ADR 0013); sjekk behovet | RK | | 5.5 |
-| KRR som kopling mellom innbyggjar og postkasseleverandør, som er hj. 4 (ADR 0014/0015) | RK | | 5.5 |
-| Kven ber kompleksiteten: SR som fasade, digital postkasse, Altinn-reserven, adapter mot NHN | Digdir (Randi Eggum) | Alternativa i tabellen utforma av KI | 5.6 |
-| Digdir som orkestrator, ikkje løysingsbyggjar; svake insentiv i marknaden; integrasjonspunktet forenkla, ikkje nødvendigvis fjerna | Digdir og RK | Frå drøfting med Digdir 11.11.2026; formulert av KI | 5.6 |
-| Skilje mellom rolla og kapabilitetane til integrasjonspunktet: flytte, standardisere eller tilby enklare | KI | Byggjer på drøftinga 11.11.2026 og RK sitt framlegg om ADR 0013 | 5.6 |
-| Styringsnivå: marknad, PASR, akkreditering, eigne aksesspunkt | RK | Forankring i regelverk frå drøftinga 11.11.2026; tabellen av KI | 5.6 |
-| Gjennomføringsevne framfor fleire konsept; vegkart i tre fasar | Digdir og RK | Fasar og årstal føreslått av KI | 5.7 |
-| Public Procurement Act (COM(2026) 590) som drivar for internasjonalisering | Digdir og RK | Frå drøfting med Digdir 11.11.2026; artiklane kontrollerte av KI | 2.3, 5.7 |
+| Eige kapittel om alternativ; tabell A–F | KI | RK slutta seg til | 5.2 |
+| CertPub blir vidareført av Bits; same oppslag uansett mottakar; ein generasjon nyare enn Virksert | RK | Bits-brevet og spesifikasjonane henta av KI | vedlegg B |
+| Hentemelding og mellombels nøkkel i Altinn (ADR 0004) | RK | Variantane E/F utforma av KI | vedlegg B |
+| ADR 0004: alternativ D er godt nok no; skriv at ende-til-ende sluttar i plattforma; aktivt val vs. default | RK og Digdir (Randi Eggum) | Slack 13.10 | vedlegg B |
+| Lærdom frå Peppol Payment: minimalt signert hovud, resten kryptert til hj. 4 (ADR 0005/0007) | RK (spørsmål), KI (analyse) | Frå Payment Rulebook | vedlegg B |
+| Adressering: kapabilitet, styrte roller, underining, tredje ledd i ISO 6523 (ADR 0006) | RK | Kodelista og døma frå FI/DE/FR kontrollerte av KI | vedlegg B |
+| Forhandling (WMP) publisert i SMP | RK | Vegane A–D utforma av KI | vedlegg B |
+| Taushetsbelagt som eigen kapabilitet med plikter, inkl. varsling (ADR 0010/0011) | RK | | vedlegg B |
+| Autorisasjon av avsendaren høyrer til lag 3; same mønster som «approved supplier» i EUBW (ADR 0012/0017) | RK | Vurderinga mot prinsippa og alternativ F av KI | vedlegg B |
+| DPoP er kanaltryggleik; signaturen gir «proof of possession» på meldingsnivå | RK (spørsmål), KI (analyse) | NHN som drivar: RK | vedlegg B |
+| Flytte eFormidling 2-API-et til hj. 2 i staden for nytt (ADR 0013); sjekk behovet | RK | | vedlegg B |
+| KRR som kopling mellom innbyggjar og postkasseleverandør, som er hj. 4 (ADR 0014/0015) | RK | | vedlegg B |
+| Kven ber kompleksiteten: SR som fasade, digital postkasse, Altinn-reserven, adapter mot NHN | Digdir (Randi Eggum) | Alternativa i tabellen utforma av KI | 5.4 |
+| Digdir som orkestrator, ikkje løysingsbyggjar; svake insentiv i marknaden; integrasjonspunktet forenkla, ikkje nødvendigvis fjerna | Digdir og RK | Frå drøfting med Digdir 11.11.2026; formulert av KI | 5.4 |
+| Skilje mellom rolla og kapabilitetane til integrasjonspunktet: flytte, standardisere eller tilby enklare | KI | Byggjer på drøftinga 11.11.2026 og RK sitt framlegg om ADR 0013 | 5.4 |
+| Styringsnivå: marknad, PASR, akkreditering, eigne aksesspunkt | RK | Forankring i regelverk frå drøftinga 11.11.2026; tabellen av KI | 5.4 |
+| Gjennomføringsevne framfor fleire konsept; vegkart i tre fasar | Digdir og RK | Fasar og årstal føreslått av KI | 5.5 |
+| Public Procurement Act (COM(2026) 590) som drivar for internasjonalisering | Digdir og RK | Frå drøfting med Digdir 11.11.2026; artiklane kontrollerte av KI | 2.3, 5.5 |
 | Krav om ERDS i eForvaltningsforskrifta: avklar kva eIDAS alt gir | RK | Drøfta med Digdir 11.11.2026; skiljet mellom rettsverknad (eIDAS) og plikt til bruk (nasjonalt) av KI | 4.2 |
-| Forslaget til § 36 i eForvaltningsforskrifta («eller på annen måte stille til rådighet») som forankring for orkestratorrolla | KI | Funne i høyringsnotatet etter spørsmål frå RK | 5.6 |
-| eFormidling-tal frå høyringsnotatet (204 verksemder, 10,6 mill. forsendingar) | Kjelde | Henta av KI | 5.2 |
-| Lag 3 reduserer kor mykje sensitive opplysningar Digdir behandlar | KI | Merkt som rådgjevar si vurdering; RK slutta seg til | 5.6 |
+| Forslaget til § 36 i eForvaltningsforskrifta («eller på annen måte stille til rådighet») som forankring for orkestratorrolla | KI | Funne i høyringsnotatet etter spørsmål frå RK | 5.4 |
+| eFormidling-tal frå høyringsnotatet (204 verksemder, 10,6 mill. forsendingar) | Kjelde | Henta av KI | 5.3 |
+| Lag 3 reduserer kor mykje sensitive opplysningar Digdir behandlar | KI | Merkt som rådgjevar si vurdering; RK slutta seg til | 5.4 |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -111,3 +111,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 19.10.2026 | v0.5 | Steg 6 (delt repo, ny kunnskapsbase, kva som er halde utanfor) lagt til i D.1. To nye rader i D.2. Rapporten: to setningar som viste til alternativa for postkasse i mulighetsstudien, er omskrivne. |
 | 20.10.2026 | v0.5 | D.1: forfattarnamna i git forklarte (Rune, KI-utkast, språkvask), og at KI-en berre committar etter godkjenning. |
 | 12.11.2026 | v0.5 | Ti nye rader i D.2 for 5.6 (Digdir si rolle), 5.7 (vegkart), 4.2 (forskriftskrav), 2.3 (Public Procurement Act) og 5.2 (eFormidling-tal frå høyringa om eForvaltningsforskrifta). |
+| 12.11.2026 | v0.5 | Kapittel 5 omorganisert etter framlegg frå KI, godkjent av RK: alternativa (5.2) før grunngjevinga (5.3, direkte og indirekte argument slått saman); tilrådingane per ADR flytte til vedlegg B. Kapittelvisingane i D.2 er oppdaterte. |
