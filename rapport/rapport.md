@@ -117,9 +117,9 @@ Kunstig intelligens (KI) utviklar seg i eit rasande tempo. Endringar som før gj
 - Føresetnad: agentane forhandlar over sikre liner og **utvekslar ikkje sensitive data**, berre det som trengst for å finne rett mottakar.
 - Det flyttar kompleksitet frå førehandsstandardisering til køyretid, og ut av nettverket, nærare partane.
 
-Det må presiserast at bruk av slik teknologi ikkje fritek partane som kommuniserer, for ansvar. Det trengst nok kontroll til å unngå feilruting, merksemd på sporbarheit, og etterleving av forvaltningslova og arkivlova. Samstundes kan det vere store gevinstar å hente ved å leggje til rette for slik teknologi, både for tryggleik, kvalitet og effektivitet.
+**Effekt 3 — agentar kan utføre.** KI-agentar kan få fullmakt til å utføre aktive handlingar, til dømes delar av sakshandsaminga, på vegner av avsendaren, mottakaren eller begge. Det gir ein heilt annan ytingsprofil enn når menneske er involverte. Meir direkte: ein kan bli sårbar for tilsikta eller utilsikta meldingsmengder som i praksis verkar som tenestenektåtak, og det kan vere vanskeleg å skilje legitime meldingar frå ikkje-legitime.
 
-**Effekt 3 - agentar som utfører.** KI-agentar kan delegerast fullmakt til å utføre aktive handlingar (sakshandsaminga) både på vegne av avsendar og/eller mottakar. Dette gir ein heilt anna potensiell ytelsesprofil enn når det er mennesker som er involvert. Meir direkte - ein kan bli sårbar for villa eller uvilla kommunikasjonsmengder som i praksis vil vera tjenestenektangrep der det kan vera utfordringar med å skilje mellom det som er legitim og ikkje legitime meldingar.
+Det må presiserast at bruk av slik teknologi ikkje fritek partane som kommuniserer, for ansvar. Det trengst nok kontroll til å unngå feilruting, merksemd på sporbarheit, og etterleving av forvaltningslova og arkivlova. Samstundes kan det vere store gevinstar å hente ved å leggje til rette for slik teknologi, både for tryggleik, kvalitet og effektivitet.
 
 **Moglege konsekvensar for meldingsutveksling:**
 
@@ -284,7 +284,7 @@ SML/SMP-mønsteret gjer avsendar og mottakar uavhengige av kvarandre. Mottakaren
 * Han føreset at avsendaren veit kva identifikator meldinga skal sendast til. Organisasjonar er samansette i seg sjølve, og enkelte offentlege tenester blir leverte gjennom felles organisasjonar som går på tvers, til dømes interkommunale samarbeid.
 
 #### Ein idé: agentar som finn rett mottakar
-Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». Løysinga er utvikla av KS Digital på vegne av Bufdir. I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. For ein privatperson kan det vere ein barriere: hen veit ikkje alltid kva kommune, kva interkommunalt samarbeid eller kva kontor som har ansvaret. *(Bufdir.no; KS Digital-rolla og mottakarvalet: Rune, ikkje stadfesta skriftleg)*
+**Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». Løysinga er utvikla av KS Digital på vegne av Bufdir. I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. For ein privatperson kan det vere ein barriere: hen veit ikkje alltid kva kommune, kva interkommunalt samarbeid eller kva kontor som har ansvaret. *(Bufdir.no; KS Digital-rolla og mottakarvalet: Rune, ikkje stadfesta skriftleg)*
 
 Ein mogleg framtidig flyt:
 1. Meldaren oppgir det hen veit (t.d. adresse eller skule). Agenten til tenesta opprettar ein sikker kanal mot agentar hos aktuelle mottakarar.
@@ -309,7 +309,7 @@ Kvantesikring (PQC) er eit døme: lag 3 kan Digdir løyse sjølv (ADR 0016), med
 
 ### 5.1 Utgangspunktet: Digdir sitt arbeid
 
-Denne rapporten byggjer vidare på det arbeidet som DigDir har gjort sidan førre rapport, moglegheitsstudien for meldingsutveksling. I den rapporten blei det tilrådd seks felles tiltak:
+Denne rapporten byggjer vidare på arbeidet Digdir har gjort sidan førre rapport, mulighetsstudien *Meldinger og muligheter* (2025). Den tilrådde seks felles tiltak:
 
 * Revidere og innføre felles avtaleverk og bruksvilkår på tvers av porteføljen
 * Implementering av Dialogporten
@@ -318,26 +318,26 @@ Denne rapporten byggjer vidare på det arbeidet som DigDir har gjort sidan førr
 * Integrere Altinn Melding og Dialogporten med Peppol eDelivery aksesspunkt
 * Etablere ett samlet produkt – «Digdir Melding»
 
-DigDir har gjennom arbreidsutkastet *eFormidling til Peppol* konkretisert ein løysingsarkitektur som følgjer opp "fase ut eFormidling med integrasjonspunkt" og erstatte dette med eDelivery-rammeverket basert på Peppol (Peppol eGovernment), samt integrere Altinn Melding med dette rammeverket. 
+Gjennom arbeidsutkastet *eFormidling til Peppol* har Digdir konkretisert ein løysingsarkitektur som følgjer opp tiltaket om å «fase ut eFormidling med integrasjonspunkt» og erstatte det med eDelivery-rammeverket i Peppol (Peppol eGovernment), og om å integrere Altinn Melding med det same rammeverket.
 
-Kort oppsummert så er utfordringa som eFormidling har hatt at ein har skjult kompleksitet frå sluttbrukar, men har behelde kompleksiteten i økosystemet ved at integrasjonspunktet har vedlikehelde direkteintegrasjonar til dei forskjellige meldingskanalane hjå kvar enkel deltakar. Arkitekturen var alltid mein som ein overgangsarkitektur, og det grepet som blir gjort no går meir i retning av ein ynskja overordna arkitketur som legg til rette for lausare koblingar. Framfor at kvart enkelt integrasjonspunkt skal handtere all kompleksitet, så snur ein det opp ned og legg opp til ein arkitektur der det er den enkelte aktør som må koble seg til og eksponere sine mottakskapabilitetar.
+Kort oppsummert har utfordringa med eFormidling vore at kompleksiteten er skjult for sluttbrukaren, men framleis finst i økosystemet: integrasjonspunktet har halde ved like direkte integrasjonar mot dei ulike meldingskanalane hos kvar enkelt deltakar. Arkitekturen var alltid meint som ein overgangsarkitektur. Grepet som blir gjort no, går i retning av ein ønskt overordna arkitektur med lausare kopling. I staden for at kvart integrasjonspunkt skal handtere all kompleksitet, snur ein det på hovudet: kvar aktør koplar seg til sjølv og eksponerer sine eigne mottakskapabilitetar.
 
-Arbeidsutkastet har nytta Architecture Decision Records (ADR) som metodikk for å identfisere, utgreie og velje konkrete løysingar for arkitektoniske nøkkelpunkt. Denne rapporten byggjer vidare på dette arbeidet ved å vurdere ADRane opp mot prinsippa som er relevante (del 3) og trelagsmodellen (del 4). Dei konkrete tilråingane på kvar ADR står i vedlegg B. 
+Arbeidsutkastet brukar arkitekturavgjerder (Architecture Decision Records, ADR) som metode for å identifisere, greie ut og velje konkrete løysingar på arkitektoniske nøkkelpunkt. Denne rapporten byggjer vidare på arbeidet ved å vurdere ADR-ane mot dei relevante prinsippa (del 3) og trelagsmodellen (del 4). Dei konkrete tilrådingane for kvar ADR står i vedlegg B.
 
 ### 5.2 Alternativ som er vurderte
-Det er fleire forskjellige måtar å realisere den skisserte målarkitekturen med tre lag på. Følgjande alternativ har vore vurderte:
+Målarkitekturen med tre lag kan realiserast på fleire måtar. Desse alternativa er vurderte:
 
-A. **Vidareføre eFormidling med integrasjonspunkt.** Dette er dagens modell som kan velje å vidareføre. DigDir har utvikla og forvalta integrasjonspunktet, og det er ein installert base der ute av dette. Integrasjonspunktet fungerer som "heimen" til verksemdssertifikatet til organisasjonen, og tilbyr eit standardisert API som kan nyttast til å både sende og ta i mot meldingar. Utfordringa er at integrasjonspunktet fungerer som ei "sovepute" i den forstand at naudsynt endring av fagløysingar ikkje blir gjennomført. Ein fortsetter også å støtte dagens kompleksitet i landskapet, noko som gjer at det blir oppretthelde. 
+A. **Vidareføre eFormidling med integrasjonspunkt.** Dette er dagens modell, og han kan vidareførast. Digdir har utvikla og forvalta integrasjonspunktet, og det finst ein stor installert base. Integrasjonspunktet er «heimen» til verksemdssertifikatet til organisasjonen, og tilbyr eit standardisert API for både å sende og ta imot meldingar. Utfordringa er at integrasjonspunktet blir ei «sovepute»: nødvendige endringar i fagløysingane blir ikkje gjennomførte. Ein held òg fram med å støtte dagens kompleksitet i landskapet, og dermed blir han halden ved like.
 
-B. **Altinn som sentral formidlar.** Altinn er ei nasjonal plattform utvikla av og for forvaltninga. Det å gjenbruke Altinn har ei opplagt positiv gjenbruksside, då det allereie er investert store ressursar i utviklinga av plattforma. Samstundes så gjer dette opphavet det utfordrande å skalere utover løysingar der ein offentleg etat er involvert (B2B), noko som blir ein hamsko for privat næringsliv om dei ynskjer å gjenbruke meldingsutveksling. Det er og uklart om ein kjem til å utvide Altinn til å støtte kommunikasjon til og frå utanlandske verksemder.
+B. **Altinn som sentral formidlar.** Altinn er ei nasjonal plattform utvikla av og for forvaltninga. Gjenbruk av Altinn har ei openberr fordel, sidan det alt er investert store ressursar i plattforma. Samstundes gjer dette opphavet det vanskeleg å skalere ut over løysingar der ein offentleg etat er involvert. For privat næringsliv blir det ein hemsko om dei vil gjenbruke meldingsutvekslinga mellom verksemder (B2B). Det er òg uklart om Altinn vil bli utvida til å støtte kommunikasjon til og frå utanlandske verksemder.
 
-C. **Generisk eDelivery/AS4 utan Peppol.** eDelivery er ein standard byggekloss levert av EU kommisjonen, og ein kunne sett føre seg at ein set opp eit eige økosystem basert på denne. Utfordringa ligg primært i at meldingsutveksling treng meir enn berre teknisk kontakt for å skape verdi. Styringsregime, felles forståelse av utveksla innhald, handtering av tillitsrammeverk er alle viktige moment for å få den ynskja nettverkseffekta.
+C. **Generisk eDelivery/AS4 utan Peppol.** eDelivery er ein standard byggjekloss frå EU-kommisjonen, og ein kunne tenkje seg eit eige økosystem basert på han. Utfordringa er først og fremst at meldingsutveksling treng meir enn teknisk kontakt for å skape verdi. Styringsregime, felles forståing av innhaldet som blir utveksla, og eit tillitsrammeverk er alle viktige for å oppnå den ønskte nettverkseffekten.
 
-D. **Peppol eGovernment.** Peppol eGovernment eksisterar allereie i dag, og formildar meldingar til digital postkasse til innbyggjarar. Som eit lokalt domene organisert under OpenPeppol paraplyen arvar domenet styrings og forvaltningsregimet derifrå. Dette er og litt av utfordringa. Så lenge eGovernment er eit nasjonalt domene så har ein god kontroll over utviklinga. Men om ein skal utvide eGovernment til å støtte internasjonal meldingsutveksling, så er kostnaden at ein må gje frå seg litt kontroll.
+D. **Peppol eGovernment.** Peppol eGovernment finst alt i dag og formidlar meldingar til digitale postkassar for innbyggjarar. Som eit lokalt domene under OpenPeppol-paraplyen arvar det styrings- og forvaltningsregimet derifrå. Det er òg ein del av utfordringa. Så lenge eGovernment er eit nasjonalt domene, har ein god kontroll over utviklinga. Skal eGovernment utvidast til internasjonal meldingsutveksling, er prisen at ein må gi frå seg noko kontroll.
 
-E. **Lommebok-/QERDS-kanal (EBW).** EU satsar stort på å bryte ned dei digitale landegrensene, og det er eit alternativ å avvente denne utviklinga slik at ein kan dra nytte av den direkte. Utfordringa er at Noreg ikkje er EU-medlem, og den regulatoriske sida av dette alternativet vil, gitt EØS avtalen sin natur, dra ut i tid. Det er og ein reell risiko for at den norske marknaden vil få vesentleg konkurranse frå europeiske aktørar som innan den tid vil ha lang erfaring med denne type infrastrukturar. 
+E. **Lommebok-/QERDS-kanal (EBW).** EU satsar stort på å byggje ned dei digitale landegrensene, og eitt alternativ er å vente på denne utviklinga og dra direkte nytte av ho. Utfordringa er at Noreg ikkje er EU-medlem, og den regulatoriske sida av alternativet vil, slik EØS-avtalen fungerer, ta tid. Det er òg ein reell risiko for at den norske marknaden får vesentleg konkurranse frå europeiske aktørar som innan den tid har lang røynsle med slike infrastrukturar.
 
-F. **Hybrid D+E.** Dette alternativet prøver å kombinere det ein har med det ein trur kjem med EUBW sin secure communication channel i eit forsøk på å få det beste ut av begge verdener. Dette er ikkje heilt utan risiko då det er ein del tekniske detaljar som er uavklarte, men dersom ein har litt disiplin opp mot arkiktekturprinsippa som er skissert så skal denne risikoen vera mogleg å handtere ved at konsekvensane av endringar blir mindre.  
+F. **Hybrid D + E.** Dette alternativet kombinerer det ein har, med det ein ventar kjem med den sikre kommunikasjonskanalen i EBW («secure communication channel»), for å få det beste frå begge. Det er ikkje utan risiko, sidan ein del tekniske detaljar er uavklarte. Men med disiplin i bruken av arkitekturprinsippa (del 3) blir konsekvensane av endringar mindre, og risikoen skal då vere handterbar.
 
 | Alternativ | Kort | Styrke | Svakheit | Prinsipp |
 |---|---|---|---|---|
@@ -348,7 +348,7 @@ F. **Hybrid D+E.** Dette alternativet prøver å kombinere det ein har med det e
 | E. Lommebok-/QERDS-kanal (EBW) | Vente på EU-kanalen | Rettsverknad, EU-brei | Ikkje vedteke, ikkje i EØS, tidleg 2028+; krev QERDS, som ingen tilbyr i Noreg i dag | P4 og P6 på sikt, ikkje no |
 | F. Hybrid D + E | Peppol no, lag 3 i retning EBW | Kombinerer det som finst med det som kjem | Krev disiplin på prinsippa | Støttar P1–P6 |
 
-Anbefalinga i denne rapporten er at ein byggjer vidare på det arbeidet som er starta på, alternativ D, men brukar alternativ F som visjon/retning. Dersom det kjem reelle krav om behov for ende til ende kryptering så kan ein framskunde F.
+**Tilråding:** Byggje vidare på arbeidet som er starta, alternativ D, med alternativ F som visjon og retning. Dersom det kjem reelle krav om ende-til-ende-kryptering, kan F framskundast.
 
 ### 5.3 Kvifor Peppol
 
