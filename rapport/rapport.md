@@ -105,6 +105,9 @@ Meldingsutveksling skjer i eit mange-til-mange-økosystem der deltakarane har ul
 Produktgruppestrategien (vedteken 7.12.2023) og mulighetsstudien (januar–juli 2025) peikar begge på EU-initiativ, digitale lommebøker og nye utvekslingsmønster, men tek ikkje stilling til korleis dei påverkar arkitekturen. Studien seier sjølv: «Vi vet i dag for eksempel ikke hvordan innføringen av eIDAS 2.0 forordningen og Digital Lommebok vil kunne påvirke behov og muligheter». Denne rapporten tek difor opp tre trendar som vi no veit meir om, og vurderer korleis dei påverkar meldingsutveksling.
 
 ### 2.1 Kunstig intelligens og språkmodellar
+> [!note] Scenario, ikkje prognose
+> Del 2.1 skildrar moglege effektar. Dei er tekne med fordi dei påverkar kva arkitektur som er robust, ikkje fordi dei er sikre.
+
 Kunstig intelligens (KI) utviklar seg i eit rasande tempo. Endringar som før gjekk i syklusar over fleire år, skjer no i iterasjonar på nokre månader. Dette påverkar samfunnet på mange måtar, men for meldingsutveksling er tre effektar særleg interessante:
 
 **Effekt 1 — fagsystem kan lagast på ein ny måte.** Med agentisk koding kan nye, skreddarsydde fagsystem byggjast og endrast i eit tempo og med ein kvalitet som ikkje var mogleg før – gitt at det er ein kompetent utviklar med domenekunnskap som styrer arbeidet.
@@ -251,9 +254,9 @@ Lag 2 i den føreslegne trelagsmodellen er tenkt å gi:
 
 - Ei forskrift bør ikkje binde nivået (kvalifisert eller ikkje-kvalifisert) tettare enn nødvendig. EBW-forslaget (art. 16) vil krevje at offentlege organ kan ta imot gjennom QERDS-kanalen når det blir teke inn i EØS-avtalen, og nasjonale krav bør kunne leve side om side med det.
 
-Note to Hermes: Can we bake in "A clear functional boundary must be maintained between operational VAT compliance under VAT in the Digital Age (ViDA) and formal administrative notifications via the European Business Wallet. High-volume transactional exchanges, such as structured eInvoicing and Digital Reporting Requirements (DRR) transmitted over established four-corner networks such as Peppol, as these are declaratory and informational in nature, and should remain outside the scope of mandatory QERDS delivery.
+**Når trengst bevis med rettsverknad?** Krav om rekommandert levering bør avgrensast til formelle avgjerder som avgjer eller endrar rettsstillinga til mottakaren, eller som set i gang lovbestemte fristar for betaling eller klage – til dømes varsel om bokettersyn, bindande skattefastsetjingar og tvangskraftige krav. Transaksjonelle meldingar med store volum, som strukturert e-faktura og digital rapportering etter ViDA (Digital Reporting Requirements) over firehjørnenettverk som Peppol, er erklærande og informative. Dei høyrer heime på lag 1. Å krevje rekommandert levering for rutinemessig rapportering, reine informasjonsmeldingar eller førebuande meldingar gir unødvendige administrative og tekniske kostnader (P1: stram til per lag).
 
-Because a QERDS provides the legal presumption of registered delivery under Article 43 of Regulation (EU) No 910/2014 (eIDAS), its mandatory use should be strictly reserved for formal administrative decisions that determine or alter the legal status of the addressee, or that trigger statutory payment or appeal periods—such as notices of a formal tax review, binding tax assessments, or enforceable claims for unpaid taxes. Requiring QERDS for routine transactional reporting, purely informational notices, or preparatory messages introduces unnecessary administrative and technical overhead." here?
+Eit eventuelt forskriftskrav kan knytast til ein kategori som alt finst i eForvaltningsforskrifta. Reservasjonsretten i § 9 gjeld enkeltvedtak, førehandsvarsel etter forvaltningslova § 16 og «andre meldinger som har betydning for vedkommendes rettsstilling eller for behandlingen av saken». Det er nettopp dei meldingane der bevis for levering har verdi.
 
 ### 4.3 Lag 3 — ende-til-ende: hjørne 1 og hjørne 4
 
@@ -276,14 +279,22 @@ Oppsummert:
 
 ### 4.4 Dynamisk oppslag – nøkkelfunksjonen som gir fleksibilitet
 
-Note to Hermes: Lets use https://github.com/kjorlaug/webuild-smp as an example that this 3-layer model is implementable in reality.
-
 SML/SMP-mønsteret gjer avsendar og mottakar uavhengige av kvarandre. Mottakaren kunngjer kva hen støttar, og det er opp til avsendaren å velje kva kapabilitetar hen tek i bruk. Utfordringa med SML/SMP-arkitekturen er todelt:
 
 * Han føreset at éin SMP har heile biletet. Ein organisasjon kan berre vere registrert i éin SMP, men kan bruke fleire aksesspunkt – til dømes knytte til ulike fagsystem – og desse kan høyre til andre tenesteleverandørar enn den som driv SMP-en. Ingen regel krev at SMP-leverandøren tek imot og publiserer kapabilitetar for aksesspunkt hos andre leverandørar.
 * Han føreset at avsendaren veit kva identifikator meldinga skal sendast til. Organisasjonar er samansette i seg sjølve, og enkelte offentlege tenester blir leverte gjennom felles organisasjonar som går på tvers, til dømes interkommunale samarbeid.
 
+**Døme: modellen kan realiserast.** Referanseimplementasjonen [webuild-smp](https://github.com/kjorlaug/webuild-smp), utvikla av rådgjevaren i WE BUILD, viser at oppslaget for alle tre laga kan publiserast i éi og same SMP 2.0- og BDXL-teneste:
+
+- **Lag 1:** endepunkt per dokumenttype og prosess, som i Peppol i dag.
+- **Lag 2:** ERDS-metadata per endepunkt (ETSI EN 319 522-3), som ei utviding av SMP 2.0.
+- **Lag 3 og lommebok:** OID4VC-endepunkta til ei lommebok for verksemder, publiserte som eigne tenester. Identifikatorane er førebels plasshaldarar.
+
+Tenesta køyrer som pilot, har ingen Peppol-avhengnader og er testa med ein standard SMP-klient. Ho viser at *oppdaging og kunngjering* av kapabilitetar på alle tre laga kan gjerast i praksis. Ho implementerer ikkje sjølve ERDS-bevisa eller krypteringa ende-til-ende.
+
 #### Ein idé: agentar som finn rett mottakar
+*Hypotetisk døme — kan bytast ut.*
+
 **Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». Løysinga er utvikla av KS Digital på vegne av Bufdir. I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. For ein privatperson kan det vere ein barriere: hen veit ikkje alltid kva kommune, kva interkommunalt samarbeid eller kva kontor som har ansvaret. *(Bufdir.no; KS Digital-rolla og mottakarvalet: Rune, ikkje stadfesta skriftleg)*
 
 Ein mogleg framtidig flyt:
@@ -365,7 +376,7 @@ F. **Hybrid D + E.** Dette alternativet kombinerer det ein har, med det ein vent
 
 - Peppol krev **kapabilitetsadressering og laus kopling**; det tvingar fram gode val (P2, P3) som òg gjer det lettare å byte teknologi seinare.
 - Peppol sitt avtaleverk gir ein **modell for tillit mellom kommersielle aktørar** som eGovernment elles måtte byggje sjølv.
-- **Valet kan reverserast — og det gjer det tryggare.** Dersom prinsippa blir følgde (kapabilitetsadressering, laus kopling, ende-til-ende uavhengig av transport), kan transportlaget bytast utan at avsendarar og mottakarar må byggje om. Det er eit argument *for* Peppol, ikkje mot: risikoen ved å velje Peppol er avgrensa og kjend.
+- **Valet kan reverserast — og det gjer det tryggare.** Dersom prinsippa blir følgde (kapabilitetsadressering, laus kopling, ende-til-ende uavhengig av transport), kan transportlaget bytast utan at avsendarar og mottakarar må byggje om. At oppslaget for alle tre laga kan realiserast utan Peppol-avhengnader (sjå døme i 4.4), underbyggjer dette. Det er eit argument *for* Peppol, ikkje mot: risikoen ved å velje Peppol er avgrensa og kjend.
 
 ### 5.4 Digdir si rolle: frå løysingsbyggjar til orkestrator
 
@@ -433,7 +444,7 @@ Den største kostnaden er ikkje lenger først og fremst teknologien, men sein av
 
 **Kjelder.** Digdir sitt arbeidsutkast (versjon 8.10.2026), produktgruppestrategien (2023), *Meldinger og muligheter* (2025), Peppol-dokumentasjon og -avtaleverk, EU-regelverk, og rådgjevaren sin erfaring frå OpenPeppol. Rådgjevarvurderingar er merkte.
 
-**Rolleskilje.** Rådgjevaren arbeider òg i OpenPeppol. Rapporten er skriven innanfor rådgjevingsoppdraget. Forhold som krev endringar i Peppol, må takast vidare i OpenPeppol sine prosessar.
+**Rolleskilje.** Rådgjevaren arbeider òg i OpenPeppol. Rapporten er skriven innanfor rådgjevingsoppdraget. Forhold som krev endringar i Peppol, må takast vidare i OpenPeppol sine prosessar. Referanseimplementasjonen webuild-smp (4.4) er utvikla av rådgjevaren i WE BUILD og er brukt som døme, ikkje som tilråding om ei bestemt løysing.
 
 **Bruk av KI-verktøy.** Arbeidet er støtta av KI-assistenten Hermes (Claude, Anthropic). Arbeidsprosessen, kontrollane og opphavet til nøkkelomgrepa er skildra i vedlegg D.
 

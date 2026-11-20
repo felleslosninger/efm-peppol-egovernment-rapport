@@ -98,6 +98,10 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Forslaget til § 36 i eForvaltningsforskrifta («eller på annen måte stille til rådighet») som forankring for orkestratorrolla | KI | Funne i høyringsnotatet etter spørsmål frå RK | 5.4 |
 | eFormidling-tal frå høyringsnotatet (204 verksemder, 10,6 mill. forsendingar) | Kjelde | Henta av KI | 5.3 |
 | Lag 3 reduserer kor mykje sensitive opplysningar Digdir behandlar | KI | Merkt som rådgjevar si vurdering; RK slutta seg til | 5.4 |
+| Bevis med rettsverknad berre for formelle avgjerder som endrar rettsstilling eller utløyser fristar; e-faktura og ViDA-rapportering høyrer til lag 1 | RK | Omsett og innarbeidd av KI; koplinga til § 9 i eForvaltningsforskrifta av KI | 4.2 |
+| webuild-smp som døme på at oppslaget for alle tre laga kan realiserast | RK | Avgrensinga (oppdaging, ikkje bevis eller kryptering) og rolleskiljet formulert av KI | 4.4, 5.3, vedlegg A |
+| Effekt 3: agentar som utfører, og risikoen for tenestenekt | RK | | 2.1 |
+| eFormidling skjuler kompleksitet for sluttbrukaren, men held han ved like i økosystemet; snu arkitekturen | RK | | 5.1 |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -112,3 +116,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 20.10.2026 | v0.5 | D.1: forfattarnamna i git forklarte (Rune, KI-utkast, språkvask), og at KI-en berre committar etter godkjenning. |
 | 12.11.2026 | v0.5 | Ti nye rader i D.2 for 5.6 (Digdir si rolle), 5.7 (vegkart), 4.2 (forskriftskrav), 2.3 (Public Procurement Act) og 5.2 (eFormidling-tal frå høyringa om eForvaltningsforskrifta). |
 | 12.11.2026 | v0.5 | Kapittel 5 omorganisert etter framlegg frå KI, godkjent av RK: alternativa (5.2) før grunngjevinga (5.3, direkte og indirekte argument slått saman); tilrådingane per ADR flytte til vedlegg B. Kapittelvisingane i D.2 er oppdaterte. |
+| 20.11.2026 | v0.5 | Fire nye rader i D.2: kriterium for bevis med rettsverknad (4.2), webuild-smp som døme (4.4), effekt 3 (2.1) og kompleksiteten i eFormidling (5.1). |
