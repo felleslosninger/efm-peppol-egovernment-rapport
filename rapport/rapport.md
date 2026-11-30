@@ -116,6 +116,7 @@ Kunstig intelligens (KI) utviklar seg i eit rasande tempo. Endringar som før gj
 
 - *Scenario:* Det kan utfordre dagens forretningsmodell i sak/arkiv-marknaden: billeg hyllevare per etat/kommune, med inntening på tilpassingar og integrasjonar for kvar enkelt kunde.
 - **Konsekvens for meldingsutveksling:** når fleire og meir varierte fagsystem dukkar opp raskare, må grensesnittet mot infrastrukturen vere *dokumentert, stabilt, opent og enkelt*. Det talar for standardar (eDelivery) og mot særnorske integrasjonspunkt eller tilpassingar.
+- *Alt i bruk:* Digdir-utkastet tek konsekvensen. Digdir lagar ikkje felles bibliotek for dokumentpakke og kryptering. Leverandørane implementerer etter spesifikasjonen, med den grunngjevinga at KI kan lage implementasjonane når spesifikasjonane er gode (ADR 0025). Spesifikasjonen, ikkje programvara, blir produktet.
 
 **Effekt 2 — agentar kan forhandle.** Før kravde samhandling streng interoperabilitet avtalt på førehand: detaljerte metadata for ruting bak døra, eller streng kapabilitetsregistrering slik at avsendaren sender rett. KI-agentar kan i større grad avklare dette undervegs, inspirert av Model Context Protocol (MCP).
 
@@ -258,6 +259,7 @@ Lag 2 i den føreslegne trelagsmodellen er tenkt å gi:
 - **Prinsipp: ikkje gå i retning QERDS før ein må.** Arkitekturen skal gjere det mogleg å løfte lag 2 til kvalifisert nivå seinare (P4), men kvalifisering blir først aktuelt når regelverk (t.d. EBW-kanalen) krev det.
 - Svarer direkte på stafettpinnen: *når* og *til kven* ansvaret vart overlevert.
 - Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. Det er likevel mogleg å stille krav til tenesteleverandørane gjennom avtaleverket, slik at gapet blir dekt.
+- Digdir-utkastet gjer transportstatusane til ansvaret til aksesspunktet, og lèt aksesspunkt og kunde avtale om aksesspunktet skal tilby ERDS-bevis (ADR 0023). Kvitteringar frå mottakaren blir eigne Peppol-meldingar (ADR 0022). Det er ei rett ansvarsdeling: transporten er ansvaret til postmannen, kvitteringa frå mottakaren viser at stafettpinnen er teken over. Å krevje ERDS-bevis gjennom avtaleverket er eit seinare steg (5.5), ikkje eit avvik frå ADR 0023.
 
 **Treng ein krav i forskrift?** Det er drøfta å ta inn krav om ERDS i eForvaltningsforskrifta. Før det bør ein avklare kva eIDAS alt gir:
 
@@ -287,6 +289,7 @@ Oppsummert:
 
 - **Prisen for ekte ende-til-ende** er at kapabiliteten må finnast hos både avsendar og mottakar – ikkje berre nøklar, men òg innhald og pakking. Aksesspunktet blir rein transport.
 - Ein må alltid seie **kvar ende-til-ende sluttar**: fagsystem, verksemd, plattform (Altinn, KS, NHN, postkasseleverandør) eller lommebok.
+- **Kryptering etter tenestetype no, kapabilitet på sikt.** I Digdir-utkastet avgjer prosessen eller dokumenttypen om ei melding blir kryptert. Ein eigen kapabilitet for ende-til-ende i SMP er ikkje valt, fordi behovet ikkje finst i dag, men han må vurderast på nytt om fleire typar ende-til-ende-kryptering blir aktuelle (ADR 0026). Det er døra lag 3 og lommebøker treng (sjå 4.4).
 - **Dialog i staden for melding.** Moderne protokollar som IETF MLS (Messaging Layer Security, RFC 9420) og Wallet Messaging Protocol (WMP, uavhengig utkast) gjer det mogleg å føre ein sikker dialog — ikkje berre sende ei melding. WMP har utvidingar for ERDS-bevis og eDelivery/AS4.
 
 ### 4.4 Dynamisk oppslag – nøkkelfunksjonen som gir fleksibilitet
@@ -345,7 +348,7 @@ Gjennom arbeidsutkastet *eFormidling til Peppol* har Digdir konkretisert ein lø
 
 Kort oppsummert har utfordringa med eFormidling vore at kompleksiteten er skjult for sluttbrukaren, men framleis finst i økosystemet: integrasjonspunktet har halde ved like direkte integrasjonar mot dei ulike meldingskanalane hos kvar enkelt deltakar. Arkitekturen var alltid meint som ein overgangsarkitektur. Grepet som blir gjort no, går i retning av ein ønskt overordna arkitektur med lausare kopling. I staden for at kvart integrasjonspunkt skal handtere all kompleksitet, snur ein det på hovudet: kvar aktør koplar seg til sjølv og eksponerer sine eigne mottakskapabilitetar.
 
-Arbeidsutkastet brukar arkitekturavgjerder (Architecture Decision Records, ADR) som metode for å identifisere, greie ut og velje konkrete løysingar på arkitektoniske nøkkelpunkt. Denne rapporten byggjer vidare på arbeidet ved å vurdere ADR-ane mot dei relevante prinsippa (del 3) og trelagsmodellen (del 4). Dei konkrete tilrådingane for kvar ADR står i vedlegg B.
+Arbeidsutkastet brukar arkitekturavgjerder (Architecture Decision Records, ADR) som metode for å identifisere, greie ut og velje konkrete løysingar på arkitektoniske nøkkelpunkt. Denne rapporten byggjer vidare på arbeidet ved å vurdere ADR-ane mot dei relevante prinsippa (del 3) og trelagsmodellen (del 4). Dei konkrete tilrådingane for kvar ADR står i vedlegg B. Vurderinga byggjer på versjonen av utkastet frå 30.11.2026, med ADR 0001–0037. Fleire av tilrådingane frå rådgjevaren er alt følgde opp i utkastet, mellom anna om nøkkeldistribusjon, finkorna adressering og taushetsbelagde meldingar.
 
 ### 5.2 Alternativ som er vurderte
 Målarkitekturen med tre lag kan realiserast på fleire måtar. Desse alternativa er vurderte:
@@ -412,6 +415,8 @@ Det har gjort det enkelt for avsendarane, men Digdir ber kostnaden og risikoen, 
   - *flyttast* (til dømes til aksesspunktet, hjørne 2, jf. ADR 0013),
   - *standardiserast* (til dømes i ein profil for lag 3), eller
   - *tilbydast enklare* (til dømes som eksempelkode eller referansemønster).
+
+  Utkastet har alt teke fleire steg i denne retninga: SR-light blir ikkje eit krav for avsendarar med enkle behov (ADR 0002, foreslått), adapteren mot Norsk helsenett blir eigd av NHN, Digdir lagar spesifikasjonar i staden for felles bibliotek (ADR 0025), og eitt referanse-API blir spesifisert av Digdir og tilbode av aksesspunkta (ADR 0013).
 - **Brukar styring for å heve tillit og kvalitet – utan å låse marknaden.** Styringa kan leggjast på fleire nivå, og nivåa kan kombinerast:
 
 | Nivå | Verkemiddel | Kven avgjer |
@@ -434,7 +439,7 @@ Den største kostnaden er ikkje lenger først og fremst teknologien, men sein av
 | Fase | Kva | Lag | Føresetnad |
 |---|---|---|---|
 | **No** (2026–2027) | Avgjere styringsnivået (5.4) og kven som ber kva kompleksitet | – | Avgjerd i Digdir |
-| | Migrere frå eFormidling til Peppol eGovernment i den rekkjefølgja Digdir-utkastet legg opp til | 1 | ADR-arbeidet |
+| | Migrere frå eFormidling til Peppol eGovernment slik Digdir-utkastet legg opp til: dagens meldingsformat først (ADR 0036), bru i integrasjonspunktet via referanse-API-et (ADR 0030), parallelle løp hos Altinn Melding og KS (ADR 0031), og Altinn Melding som reserve fram til sluttdatoen (ADR 0034) | 1 | ADR-arbeidet; sluttdato |
 | | Tenesteleverandørane oppfyller ISO 27001 innan 1.10.2027 | 1 | Følgjer av Peppol |
 | **Neste** (2027–2028) | Definere kva bevis forvaltninga treng; krevje ikkje-kvalifisert ERDS gjennom avtaleverket; avklare om det trengst krav i eForvaltningsforskrifta (4.2) | 2 | ERDS-arbeidet i Peppol |
 | | Profil for lag 3: ende-til-ende, nøkkeldistribusjon, kvantesikring (ADR 0016) | 3 | Plattformene med |
@@ -452,7 +457,7 @@ Den største kostnaden er ikkje lenger først og fremst teknologien, men sein av
 ## Vedlegg A — Metode
 **ADR og blueprint.** Digdir dokumenterer løysingsarkitekturen som eit samanhengande utkast (blueprint) med arkitekturavgjerder (ADR) etter ein fast mal: kontekst, vurderte alternativ, avgjerd, grunngjeving, konsekvensar. Det gjer avgjerdene sporbare. Rapporten legg til eit prinsipplag over ADR-ane.
 
-**Kjelder.** Digdir sitt arbeidsutkast (versjon 8.10.2026), produktgruppestrategien (2023), *Meldinger og muligheter* (2025), Peppol-dokumentasjon og -avtaleverk, EU-regelverk, og rådgjevaren sin erfaring frå OpenPeppol. Rådgjevarvurderingar er merkte.
+**Kjelder.** Digdir sitt arbeidsutkast (versjon 30.11.2026, ADR 0001–0037), produktgruppestrategien (2023), *Meldinger og muligheter* (2025), Peppol-dokumentasjon og -avtaleverk, EU-regelverk, og rådgjevaren sin erfaring frå OpenPeppol. Rådgjevarvurderingar er merkte.
 
 **Rolleskilje.** Rådgjevaren arbeider òg i OpenPeppol. Rapporten er skriven innanfor rådgjevingsoppdraget. Forhold som krev endringar i Peppol, må takast vidare i OpenPeppol sine prosessar. Referanseimplementasjonen webuild-smp (4.4) er utvikla av rådgjevaren i WE BUILD og er brukt som døme, ikkje som tilråding om ei bestemt løysing.
 
@@ -463,15 +468,20 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 
 | Tema | ADR | Tilråding (kort) | Prinsipp |
 |---|---|---|---|
-| Nøkkeldistribusjon | 0003 | Vurder CertPub på rett grunnlag (Bits vidarefører Locator) | P2, P5 |
+| Oppslag | 0002 | Støtt at SR-light ikkje blir eit krav: behald reglane (reserve, reservasjon, taushetsbelagt) éin stad, men la oppslag i SMP vere nok der det held | P2, P3 |
+| Nøkkeldistribusjon | 0003 | *Følgt opp:* CertPub, med Virksert som reserve. Avklar kven som eig nøkkelregisteret (uavklart i utkastet) | P2, P5 |
 | Plattformsertifikat | 0004 | Behald D, men skriv at ende-til-ende sluttar i plattforma; legg til hentemelding og lommebok som vurderte alternativ | P4, P6 |
 | Konvolutt og hovud | 0005/0007 | Minimalt signert hovud i klartekst, resten kryptert til hj.4 (jf. Peppol Payment) | P1, P6 |
-| Adressering | 0006 | Kapabilitet og styrte roller framfor intern struktur; forhandling på sikt | P2, P3 |
-| Taushetsbelagt | 0010/0011 | Eigen kapabilitet med plikter, inkl. varsling | P3, P6 |
+| Adressering | 0006 | *Følgt opp:* finkorna adressering både i det signerte hovudet og kryptert til hj.4. På sikt: kapabilitet og styrte roller framfor intern struktur, og forhandling | P2, P3 |
+| Taushetsbelagt | 0010/0011 | *Følgt opp:* eigen prosess med plikter, inkl. varsling | P3, P6 |
 | Autorisasjon | 0012/0017 | Støtt «fail fast» (alle hjørne kan avvise), men knyt kravet om token til endepunktet – tenesta, prosessen eller dokumenttypen – ikkje til alle meldingar; hj.4 har det siste ordet (sjå 4.1) | P1, P3 |
 | Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
-| Referanse-API | 0013 | Sjekk behovet; vurder å flytte eksisterande API til hj.2 | P5 |
-| PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
+| Referanse-API | 0013 | Støtt: éin spesifikasjon frå Digdir, tilbydd av aksesspunkta, gjer det lett å byte leverandør. Vurder framleis om eksisterande API kan flyttast til hj.2 | P2, P5 |
+| PQC | 0016/0024 | Rett for lag 3; lag 1–2 til Peppol; kvantesikre signaturar seinare | P1 |
+| Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.5) | P1, P3 |
+| Implementering | 0025 | Støtt spesifikasjon framfor bibliotek (2.1). Spesifikasjonane må vere presise nok til at uavhengige implementasjonar verkar saman; tilby testverktøy eller validator | P2, P5 |
+| Kryptering | 0026 | Støtt for overgangen; hald døra open for ein eigen kapabilitet for ende-til-ende i SMP (4.3, 4.4) | P4 |
+| Migrering | 0030–0034, 0036 | Støtt gradvis overgang; fastset og kommuniser sluttdatoen for bru og reserve tidleg (5.5) | P4 |
 | Store meldingar | 0019/0037 | Støtt 1 GB i overgangen, med tilrådd grense rundt 50 MB og oppfølging av avsendarar som jamt sender store meldingar. Kravet om 1 GB går ut over standard Peppol og er eit nasjonalt domenekrav (sjå 5.4). Referansemønsteret (med hash og tilgangsstyring) er retninga på sikt (sjå 1.3) | P1, P3, P4 |
 
 ## Vedlegg C — Ordliste
