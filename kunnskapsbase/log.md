@@ -33,3 +33,7 @@
 - Kommentar til ADR 0018: berre scope per leveringsveg er vurdert; manglar scope per teneste/dokumenttype, krav kunngjort per endepunkt og attestasjonar i lommebøker på sikt (kopling til rapporten 2.2).
 - Oppdatert: sporsmal/adr-0017-dpop-og-autorisasjon, omgrep/arkitekturprinsipp (døme 2), vurderingar/opne-sporsmal, adr/adr-register, samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26. Rapporten 4.1 og vedlegg B.
 
+## [2026-11-30] ingest | Digdir-utkastet 30.11 10:00 UTC (ADR 0037 avgjort)
+- ADR 0037 avgjort: A, ingen eksterne vedlegg. Små tilvisingar til 0037 i ADR 0019 og kap. 3. Fem raw-filer oppdaterte på staden (førre versjon i git-historikken).
+- Oppdatert: adr/adr-register, samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26, omgrep/transport-og-store-meldingar, kjelder/efm-peppol-egovernment-draft. Rapporten 1.3 og vedlegg B (0019/0037).
+

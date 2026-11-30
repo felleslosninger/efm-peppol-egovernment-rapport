@@ -52,7 +52,7 @@ Regel i kjelda: ein ADR med status *Avgjort* som ikkje er erstatta, er **bindand
 | 0034 | [[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0034-meldingar-til-mottakarar-utan-integrasjonspunkt\|Meldingar til mottakarar utan integrasjonspunkt]] | Avgjort | 06.11 | A: Altinn Melding som fallback fram til sluttdato | [[kunnskapsbase/samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26]] |
 | 0035 | [[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0035-prosess-og-dokumenttype-for-digital-dpv\|Prosess og dokumenttype for Digital DPV]] | *Foreslått* | 05.11 | Ikkje valt | [[kunnskapsbase/samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26]] |
 | 0036 | [[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0036-dagens-meldingsformat-over-peppol\|Dagens meldingsformat over Peppol]] | Avgjort | 13.11 | B: dagens format først, nye meldingar parallelt | [[kunnskapsbase/samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26]] |
-| 0037 | [[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0037-eksterne-vedlegg-til-forretningsmeldinga\|Eksterne vedlegg til forretningsmeldinga]] | *Foreslått* | 25.11 | B: eksterne vedlegg som eigen variant av dokumenttypen | [[kunnskapsbase/omgrep/transport-og-store-meldingar]] |
+| 0037 | [[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0037-eksterne-vedlegg-til-forretningsmeldinga\|Eksterne vedlegg til forretningsmeldinga]] | Avgjort | 30.11 | **A: ingen eksterne vedlegg** i overgangen; alle vedlegg i dokumentpakka. B–E står att som grunnlag for seinare | [[kunnskapsbase/omgrep/transport-og-store-meldingar]] |
 
 ## Avhengnadskart
 ```mermaid

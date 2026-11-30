@@ -1,14 +1,14 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/
 ingested: 2026-11-30
-sha256: 86eed9a82e1ecfbb3d0614188789be25e6cc3e9d68688d96e6da506f361f2a61
+sha256: cab18e6eee3274b8daabe48b97ea772e1590df79376506b2e671ca441831ace9
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
 # [eFormidling til Peppol](index.md)
 
 > **Status:** Utkast
-> **Sist oppdatert:** 2026-11-26 12:19:30 UTC
+> **Sist oppdatert:** 2026-11-30 10:00:06 UTC
 
 Forslag til korleis meldingstenestene DPO, DPV, DPF og DPH i eFormidling kan flyttast frå løysinga med integrasjonspunkt til Peppol-infrastrukturen (Peppol eGovernment).
 

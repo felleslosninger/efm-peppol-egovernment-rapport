@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/03-maalarkitektur.html
 ingested: 2026-11-30
-sha256: c0435c3638234763c8dc1843d0743bc52bf21ed7008e6bd8fcf057c0c00a0053
+sha256: 0e1ce067d4455681f79c9624bc4862ad39a4bc505d72dd56d36cb92da7e9f204
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -278,7 +278,7 @@ To observasjonar er relevante for avgjerda:
 * **99,5 % av meldingane er under 10 MB** og går fint sjølv med dei strengaste praktiske grensene hos aksesspunktleverandørane (~10 MB).
 * **Meldingar over 10 MB er få:** ca. 6 700 meldingar per år (0,49 %) er over 10 MB, og 403 av dei er over 100 MB. Likevel står dei for størsteparten av datavolumet (186 + 61 GB av totalt ~317 GB).
 
-Aksesspunkta må difor støtte meldingar opptil 1 GB. Ekstern henting av dei største meldingane frå eit dokumentlager kan vere ei moglegheit, men vi går ikkje for det i denne omgangen ([ADR 0019](adr/0019-handtering-av-store-meldingar.md)).
+Aksesspunkta må difor støtte meldingar opptil 1 GB. Ekstern henting av dei største meldingane frå eit dokumentlager kan vere ei moglegheit, men vi går ikkje for det i denne omgangen ([ADR 0019](adr/0019-handtering-av-store-meldingar.md), [ADR 0037](adr/0037-eksterne-vedlegg-til-forretningsmeldinga.md)).
 
 ### Faktiske meldingsstorleikar i DPV
 

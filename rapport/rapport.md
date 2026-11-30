@@ -87,6 +87,8 @@ Mønsteret gjer at stafettpinnen kan gå raskt og sikkert, medan tunge data går
 
 Tilrådinga er å innføre ei tilrådd øvre grense for meldingar på til dømes 50 MB, men å dimensjonere dei tekniske løysingane for vesentleg større meldingar, til dømes opp mot 1 GB. Då kan løysinga handtere avvik når dei oppstår. Operasjonelt bør ein følgje opp avsendarar som jamt sender meldingar over den tilrådde grensa. Slik får ein avklart om avsendaren bør vurdere om meldingsutveksling er rett løysing, eller om grensa bør hevast for heile økosystemet.
 
+Digdir har valt å ikkje støtte eksterne vedlegg i overgangen til Peppol (ADR 0037), fordi eFormidling ikkje har det i dag og overgangen ikkje skal vente på nye spesifikasjonar (ADR 0036). Store meldingar blir i staden handterte innanfor Peppol, opptil 1 GB (ADR 0019). Det er eit forsvarleg val for overgangen. Referansemønsteret er likevel retninga på sikt, og ADR 0037 held døra open for det.
+
 **[Figur: melding med referanse + hash → mottakar hentar fil frå lager/teneste. Avklar rolla til Altinn Formidling, som mulighetsstudien føreslår å slå saman med Altinn Melding.]**
 
 **[Figur: stafettpinne over fire hjørne — C1 gir frå seg, C4 tek over, AP-ane ber pinnen.]**
@@ -470,7 +472,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
 | Referanse-API | 0013 | Sjekk behovet; vurder å flytte eksisterande API til hj.2 | P5 |
 | PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
-| Store meldingar | ope #7 | Tilrådd mønster: referanse (med hash og tilgangsstyring) i meldinga, fila hentast frå lager. Dimensjoner nettverket for vanlege meldingar (sjå 1.4) | P1, P3 |
+| Store meldingar | 0019/0037 | Støtt 1 GB i overgangen, med tilrådd grense rundt 50 MB og oppfølging av avsendarar som jamt sender store meldingar. Kravet om 1 GB går ut over standard Peppol og er eit nasjonalt domenekrav (sjå 5.4). Referansemønsteret (med hash og tilgangsstyring) er retninga på sikt (sjå 1.3) | P1, P3, P4 |
 
 ## Vedlegg C — Ordliste
 eDelivery, ERDS/QERDS, EUBW/EBW, attestasjon, kapabilitet, hjørne 1–4, IETF MLS, Peppol MLS, SMP/SML, WMP, …

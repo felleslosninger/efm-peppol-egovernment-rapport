@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/adr/0019-handtering-av-store-meldingar.html
 ingested: 2026-11-30
-sha256: f8bc252a02642b3a497617d6ce034239fca8b4bf4a12dc2c4eece4da5ad4c28b
+sha256: c897ec361f5e1bf49bf2d8fbd17630382e2b5d5248bb8f997d68d0a468d7ec0b
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -61,7 +61,7 @@ Peppol fraktar meldingar mellom aksesspunkta med AS4. Heile meldinga, med dokume
 
 Vi vel **alternativ A — aksesspunkta må støtte meldingar opptil 1 GB**.
 
-Vi tilrår at meldingane er så små og strukturerte som mogleg. Ekstern henting av store meldingar frå eit dokumentlager kan vere ein moglegheit, men vi går ikkje for det i denne omgangen (alternativ B).
+Vi tilrår at meldingane er så små og strukturerte som mogleg. Ekstern henting av store meldingar frå eit dokumentlager kan vere ein moglegheit, men vi går ikkje for det i denne omgangen (alternativ B, ADR 0037).
 
 ## Grunngiving
 
@@ -87,5 +87,5 @@ Vi tilrår at meldingane er så små og strukturerte som mogleg. Ekstern henting
 * **Gjer dette:**
   + Krev i avtaleverket at aksesspunkta støttar meldingar opptil 1 GB.
   + Lag meldingane så små og strukturerte som mogleg.
-  + Blir ekstern lagring brukt, skal lageret ha same sikkerheit som meldinga over Peppol: ende-til-ende-kryptering, integritet og tilgang for ingen andre enn mottakaren.
+  + Blir ekstern lagring teken i bruk seinare (ADR 0037), skal lageret ha same sikkerheit som meldinga over Peppol: ende-til-ende-kryptering, integritet og tilgang for ingen andre enn mottakaren.
 * **Ikkje gjer dette:** ikkje legg vedlegg ukrypterte eller utan binding til den signerte meldinga i eit eksternt lager.

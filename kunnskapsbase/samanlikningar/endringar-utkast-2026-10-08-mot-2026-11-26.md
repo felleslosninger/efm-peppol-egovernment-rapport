@@ -20,7 +20,7 @@ confidence: high
 # Endringar i utkastet 08.10 → 26.11.2026
 
 > [!info] Kjelde
-> Utkastet blei henta på nytt 2026-11-30 (sist oppdatert 2026-11-26 12:19 UTC, 62 sider, ADR 0001–0037). Heile utkastet er no på **nynorsk**, og mange filnamn er endra. Førre versjon ligg i `raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/`. Lenkjene i wiki-sidene er flytte til dei nye filene; sitat på bokmål på eldre sider er frå 08.10-versjonen. Fakta om utkastet er *digdir-draft*; vurderingane er *advisory*.
+> Utkastet blei henta på nytt 2026-11-30 (sist oppdatert 2026-11-26 12:19 UTC, 62 sider, ADR 0001–0037). Heile utkastet er no på **nynorsk**, og mange filnamn er endra. **Oppdatering 2026-11-30 10:00 UTC:** ADR 0037 avgjort (A); tilvisingar til 0037 i ADR 0019 og kap. 3. Raw-filene er oppdaterte på staden (førre versjon i git-historikken). Førre versjon ligg i `raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/`. Lenkjene i wiki-sidene er flytte til dei nye filene; sitat på bokmål på eldre sider er frå 08.10-versjonen. Fakta om utkastet er *digdir-draft*; vurderingane er *advisory*.
 >
 > Statusnamna er endra: *Besluttet* → **Avgjort**, *Foreslått* står att. Regelen om at avgjorde ADR-ar blir erstatta, ikkje endra, gjeld no først **når utkastet er ferdig** — i utkastfasen blir også avgjorde ADR-ar endra direkte.
 
@@ -63,7 +63,7 @@ confidence: high
 | 0034 | Meldingar til mottakarar utan integrasjonspunkt | Avgjort | A: Altinn Melding som fallback fram til sluttdatoen | – |
 | 0035 | Prosess og dokumenttype for Digital DPV | *Foreslått* | Ikkje valt | – |
 | 0036 | Dagens meldingsformat over Peppol | Avgjort | B: dagens format først, nye meldingar parallelt | Gradvis overgang (rapporten 5.5) |
-| **0037** | Eksterne vedlegg til forretningsmeldinga | *Foreslått* | B: eigen variant av dokumenttypen; mottakaren registrerer seg i SMP når fagsystemet kan hente | Opnar for referansemønsteret i rapporten 1.3 |
+| **0037** | Eksterne vedlegg til forretningsmeldinga | Avgjort 30.11 (var *foreslått* B 25.11) | **A: ingen eksterne vedlegg**; alle vedlegg i dokumentpakka (ADR 0009). Grunngiving: eFormidling støttar det ikkje i dag, og overgangen skal ikkje vente (ADR 0036). B–E står att i ADR-en | Referansemønsteret i rapporten 1.3 er utsett, ikkje avvist. Rapporten: forsvarleg for overgangen, retninga på sikt |
 
 ## Endringar i kapitla
 - **Nytt:** `artefact-register` (komponent, eigar, avhengnader, endring frå integrasjonspunktet) og `ordliste`.
@@ -72,7 +72,7 @@ confidence: high
 - **Kap. 7** har fire opne spørsmål (#8 fingeravtrykk og replay, #10 DPO utan integrasjonspunkt, #13 DPoP mot referanse-API-et, #15 sending frå helsenettet).
 
 ## Kva det betyr for rapporten (framlegg)
-1. **Må rettast:** store meldingar (1.3, vedlegg B) mot ADR 0019; ADR-tal og versjon i 5.1 og vedlegg A; radene for 0003, 0006, 0011, 0013 og 0017 i vedlegg B (fleire tilrådingar er følgde).
+1. **Må rettast:** store meldingar (1.3, vedlegg B) mot ADR 0019 og 0037 *(gjort 30.11)*; ADR-tal og versjon i 5.1 og vedlegg A; radene for 0003, 0006, 0011, 0013 og 0017 i vedlegg B (fleire tilrådingar er følgde).
 2. **Autorisasjon (avklart 30.11):** støtt «fail fast» i ADR 0012, men knyt kravet til endepunktet; kommenter at scope-vurderinga i ADR 0018 er for snever.
 3. **Styrkjer rapporten:** 0025 (spesifikasjon framfor programvare, KI), 0022/0023 (ansvarsdeling), 0030–0036 (gradvis migrering), 0002 (SR-light ikkje obligatorisk), 0026 (døra open for kapabilitet på lag 3).
 

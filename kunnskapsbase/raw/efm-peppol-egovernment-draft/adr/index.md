@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/adr/
 ingested: 2026-11-30
-sha256: 71a413e7e05a5a4d323f4094426a4d5efec8d26b660dd32cfb3fc9b563dd84ef
+sha256: 0f9abfde825c923544ffc6bfe12bbb7ba51a2e65529ac98a2b285e4b911522cf
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -38,7 +38,7 @@ ADR-ane er grupperte etter tema.
 | 0009 | [Forretningsmeldinga ligg alltid i ASiC-E-containeren](0009-forretningsmeldinga-ligg-i-asic-containeren.md) | Avgjort |
 | 0036 | [Dagens meldingsformat over Peppol](0036-dagens-meldingsformat-over-peppol.md) | Avgjort |
 | 0019 | [Handtering av store meldingar](0019-handtering-av-store-meldingar.md) | Avgjort |
-| 0037 | *[Eksterne vedlegg til forretningsmeldinga](0037-eksterne-vedlegg-til-forretningsmeldinga.md)* | *Foreslått* |
+| 0037 | [Eksterne vedlegg til forretningsmeldinga](0037-eksterne-vedlegg-til-forretningsmeldinga.md) | Avgjort |
 
 ## Kryptering og signatur
 

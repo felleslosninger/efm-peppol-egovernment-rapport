@@ -1,7 +1,7 @@
 ---
 title: Transport (AS4) og store meldingar
 created: 2026-10-05
-updated: 2026-10-12
+updated: 2026-11-30
 type: omgrep
 tags: [transport, peppol, presedens, apne-sporsmal]
 sources:
@@ -37,6 +37,11 @@ DPO 1 GB (begge på eFormidling 2, elles 75 MB) · DPV 250 MB · DPF 1 GB · DPI
 
 ## Enhanced Peppol som norsk presedens
 DFØ og Bits AS har ein utvida profil for ISO 20022-betalingsmeldingar (Payment-domenet): AP skal handtere **opptil 2 GB**, 99,5 % oppetid 24/7, timeout ≥ 60 s, ≥ 3 leveringsforsøk innan 2 t, teknisk kvittering innan 2 s, undersøking etter 30 min utan kvittering, maks 6 t datatap, hendingar svart innan 4 t. Om tilsvarande krav skal gjelde eGovernment er **ope (spm. #7)**.
+
+## Avgjort i utkastet 26.–30.11.2026
+- **ADR 0019 (avgjort 23.10):** aksesspunkta må støtte meldingar opptil **1 GB**, med krav i avtaleverket. Meldingar bør vere små og strukturerte. Grunngiving: éin transport, testen viser at det er mogleg, dekkjer dagens grenser i DPO og DPF, og Enhanced Peppol (2 GB) er presedens. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0019-handtering-av-store-meldingar.md]
+- **ADR 0037 (avgjort 30.11):** **ingen eksterne vedlegg** i overgangen; alle vedlegg ligg i dokumentpakka. Alternativa B–E står att som grunnlag om det blir aktuelt seinare. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0037-eksterne-vedlegg-til-forretningsmeldinga.md]
+- **Rapporten (advisory):** forsvarleg val for overgangen. Tilrådd grense rundt 50 MB og oppfølging av avsendarar står ved lag. Kravet om 1 GB går ut over standard Peppol og er eit nasjonalt domenekrav. Referansemønsteret er retninga på sikt (rapporten 1.3, vedlegg B).
 
 ## Avbøtande tiltak nemnde i kjelda
 Enhanced-krav i avtaleverket · chunking · ekstern dokumentlagring.

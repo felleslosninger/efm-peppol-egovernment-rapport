@@ -103,6 +103,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Effekt 3: agentar som utfører, og risikoen for tenestenekt | RK | | 2.1 |
 | eFormidling skjuler kompleksitet for sluttbrukaren, men held han ved like i økosystemet; snu arkitekturen | RK | | 5.1 |
 | Tilgangsstyring: «fail fast» i alle hjørne, men kravet knytt til endepunktet, ikkje alle meldingar; scope-vurderinga i ADR 0018 er for snever, med attestasjonar i lommebøker på sikt | RK | Formulert av KI etter instruks frå RK; dei alternative scope-modellane konkretiserte av KI | 4.1, vedlegg B |
+| Store meldingar: ADR 0019/0037 forsvarleg for overgangen, referansemønsteret som retning på sikt, 1 GB som nasjonalt domenekrav | KI | Framlegg frå KI, godkjent av RK | 1.3, vedlegg B |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -119,3 +120,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 12.11.2026 | v0.5 | Kapittel 5 omorganisert etter framlegg frå KI, godkjent av RK: alternativa (5.2) før grunngjevinga (5.3, direkte og indirekte argument slått saman); tilrådingane per ADR flytte til vedlegg B. Kapittelvisingane i D.2 er oppdaterte. |
 | 20.11.2026 | v0.5 | Fire nye rader i D.2: kriterium for bevis med rettsverknad (4.2), webuild-smp som døme (4.4), effekt 3 (2.1) og kompleksiteten i eFormidling (5.1). |
 | 30.11.2026 | v0.5 | Ny rad i D.2: tilgangsstyring og scope (ADR 0012/0018), 4.1 og vedlegg B. |
+| 30.11.2026 | v0.5 | Ny rad i D.2: store meldingar etter ADR 0019 og 0037 (1.3, vedlegg B). |
