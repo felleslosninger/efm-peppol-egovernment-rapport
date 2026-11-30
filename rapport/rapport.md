@@ -225,6 +225,16 @@ Moglegheiter for den sentrale forvaltaren av eit domene:
 * Godkjenning (akkreditering) av tenesteleverandørar gjennom Peppol-avtaleverket. Her kan ein stille strengare krav enn standardavtalen i Peppol, til dømes eit standardisert API mot brukarane eller bruk av Maskinporten til autentisering.
 * Tilrådde standardkontraktar som brukarane kan nytte når dei skal kjøpe inn ein tenesteleverandør, og rettleiing i korleis ein bør forvalte og følgje opp avtalen for å oppnå ønskt kvalitet og tryggleiksnivå.
 
+**Tilgangsstyring: stopp uønskt trafikk tidleg – der tenesta krev det.** I Peppol kan alle deltakarar sende til alle mottakarar som er registrerte for ein prosess. For fleire av dei nasjonale tenestene Digdir forvaltar, er ikkje det godt nok: nokre meldingar skal berre kunne sendast av verksemder med eit bestemt løyve. Digdir har valt at tilgangen i slike tilfelle blir styrt med Maskinporten-token, og at alle ledd kan bruke tokenet: hjørne 2 kan avvise sendinga, hjørne 3 kan nekte å ta imot ho, og hjørne 4 kan nekte å behandle ho (ADR 0012). Det er eit «fail fast»-prinsipp: uønskt trafikk blir stoppa så tidleg som mogleg, ikkje oppdaga etter at meldinga er levert.
+
+Føresetnaden er at kravet heng saman med endepunktet. Det er tenesta – prosessen eller dokumenttypen mottakaren har registrert – som avgjer om det trengst løyve og kva scope som gjeld. Kontrollen skal skje der, ikkje som eit generelt krav om token på alle meldingar i nettverket. Eit blankokrav ville gjere Maskinporten til ein portvaktar for heile lag 1, stengje ute avsendarar som ikkje er knytte til Maskinporten, til dømes utanlandske verksemder (sjå 2.3), og gå imot P1. Hjørne 4 har framleis det siste ordet om kva som blir behandla.
+
+Vurderinga av scope i ADR 0018 er for snever. Dei tre alternativa som er vurderte, delar scopet etter *leveringsveg* (verksemd, Altinn, KS, DPI, helse), og det valde alternativet gir eitt felles eGovernment-scope for alle meldingar til verksemder, Altinn og KS. Dess grovare scopet er, dess nærare kjem ein eit blankokrav, og eit misbrukt token gjeld då alle desse mottakarane. Fleire alternativ burde vore vurderte:
+
+* **Scope per teneste, prosess eller dokumenttype.** Avsendaren veit kva hen sender, slik ADR 0018 sjølv peikar på for DPI og helsemeldingar. Då følgjer kravet tenesta, ikkje leveringsvegen, og argumentet om at tokenet må hentast etter oppslaget fell bort.
+* **Kravet kunngjort per endepunkt.** Mottakaren eller tenesta kunngjer i oppslaget (SMP eller SR-light) om det trengst løyve, og kva scope som gjeld. Prosessar utan slikt krav forblir opne for alle deltakarar.
+* **På sikt: attestasjonar i lommebøker.** Eit løyve kan uttrykkjast som ein attestasjon i lommeboka til verksemda, til dømes «godkjend avsendar» eller autorisert tenesteleverandør (sjå 2.2). Han kan utferdast av tenesteeigaren, lever lenger enn eit token, kan trekkjast tilbake og kan brukast over landegrensene. Det er ikkje mogleg i dag, men valet av scope bør ikkje stengje døra for det (P4).
+
 ### 4.2 Lag 2 — ERDS: bevis med rettsverknad
 
 Det er éin ting å sende eit brev i posten. Men kva om innhaldet er av ein slik karakter at det kan bli rettstvist om det i etterkant? Eller om du som avsendar må kunne vise at brevet er sendt, for å kunne halde fram med din eigen interne prosess? I postmann-analogien svarar dette til rekommanderte brev med sporing: meldingstenesta kan dokumentere kva som er gjort for å få brevet fram, og at mottakaren har stadfesta at hen har teke imot det.
@@ -361,9 +371,7 @@ F. **Hybrid D + E.** Dette alternativet kombinerer det ein har, med det ein vent
 
 **Tilråding:** Byggje vidare på arbeidet som er starta, alternativ D, med alternativ F som visjon og retning. Dersom det kjem reelle krav om ende-til-ende-kryptering, kan F framskundast.
 
-### 5.3 Kvifor Peppol
-
-
+### 5.3 Kvifor Peppol eGoverment
 
 **Direkte argument**
 
@@ -458,7 +466,8 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Konvolutt og hovud | 0005/0007 | Minimalt signert hovud i klartekst, resten kryptert til hj.4 (jf. Peppol Payment) | P1, P6 |
 | Adressering | 0006 | Kapabilitet og styrte roller framfor intern struktur; forhandling på sikt | P2, P3 |
 | Taushetsbelagt | 0010/0011 | Eigen kapabilitet med plikter, inkl. varsling | P3, P6 |
-| Autorisasjon | 0012/0017 | Løyvet høyrer til lag 3: verifiser hos hj.4; attestasjon på sikt | P1, P2, P3 |
+| Autorisasjon | 0012/0017 | Støtt «fail fast» (alle hjørne kan avvise), men knyt kravet om token til endepunktet – tenesta, prosessen eller dokumenttypen – ikkje til alle meldingar; hj.4 har det siste ordet (sjå 4.1) | P1, P3 |
+| Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
 | Referanse-API | 0013 | Sjekk behovet; vurder å flytte eksisterande API til hj.2 | P5 |
 | PQC | 0016 | Rett for lag 3; lag 1–2 til Peppol | P1 |
 | Store meldingar | ope #7 | Tilrådd mønster: referanse (med hash og tilgangsstyring) i meldinga, fila hentast frå lager. Dimensjoner nettverket for vanlege meldingar (sjå 1.4) | P1, P3 |
