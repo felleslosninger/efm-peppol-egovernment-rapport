@@ -6,8 +6,8 @@ type: omgrep
 tags: [meldingsformat, adr, presedens]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/05-meldingsdefinisjon]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-felles-peppol-konvolutt]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0009-forretningsmeldingen-ligger-i-asic-containeren]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-payload-i-peppol]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0009-forretningsmeldinga-ligg-i-asic-containeren]]"
   - "[[kunnskapsbase/raw/efm-peppol-meldingsformat/eGoverment/examples/administration/message/StandardBusinessDocument.xml]]"
 provenance: digdir-draft
 confidence: high
@@ -35,7 +35,7 @@ StandardBusinessDocument (Peppol, uendra)
 Dagens `arkivmelding` blandar generisk adressering med tenestespesifikke felt (`sikkerhetsnivaa`, `dpf.forsendelseType`, `dpv.varselType/varselTekst`), som integrasjonspunktet «berikar og transformerer». Målet er å skilje: konvolutt + signert hovud er **tenestenøytrale**; nyttelasta varierer med dokumenttypen. Generisk «avtalt» skal erstattast av **veldefinerte prosessar**; minste felles multiplum er ein generell saksbehandlingsprosess.
 
 ## ADR 0005 — AdministrativeMessage som rein konvolutt (besluttet 18.09.2026)
-SBD ber berre éin payload; vi må levere JWT + pakke saman. Valt alt. E: tenestenøytral XML-konvolutt med JWT (alltid) og ASiC-E (når det trengst) — **og ingenting anna**. Presedens: DPI sin «Innbyggerpost». ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-felles-peppol-konvolutt.md]
+SBD ber berre éin payload; vi må levere JWT + pakke saman. Valt alt. E: tenestenøytral XML-konvolutt med JWT (alltid) og ASiC-E (når det trengst) — **og ingenting anna**. Presedens: DPI sin «Innbyggerpost». ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-payload-i-peppol.md]
 
 | Forkasta | Kvifor |
 |---|---|

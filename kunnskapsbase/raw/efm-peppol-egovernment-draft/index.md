@@ -1,59 +1,80 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/
-ingested: 2026-10-12
-sha256: fccfb1b28ddd43a7a097aab07ef93429f304e19d37dd58d9fc0dbb05fb44e991
+ingested: 2026-11-30
+sha256: 86eed9a82e1ecfbb3d0614188789be25e6cc3e9d68688d96e6da506f361f2a61
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
 # [eFormidling til Peppol](index.md)
 
 > **Status:** Utkast
-> **Sist oppdatert:** 2026-10-08 12:25:52 UTC
+> **Sist oppdatert:** 2026-11-26 12:19:30 UTC
 
-Forslag til hvordan eFormidlings meldingstjenester DPO, DPV, DPF og DPH kan flyttes fra dagens integrasjonspunkt-baserte løsning til Peppol-infrastrukturen (Peppol eGovernment).
+Forslag til korleis meldingstenestene DPO, DPV, DPF og DPH i eFormidling kan flyttast frå løysinga med integrasjonspunkt til Peppol-infrastrukturen (Peppol eGovernment).
 
-## Innhold
+## Innhald
 
 1. [Bakgrunn og mål](01-bakgrunn.md)
 2. [Dagens arkitektur](02-dagens-arkitektur.md)
-3. [Målarkitektur: Peppol firehjørnersmodell](03-maalarkitektur.md)
-   * [3a. Sekvensdiagram for ulike use cases](03a-meldingsflyt.md)
+3. [Målarkitektur: Peppol firehjørnemodell](03-maalarkitektur.md)
+   * [3a. Sekvensdiagram for ulike brukstilfelle](03a-meldingsflyt.md)
    * [3b. Målarkitektur for DPO](03b-dpo-maalarkitektur.md)
    * [3c. Målarkitektur for DPV](03c-dpv-maalarkitektur.md)
    * [3d. Målarkitektur for DPF](03d-dpf-maalarkitektur.md)
    * [3e. Målarkitektur for DPH](03e-dph-maalarkitektur.md)
-4. [Ende-til-ende-sikkerhet](04-ende-til-ende-sikkerhet.md)
+4. [Ende-til-ende-sikkerheit](04-ende-til-ende-sikkerheit.md)
    * [4a. Ende-til-ende-kryptering](04a-kryptering.md)
    * [4b. Integritet ende-til-ende](04b-integritet.md)
 5. [Meldingsdefinisjon](05-meldingsdefinisjon.md)
-   * [5a. Kvitteringer og statuser](05a-kvitteringer-og-statuser.md)
+   * [5a. Kvitteringar og statusar](05a-kvitteringar-og-statusar.md)
 6. [Migreringsstrategi](06-migrering.md)
    * [6a. Migrering av DPO](06a-migrering-dpo.md)
    * [6b. Migrering av DPV](06b-migrering-dpv.md)
    * [6c. Migrering av DPF](06c-migrering-dpf.md)
    * [6d. Migrering av DPH](06d-migrering-dph.md)
-   * [6e. DPI — alignment med øvrig eGovernment](06e-migrering-dpi.md)
-7. [Åpne spørsmål](07-aapne-sporsmaal.md)
+   * [6e. DPI — samordning med resten av eGovernment](06e-migrering-dpi.md)
+7. [Opne spørsmål](07-opne-sporsmaal.md)
 
-Vedlegg: [Arkitekturbeslutninger (ADR)](adr/index.md) — én side per beslutning, med status.
+Vedlegg:
 
-## Sammendrag
+* [Arkitekturavgjerder (ADR)](adr/index.md) — éi side per avgjerd, med status.
+* [Artefact register](artefact-register.md) — éi rad per komponent, med eigar og avhengigheiter.
+* [Ordliste](ordliste.md) — forkortingar og omgrep som går att i utkastet.
 
-Integrasjonspunktet erstattes av Peppol-aksesspunkt, og SML/SMP (ELMA) overtar ruting og kapabilitetsoppslag mellom aksesspunktene. SMP-modellen dekker imidlertid ikke mottakers krypteringsnøkkel, så hjørne 1 gjør i tillegg ett oppslag mot **SR-light** — en slanket videreføring av dagens Service Registry — som returnerer både leveringsvei (inkludert DPV-fallback, også for vedtak til innbygger) og mottakers krypteringsnøkkel (jf. [kapittel 3](03-maalarkitektur.md#Adresseoppslag) og [kapittel 4](04-ende-til-ende-sikkerhet.md)). Finkornet adressering utover virksomhetsnivå løses på meldingsnivå (jf. kapittel 5). Transporten standardiseres til AS4 mellom aksesspunktene.
+## Samandrag
 
-**Ende-til-ende-kryptering** ligger utenfor Peppols ansvarsområde. SMP-en inneholder bare aksesspunktets AS4-sertifikat, ikke sluttmottakers krypteringsnøkkel, så nøkkelen slås opp gjennom SR-light. SR-light henter nøkkelen fra nøkkelregisteret Virksert ([ADR 0003](adr/0003-nokkeldistribusjon-utenfor-peppol.md)). Kapittel 4 beskriver krypteringsnivået per tjeneste og alternativene som ble vurdert for nøkkeldistribusjon.
+Integrasjonspunktet blir erstatta av Peppol-aksesspunkt, og SML/SMP (ELMA) tek over ruting og kapabilitetsoppslag mellom aksesspunkta. Transporten blir standardisert til AS4 mellom aksesspunkta.
 
-Meldingen pakkes etter DPI-mønsteret i en XML-wrapper — **«AdministrativeMessage»** ([kapittel 5](05-meldingsdefinisjon.md#AdministrativeMessage)) — som omslutter et signert meldingshode (JWT) og dokumentpakken, og ikke noe annet. All metadata om sendingen — adressering, inkludert eventuell finkornet adressering hos avsender og mottaker, autentisering og autorisasjon, prioritet, referanser og statusinformasjon — ligger i det signerte meldingshodet, som aksesspunkt og mottaksplattform kan lese og verifisere uten tilgang til innholdet. Sensitivt innhold ligger i den krypterte dokumentpakken.
+SMP-modellen dekkjer ikkje krypteringsnøkkelen til mottakaren. Hjørne 1 gjer difor i tillegg eitt oppslag mot **SR-light**, ei slanka vidareføring av dagens Service Registry (jf. [kapittel 3](03-maalarkitektur.md#Adresseoppslag) og [kapittel 4](04-ende-til-ende-sikkerheit.md)). SR-light returnerer to ting:
 
-**Digital post til innbygger via Altinn.** På løsningen med integrasjonspunkt kan vedtak og informasjon til innbygger leveres til innbyggerens innboks i Altinn med dokumenttypen Digital DPV, som et alternativ når meldingen ikke kan leveres til en digital postkasse. I Peppol-modellen migreres Digital DPV inn i DPI (jf. [kapittel 3c](03c-dpv-maalarkitektur.md#Digital%20DPV)). Fallback-logikken for vedtak til innbygger ligger i SR-light ([ADR 0014](adr/0014-vedtak-til-innbygger-altinn-fallback.md)), og siden informasjon til innbygger overstyrer innbyggerens reservasjon, er det Altinn som kontrollerer hvem som får sende den ([ADR 0015](adr/0015-informasjon-til-innbygger-overstyring-av-reservasjon.md)).
+* leveringsvegen, inkludert DPV-fallback og, for vedtak og informasjon til innbygger, Altinn som leveringsveg i DPI
+* krypteringsnøkkelen til mottakaren
 
-## Nyttige lenker
+Finkorna adressering utover verksemdsnivå blir løyst på meldingsnivå (jf. [kapittel 5](05-meldingsdefinisjon.md#Finkorna%20%28utvida%29%20adressering)).
+
+**Ende-til-ende-kryptering** ligg utanfor ansvarsområdet til Peppol. SMP-en inneheld AS4-sertifikatet til aksesspunktet, ikkje krypteringsnøkkelen til sluttmottakaren. Nøkkelen blir difor slått opp gjennom SR-light. SR-light hentar nøkkelen frå nøkkelregisteret, som er CertPub, med Virksert som reserve ([ADR 0003](adr/0003-nokkeldistribusjon-utanfor-peppol.md)). Kapittel 4 skildrar krypteringsnivået per teneste og alternativa som vart vurderte for nøkkeldistribusjon.
+
+Meldinga blir pakka etter DPI-mønsteret i ein XML-konvolutt, **«AdministrativeMessage»** ([kapittel 5](05-meldingsdefinisjon.md#AdministrativeMessage)). Konvolutten omsluttar eit signert meldingshovud (JWT) og dokumentpakka, og ikkje noko anna.
+
+All metadata om sendinga ligg i det signerte meldingshovudet:
+
+* adressering, inkludert eventuell finkorna adressering hos avsendar og mottakar
+* autentisering og autorisasjon
+* referansar
+
+Aksesspunkt og mottaksplattform kan lese og verifisere meldingshovudet utan tilgang til innhaldet. Sensitivt innhald ligg i den krypterte dokumentpakka. Finkorna adressering som ikkje skal vere synleg for mellomledd, kan i staden liggje kryptert i dokumentpakka ([ADR 0006](adr/0006-plassering-av-finkorna-adressering.md)).
+
+**Digital post til innbyggjar via Altinn.** I løysinga med integrasjonspunkt kan vedtak og informasjon til innbygger leverast til innboksen til innbyggjaren i Altinn, med dokumenttypen Digital DPV. Det er eit alternativ når meldinga ikkje kan leverast til ein digital postkasse. I Peppol-modellen blir Digital DPV migrert inn i DPI (jf. [kapittel 6e](06e-migrering-dpi.md#Digital%20DPV)).
+
+Fallback-logikken for både vedtak og informasjon til innbygger ligg i SR-light ([ADR 0014](adr/0014-meldingar-til-innbyggjarar-altinn-fallback.md)). Informasjon til innbygger overstyrer reservasjonen til innbyggjaren. Difor er det Altinn som kontrollerer kven som får sende slike meldingar ([ADR 0015](adr/0015-informasjon-til-innbygger-overstyring-av-reservasjon.md)).
+
+## Nyttige lenkjer
 
 ### Digdir / eFormidling
 
-* [Peppol eGovernment spesifikasjonen (efm-peppol-egovernment-draft)](index.md)
-* [Meldingsformat-spesifikasjon (efm-peppol-meldingsformat)](https://github.com/felleslosninger/efm-peppol-meldingsformat) — detaljerte prosess-, dokumenttype- og feltdefinisjoner
-* [eFormidlings meldingstjeneste (DPO)](https://docs.digdir.no/docs/eFormidling/Utvikling/Meldingstjenester/eformidlings_meldingstjeneste)
+* [Peppol eGovernment-spesifikasjonen (efm-peppol-egovernment-draft)](index.md)
+* [Meldingsformat-spesifikasjon (efm-peppol-meldingsformat)](https://github.com/felleslosninger/efm-peppol-meldingsformat) — detaljerte prosess-, dokumenttype- og feltdefinisjonar
+* [Meldingstenesta i eFormidling (DPO)](https://docs.digdir.no/docs/eFormidling/Utvikling/Meldingstjenester/eformidlings_meldingstjeneste)
 * [Standard Business Document (SBD)](https://docs.digdir.no/docs/eFormidling/Utvikling/Dokumenttyper/standard_sbd)
 * [Dokumentpakke (ASiC-E/CMS)](https://docs.digdir.no/docs/eFormidling/Utvikling/Dokumenttyper/standard_dokumentpakke)
 * [Vedtak til innbygger](https://docs.digdir.no/docs/eFormidling/Funksjonalitet/vedtak_til_innbygger)
@@ -71,10 +92,10 @@ Meldingen pakkes etter DPI-mønsteret i en XML-wrapper — **«AdministrativeMes
 
 ### DFØ / Peppol Payment
 
-* [DFØ som norsk Peppol-myndighet](https://www.dfo.no)
+* [DFØ som norsk Peppol-myndigheit](https://www.dfo.no)
 * [Peppol Payment G1 — eDelivery provider](https://anskaffelser.dev/payment/g1/docs/edelivery/)
 * [Peppol Payment — Rulebook (Bits AS)](https://anskaffelser.dev/payment/g1/docs/current/rulebook/)
-* [Peppol Payment — Sikkerhetskrav for filoverføring (Bits AS)](https://anskaffelser.dev/payment/g1/docs/current/security/)
+* [Peppol Payment — Sikkerheitskrav for filoverføring (Bits AS)](https://anskaffelser.dev/payment/g1/docs/current/security/)
 * [anskaffelser.dev](https://anskaffelser.dev)
 
 ### Peppol

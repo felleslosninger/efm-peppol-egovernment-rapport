@@ -21,3 +21,10 @@
 - Ny kjelde: raw/articles/webuild-adr-edd-identification-discovery-connection.md (WE BUILD wp4-architecture, commit cc4f7ee).
 - Nye sider: omgrep/hjorne-ansvar, omgrep/strukturerte-data-og-innebygde-attestasjonar.
 - Oppdatert: omgrep/finkorna-adressering (kapabilitet, fraktbrev, identifikasjon/oppdaging/tilkopling), samanlikningar/adr-0005-0007-mot-peppol-payment (JWT+ASiC i arbeidsutkastet, asicEntryPoint), vurderingar/radgjevar-observasjonar (O20, O21), einingar/ebw, ordliste, index.
+
+## [2026-11-30] ingest | Digdir-utkastet 26.11.2026 (ADR 0019–0037)
+- Crawla på nytt (62 sider) og konvertert med `_meta/scripts/convert_draft.py`. Førre snapshot arkivert i `raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/`.
+- Utkastet er no på nynorsk; 16 filnamn er endra. Lenkjer i 18 wiki-sider er flytte til dei nye filene. Sida som samanliknar 24.09 og 08.10 peikar no til arkivet.
+- Ny side: samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26.
+- Oppdatert: adr/adr-register (alle 37 ADR-ar), kjelder/efm-peppol-egovernment-draft, index.
+

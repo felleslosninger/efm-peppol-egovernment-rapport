@@ -5,16 +5,16 @@ updated: 2026-10-12
 type: samanlikning
 tags: [analyse, adr, kjelde, kryptering, autorisasjon, dpv, dpi]
 sources:
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/index]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0014-vedtak-til-innbygger-altinn-fallback]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0015-informasjon-til-innbygger-overstyring-av-reservasjon]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0016-pqc-for-ende-til-ende-kryptering]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-begrense-misbruk-av-maskinporten-token-i-meldingshodet]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0018-scope-per-meldingstjeneste]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03-maalarkitektur]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03c-dpv-maalarkitektur]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04a-kryptering]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-aapne-sporsmaal]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/index]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/adr/0014-vedtak-til-innbygger-altinn-fallback]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/adr/0015-informasjon-til-innbygger-overstyring-av-reservasjon]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/adr/0016-pqc-for-ende-til-ende-kryptering]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/adr/0017-begrense-misbruk-av-maskinporten-token-i-meldingshodet]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/adr/0018-scope-per-meldingstjeneste]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/03-maalarkitektur]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/03c-dpv-maalarkitektur]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/04a-kryptering]]"
+  - "[[kunnskapsbase/raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/07-aapne-sporsmaal]]"
 provenance: advisory
 confidence: high
 ---

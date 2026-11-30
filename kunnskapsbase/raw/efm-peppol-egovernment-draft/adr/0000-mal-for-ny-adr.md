@@ -1,71 +1,83 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/adr/0000-mal-for-ny-adr.html
-ingested: 2026-10-12
-sha256: 12381dbec17aa4acd145b19ac60b9e60deb2b590114c653ef393779777540635
+ingested: 2026-11-30
+sha256: e062db82aaa85f8bd5e54dba04b692c09da660914bccb4b76b4c33534c8250d9
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
 # [eFormidling til Peppol](../index.md)
 
-# ADR 0000: Mal for nye ADR-er
+# ADR 0000: Mal for nye ADR-ar
 
-> Kopier denne fila til `NNNN-kort-tittel.md` (neste ledige nummer), fyll ut feltene og
-> slett de kursiverte hjelpetekstene. Skriv på norsk (bokmål). Én ADR = én beslutning.
-> En ADR endres ikke etter at den er besluttet — den erstattes av en ny.
+> Kopier denne fila til `NNNN-kort-tittel.md` (neste ledige nummer), fyll ut felta og slett dei kursiverte hjelpetekstane. Skriv på nynorsk, med korte setningar og lister i staden for oppramsingar i løpande tekst. Éin ADR = éi avgjerd. Som ei mellombels ordning i utkastfasen, og ikkje seinare, kan eksisterande ADR-ar endrast direkte, også når dei er avgjorde. Når utkastet er ferdig, blir ein avgjord ADR ikkje endra — han blir erstatta av ein ny.
 
 * |  |  |  |  |
   | --- | --- | --- | --- |
-  | **Status:** \*Foreslått | Besluttet | Forkastet | Erstattet\* |
+  | **Status:** \*Foreslått | Avgjort | Forkasta | Erstatta\* |
 * **Dato:** *ÅÅÅÅ-MM-DD (dato for siste statusendring)*
-* **Erstatter:** *ADR NNNN, eller «ingen»*
-* **Erstattet av:** *ADR NNNN, eller «–»*
-* **Berører:** *tema eller områder som «Arkitektur», «Sikkerhet» osv. Ikke link til kapitler eller åpne spørsmål siden disse kan endres og bli utdatert*
+* **Erstattar:** *ADR NNNN, eller «ingen»*
+* **Erstatta av:** *ADR NNNN, eller «–»*
+* **Gjeld:** *tema eller område som «Arkitektur», «Sikkerheit» osv. Ikkje lenk til kapittel eller opne spørsmål sidan desse kan bli endra og bli utdaterte*
 
 ## Kontekst
 
-*Hvilken situasjon tvinger fram et valg? Beskriv det som gjelder **uansett hvilket
-alternativ som velges**: krav, begrensninger, avhengigheter, tidligere beslutninger,
-hva som skjer om man ikke bestemmer seg. Ingen argumentasjon for et bestemt alternativ
-her — den hører hjemme under Begrunnelse.*
+*Kva situasjon tvingar fram eit val? Beskriv det som gjeld **uansett kva alternativ som blir valt**: krav, avgrensingar, avhengigheiter, tidlegare avgjerder, kva som skjer om ein ikkje bestemmer seg. Ingen argumentasjon for eit bestemt alternativ her — den høyrer heime under Grunngiving. Ikkje gjengi avgjerda. Avslutt med spørsmålet ADR-en svarar på.*
 
-## Vurderte alternativer
+Spørsmålet er *kva som skal avgjerast.*
 
-*List alle reelle alternativer, også de som ble forkastet. Dette er ADR-ens viktigste
-seksjon: den forklarer hva som ble valgt bort og hvorfor, slik at valget ikke reåpnes
-uten ny informasjon. Ett avsnitt eller en punktliste per alternativ.*
+## Vurderte alternativ
 
-* **A — *kort navn***: *hva det innebærer. Fordeler. Hvorfor det ikke ble valgt.*
-* **B — *kort navn***: *hva det innebærer. Fordeler. Hvorfor det ikke ble valgt.*
-* **C — *kort navn***: *…*
+*List opp alle reelle alternativ, også dei som blei forkasta. Dette er den viktigaste seksjonen i ADR-en: han forklarer kva som blei valt bort og kvifor, slik at valet ikkje blir opna att utan ny informasjon. Eitt punkt per alternativ, med «Fordel:» og «Ikkje valt:» som eigne underpunkt, slik at dei er lette å finne. Det eller dei valde alternativa har «Fordel:» og «Ulempe:» i staden for «Ikkje valt:». Fleire grunnar under «Fordel:», «Ulempe:» eller «Ikkje valt:» kan skrivast som underpunkt under det igjen.*
 
-## Beslutning
+* **A — *kort namn***: *kva det inneber.*
+  + **Fordel:** *kva som er bra med alternativet.*
+  + **Ikkje valt:** *kvifor det ikkje blei valt.*
+* **B — *kort namn***: *kva det inneber.*
+  + **Fordel:** *kva som er bra med alternativet.*
+  + **Ikkje valt:**
+    - *første grunn.*
+    - *andre grunn.*
+* **C — *kort namn (valt alternativ)***: *kva det inneber.*
+  + **Fordel:** *kva som er bra med alternativet.*
+  + **Ulempe:** *kva som blir vanskelegare eller dyrare.*
 
-*Én uthevet setning som sier hva som ble bestemt. Skal kunne siteres alene.*
+## Avgjerd
 
-Vi velger **alternativ X — *kort navn***.
+*Éi utheva setning som seier kva som blei bestemt. Skal kunne siterast åleine. Blir fleire alternativ valde saman, skal alle nemnast. Treng avgjerda presiseringar, kjem dei som ei punktliste under setninga, eitt poeng per punkt.*
 
-## Begrunnelse
+Vi vel **alternativ X — *kort namn***.
 
-*Hvorfor vant dette alternativet, gitt det som står i Kontekst? Punktvis, ett poeng per
-linje, det tyngste argumentet først.*
+* *Presisering av kva avgjerda inneber.*
+* *Presisering.*
 
-* ***Stikkord:*** *begrunnelse.*
-* ***Stikkord:*** *begrunnelse.*
+*eller*
 
-## Konsekvenser
+Vi vel **alternativ X og Y**: *kva kvart av dei dekkjer.*
 
-*Hva beslutningen faktisk koster. Vær ærlig — en ADR uten negative konsekvenser er
-som regel ufullstendig.*
+## Grunngiving
 
-* **Positivt:** *hva som blir enklere eller mulig.*
-* **Negativt:** *hva som blir vanskeligere, dyrere eller mer bundet.*
-* **Risiko / forutsetninger:** *hva som må holde for at valget skal stå seg, og hva
-  som eventuelt må avklares videre.*
+*Kvifor vann dette alternativet, gitt det som står i Kontekst? Punktvis, eitt poeng per linje, det tyngste argumentet først.*
 
-## Praktiske regler
+* ***Stikkord:*** *grunngiving.*
+* ***Stikkord:*** *grunngiving.*
 
-*Kortfattede, sjekkbare regler som følger av beslutningen — det man skal kunne slå opp
-uten å lese hele ADR-en.*
+## Konsekvensar
 
-* **Gjør dette:** *konkret regel.*
-* **Ikke gjør dette:** *konkret regel.*
+*Kva avgjerda faktisk kostar. Ver ærleg — ein ADR utan negative konsekvensar er som regel ufullstendig. Kvar etikett står éin gong. Har han fleire poeng, blir dei underpunkt, eitt poeng per punkt.*
+
+* **Positivt:** *kva som blir enklare eller mogleg.*
+* **Negativt:**
+  + *første poeng: kva som blir vanskelegare, dyrare eller meir bunde.*
+  + *andre poeng.*
+* **Risiko / føresetnader:**
+  + *kva som må halde for at valet skal stå seg.*
+  + *kva som eventuelt må avklarast vidare.*
+
+## Praktiske reglar
+
+*Kortfatta, sjekkbare reglar som følgjer av avgjerda — det ein skal kunne slå opp utan å lese heile ADR-en. Éin regel per punkt. Kvar etikett står éin gong, og fleire reglar under same etikett blir underpunkt.*
+
+* **Gjer dette:**
+  + *konkret regel.*
+  + *konkret regel.*
+* **Ikkje gjer dette:** *konkret regel.*

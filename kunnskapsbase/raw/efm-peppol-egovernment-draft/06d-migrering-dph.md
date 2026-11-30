@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/06d-migrering-dph.html
-ingested: 2026-10-12
-sha256: 674d51a9d85dfd0f8e7d1a9880fbe897e171e707e9907fe85b89ee409153487c
+ingested: 2026-11-30
+sha256: 107a90fc16408868e60ceb93421542abff07c121d977a1854b5ffa20b546ffbe
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,27 +9,27 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Migrering av DPF](06c-migrering-dpf.md) | [Innhold](index.md) | [Neste: DPI-alignment →](06e-migrering-dpi.md) |
+| [← Førre: Migrering av DPF](06c-migrering-dpf.md) | [Innhald](index.md) | [Neste: DPI-samordning →](06e-migrering-dpi.md) |
 
 # 6d. Migrering av DPH
 
-> **Status: placeholder.** DPH er en **ny tjeneste under utvikling** og foreløpig i **beta, kun i testmiljø** — ikke klar for produksjon (jf. [Helsemeldingar via NHN](https://docs.digdir.no/docs/eFormidling/Utvikling/Meldingstjenester/meldingsutveksling_for_fastlegar)). Dette kapittelet er en skisse som fylles ut når tjenesten modnes.
+> **Status: plasshaldar.** DPH er ei **ny teneste under utvikling**. Ho er førebels i **beta, i testmiljø**, og er ikkje klar for produksjon (jf. [Helsemeldingar via NHN](https://docs.digdir.no/docs/eFormidling/Utvikling/Meldingstjenester/meldingsutveksling_for_fastlegar)). Dette kapittelet er ei skisse som blir fylt ut når tenesta modnast.
 
-## Innhold
+## Innhald
 
-* [Hva DPH er](06d-migrering-dph.md#Hva%20DPH%20er)
+* [Kva DPH er](06d-migrering-dph.md#Kva%20DPH%20er)
 * [Dagens transport](06d-migrering-dph.md#Dagens%20transport)
 * [I Peppol](06d-migrering-dph.md#I%20Peppol)
-* [Faser](06d-migrering-dph.md#Faser)
+* [Fasar](06d-migrering-dph.md#Fasar)
 
-## Hva DPH er
+## Kva DPH er
 
-DPH sender **helsemeldinger** (i dag *dialogmeldinger*) til **fastleger og annet helsepersonell** via Norsk helsenett (NHN). Meldingen leveres direkte til mottakerens **EPJ-system** (elektronisk pasientjournal). Tjenesten skiller seg fra DPO/DPV/DPF ved at mottakerne er helseaktører adressert i helsesektorens egne registre.
+DPH sender **helsemeldingar** (i dag *dialogmeldingar*) til **fastlegar og anna helsepersonell** via Norsk helsenett (NHN). Meldinga blir levert direkte til **EPJ-systemet** (elektronisk pasientjournal) hos mottakaren. Tenesta skil seg frå DPO/DPV/DPF ved at mottakarane er helseaktørar adresserte i dei eigne registera til helsesektoren.
 
-**Adressering** skjer på to måter:
+**Adressering** skjer på to måtar:
 
-* `fastlege-for:<fødselsnummer>` — integrasjonspunktet slår opp pasientens fastlege i **Fastlegeregisteret (FLR)** og leverer til fastlegens EPJ.
-* `HER-id:<HER-id>` — direkte til en helseaktør registrert i **Adresseregisteret (AR)**.
+* `fastlege-for:<fødselsnummer>` — NHN-Adapter slår opp fastlegen til pasienten i **Fastlegeregisteret (FLR)** og leverer til EPJ-en til fastlegen.
+* `HER-id:<HER-id>` — direkte til ein helseaktør registrert i **Adresseregisteret (AR)**.
 
 ## Dagens transport
 
@@ -57,14 +57,14 @@ graph LR
 
 ## I Peppol
 
-Etter samme plattformmodell som DPF vil **NHN være mottaksplattform i hjørne 4**: fagsystem → eget aksesspunkt → NHN sitt aksesspunkt → NHN/MSH → EPJ. Krypteringen termineres på NHN-plattformen på samme måte som DPF krypteres til KS — ikke ekte E2E helt til EPJ-systemet (jf. [kap. 4a](04a-kryptering.md)).
+Etter same plattformmodell som DPF vil **NHN vere mottaksplattform i hjørne 4**: fagsystem → eige aksesspunkt → aksesspunktet til NHN → adapteren → MSH → EPJ. Krypteringa blir terminert på NHN-plattforma, på same måte som DPF blir kryptert til KS. Det er ikkje ekte E2E heilt til EPJ-systemet (jf. [kap. 4a](04a-kryptering.md)). Kva adapteren gjer, og korleis meldinga blir adressert, står i [kap. 3e](03e-dph-maalarkitektur.md).
 
-## Faser
+## Fasar
 
-*[fylles inn når tjenesten er klarere — DPH er i beta og migreringsløpet er ikke definert]*
+*[blir fylt inn når tenesta er klarare — DPH er i beta og migreringsløpet er ikkje definert]*
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Migrering av DPF](06c-migrering-dpf.md) | [Innhold](index.md) | [Neste: DPI-alignment →](06e-migrering-dpi.md) |
+| [← Førre: Migrering av DPF](06c-migrering-dpf.md) | [Innhald](index.md) | [Neste: DPI-samordning →](06e-migrering-dpi.md) |

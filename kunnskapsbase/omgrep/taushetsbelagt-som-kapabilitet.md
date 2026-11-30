@@ -6,7 +6,7 @@ type: omgrep
 tags: [adr, oppslag, kryptering, dpv, governance, adressering]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0010-varslingskrav-for-taushetsbelagt]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0011-taushetsbelagt-egen-prosess-i-smp]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0011-taushetsbelagt-eigen-prosess-i-smp]]"
   - "[[kunnskapsbase/raw/efm-peppol-meldingsformat/eGoverment/processes/administration-confidential/README]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03-maalarkitektur]]"
   - "[[kunnskapsbase/raw/articles/samarbeid-dette-er-eformidling]]"
@@ -22,7 +22,7 @@ confidence: medium
 
 ## Kva utkastet seier i dag
 - **ADR 0010 (Besluttet 14.09):** Hj.4 må kunne varsle den faktiske mottakaren og kan delegere varslinga til hj.3. Kravet gjeld berre når hj.4 er ein plattform. Det blir handheva «gjennom avtaleverket … ikke gjennom en teknisk sjekk», så «avsenderen har dermed ingen måte å verifisere ved sendetidspunktet at en gitt hjørne 4 faktisk overholder avtalen». ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0010-varslingskrav-for-taushetsbelagt.md]
-- **ADR 0011 (Foreslått 22.09, inga avgjerd):** Avsendaren skal kunne sjå i SMP om mottakaren kan ta imot taushetsbelagt. Utkastet har ikkje avklart om det skal vere eigen prosess, eigen dokumenttype eller begge. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0011-taushetsbelagt-egen-prosess-i-smp.md]
+- **ADR 0011 (Foreslått 22.09, inga avgjerd):** Avsendaren skal kunne sjå i SMP om mottakaren kan ta imot taushetsbelagt. Utkastet har ikkje avklart om det skal vere eigen prosess, eigen dokumenttype eller begge. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0011-taushetsbelagt-eigen-prosess-i-smp.md]
 - **Spesifikasjonsrepoet har alt gjort begge delar:** prosessen `urn:fdc:egovernment.no:2026:egovernment:administration-confidential:1.0` *og* eigne dokumenttypar `case-confidential`, `journal-confidential`, `status-confidential` og `message-confidential`. ^[kunnskapsbase/raw/efm-peppol-meldingsformat/eGoverment/processes/administration-confidential/README.md]
 - **Fallback-tabellen** sender «I SMP, men feil prosess, ikke nivå 4» til DPV. Korleis dette verkar saman med taushetsbelagt, er ikkje skildra (funn 14 i [[kunnskapsbase/vurderingar/inkonsistensar-i-utkastet]]). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/03-maalarkitektur.md]
 

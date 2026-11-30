@@ -51,7 +51,7 @@ Integrasjonspunktet har eit dokumentert REST-API som fagsystema programmerer mot
 
 ## Er behovet reelt? Det må sjekkast
 **Signal mot:**
-- ~~**Payment fjerna sitt API.**~~ *Retta 2026-10-12:* Kjelda held ikkje. Endringsloggen for Rulebook v1.0.1 (15.02.2021) seier berre «Removing information regarding SREST (8.4.2)». Kap. 8.4 handlar om open kjeldekode-komponentar (Oxalis, VEFA Peppol), så det vart fjerna ei *omtale* frå rulebooken, ikkje stadfesta at API-et er avvikla. Digdir sin ADR 0001 skriv tvert om at SREST-API-et «benyttes i Peppol Payment» (notid). Det kan stå at Enhanced Peppol ikkje standardiserer hj.1↔2 i rulebooken. ^[kunnskapsbase/raw/payment-rulebook/rulebook-1.1.0.md] ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsender.md]
+- ~~**Payment fjerna sitt API.**~~ *Retta 2026-10-12:* Kjelda held ikkje. Endringsloggen for Rulebook v1.0.1 (15.02.2021) seier berre «Removing information regarding SREST (8.4.2)». Kap. 8.4 handlar om open kjeldekode-komponentar (Oxalis, VEFA Peppol), så det vart fjerna ei *omtale* frå rulebooken, ikkje stadfesta at API-et er avvikla. Digdir sin ADR 0001 skriv tvert om at SREST-API-et «benyttes i Peppol Payment» (notid). Det kan stå at Enhanced Peppol ikkje standardiserer hj.1↔2 i rulebooken. ^[kunnskapsbase/raw/payment-rulebook/rulebook-1.1.0.md] ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsendar.md]
 - DPI-API-et vart definert fordi Digdir sjølv kjøpte AP-tenesta ([[kunnskapsbase/omgrep/dpi-som-presedens]]). Det er ikkje det same som at marknaden trong det.
 - AP-leverandørane har eigne API-ar og kundeforhold. ADR 0001 seier sjølv at Tieto og Unit4 har «kanal» i API-et sitt mot hj.2.
 

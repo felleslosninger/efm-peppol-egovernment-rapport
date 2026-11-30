@@ -7,7 +7,7 @@ tags: [analyse, prinsipp, trelagsmodell, rapport]
 sources:
   - "[[kunnskapsbase/raw/articles/digdir-overordnede-arkitekturprinsipper]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04b-integritet]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-begrense-misbruk-av-maskinporten-token-i-meldingshodet]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-avgrense-misbruk-av-maskinporten-token-i-meldingshovudet]]"
 provenance: advisory
 confidence: medium
 ---
@@ -43,7 +43,7 @@ confidence: medium
 | P4 | Ikkje skriv at ekte ende-til-ende «ikke» er eit mål; plant EUBW-lommebok som framtidig alternativ. |
 
 ## Brukt på autorisasjon av avsendaren (ADR 0012/0017) — døme 2
-**Utgangspunkt:** Meldingshovudet er ein avsendarsignert JWT i dokumentpakken med `maskinportenToken` som «bevis på at avsender hadde sendetillatelse» (kap. 4b). ADR 0017 føreset at tokenet ligg der, og avviser audience-avgrensing fordi tokenet «skal kunne verifiseres av flere ledd (hjørne 2, 3 og 4)». ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/04b-integritet.md] ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-begrense-misbruk-av-maskinporten-token-i-meldingshodet.md]
+**Utgangspunkt:** Meldingshovudet er ein avsendarsignert JWT i dokumentpakken med `maskinportenToken` som «bevis på at avsender hadde sendetillatelse» (kap. 4b). ADR 0017 føreset at tokenet ligg der, og avviser audience-avgrensing fordi tokenet «skal kunne verifiseres av flere ledd (hjørne 2, 3 og 4)». ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/04b-integritet.md] ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-avgrense-misbruk-av-maskinporten-token-i-meldingshovudet.md]
 
 **Poenget (Rune, 13.10):** Når aksesspunkta skal verifisere forretningsautorisasjon i nyttelasta, endrar det strengt teke Peppol. Mønsteret er at mottakaren (eller tenesteeigaren) har autorisert avsendaren til ei oppgåve — same mønster som «approved supplier»-attestasjonen i EUBW/WE BUILD. Spørsmålet er om dei som treng slik autorisasjon, bør skyvast opp på lag 3.
 

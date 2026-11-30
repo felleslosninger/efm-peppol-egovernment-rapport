@@ -5,8 +5,8 @@ updated: 2026-10-20
 type: samanlikning
 tags: [analyse, adr, meldingsformat, kryptering, integritet, status, peppol]
 sources:
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-felles-peppol-konvolutt]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innholdet-i-det-signerte-meldingshodet]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-payload-i-peppol]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innhaldet-i-det-signerte-meldingshovudet]]"
   - "[[kunnskapsbase/raw/payment-rulebook/rulebook-1.1.0]]"
   - "[[kunnskapsbase/raw/payment-rulebook/step-2-metadata]]"
   - "[[kunnskapsbase/raw/payment-rulebook/step-3-inner-asic]]"
@@ -51,7 +51,7 @@ SBD                                                        SBD
 | Meldingar utan dokument | Eigne dokumenttypar (RC4/RC4b) | JWT åleine, utan ASiC-E |
 
 ## Kor ADR 0005 skildrar Payment upresist
-Alternativ A i ADR 0005: «dokumentpakken legges rett i SBD-en, og det signerte meldingshodet legges inne i pakken … Ikke valgt: pakken kan være kryptert, så meldingshodet blir ulesbart for aksesspunkt og mottaksplattform … Peppol Payment løser betalingsfiler i ASiC-E slik.» ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-felles-peppol-konvolutt.md]
+Alternativ A i ADR 0005: «dokumentpakken legges rett i SBD-en, og det signerte meldingshodet legges inne i pakken … Ikke valgt: pakken kan være kryptert, så meldingshodet blir ulesbart for aksesspunkt og mottaksplattform … Peppol Payment løser betalingsfiler i ASiC-E slik.» ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0005-administrativemessage-som-payload-i-peppol.md]
 
 I Payment er det berre den **indre** ASiC-en som er kryptert. Den **ytre** ASiC-en ber `sbdh.xml` i klartekst, signert av avsendaren, og integriteten kan sjekkast utan å dekryptere. Payment har altså allereie det ADR 0005 etterlyser: signert, lesbar metadata saman med kryptert innhald i éin payload. Payment har med vilje lite metadata i klartekst og legg resten i den krypterte delen.
 
@@ -79,7 +79,7 @@ Ikkje nødvendigvis eit anna val; JWT-konvolutten har reelle føremoner. Men gru
 
 
 ## ADR 0007: kva meldingshovudet skal bere
-ADR 0007 har status **Foreslått**, så dette kan framleis påverkast. ADR-en forkastar alternativ A (*minimalt meldingshovud*: identitet, tid, partar, autorisasjon og binding til pakka) fordi «mellomledd og mottaksplattform kan ikke prioritere, varsle eller rute internt før dekryptering». Ho vel D: all ikkje-sensitiv metadata som hj.2–4 skal handle på, i klartekst i JWT-en. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innholdet-i-det-signerte-meldingshodet.md]
+ADR 0007 har status **Foreslått**, så dette kan framleis påverkast. ADR-en forkastar alternativ A (*minimalt meldingshovud*: identitet, tid, partar, autorisasjon og binding til pakka) fordi «mellomledd og mottaksplattform kan ikke prioritere, varsle eller rute internt før dekryptering». Ho vel D: all ikkje-sensitiv metadata som hj.2–4 skal handle på, i klartekst i JWT-en. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innhaldet-i-det-signerte-meldingshovudet.md]
 
 **Payment har i praksis valt alternativ A, og det fungerer i drift.** Den signerte klartekstdelen er ein SBDH-kopi med partar, dokumenttype, prosess, `InstanceIdentifier` og `CreationDateAndTime`. Alt som mottakaren treng for intern behandling (`metadata.xml`), og all autorisasjon (banksignatur), ligg i den krypterte delen. ^[kunnskapsbase/raw/payment-rulebook/step-4-sbdh-in-outer-asic.md] ^[kunnskapsbase/raw/payment-rulebook/step-3-inner-asic.md]
 

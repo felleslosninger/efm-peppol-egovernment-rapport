@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/06c-migrering-dpf.html
-ingested: 2026-10-12
-sha256: 1acaefbfc43bbc5fa4c17d23fe9293cd73b8094634c60c8fb2177a0507ae74ec
+ingested: 2026-11-30
+sha256: 47511ad9abb278f0ca171bd7506598c3b9dc2775c83eda68358ca6e147be7dd8
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,20 +9,20 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Migrering av DPV](06b-migrering-dpv.md) | [Innhold](index.md) | [Neste: Migrering av DPH →](06d-migrering-dph.md) |
+| [← Førre: Migrering av DPV](06b-migrering-dpv.md) | [Innhald](index.md) | [Neste: Migrering av DPH →](06d-migrering-dph.md) |
 
 # 6c. Migrering av DPF
 
-## Innhold
+## Innhald
 
 * [To uavhengige løp](06c-migrering-dpf.md#To%20uavhengige%20l%C3%B8p)
 * [Når kommunen sender](06c-migrering-dpf.md#N%C3%A5r%20kommunen%20sender)
-* [Faser](06c-migrering-dpf.md#Faser)
+* [Fasar](06c-migrering-dpf.md#Fasar)
 
 ## To uavhengige løp
 
-* **Gammelt løp (uendret):** Avsenderen sender via sitt eget **integrasjonspunkt**, som leverer til FIKS over SvarUt/SvarInn.
-* **Nytt løp:** Avsenderen sender via et **aksesspunkt**, som leverer til FIKS (bak KS’ aksesspunkt) over Peppol.
+* **Gammalt løp (uendra):** Avsendaren sender via sitt eige **integrasjonspunkt**, som leverer til FIKS over SvarUt/SvarInn.
+* **Nytt løp:** Avsendaren sender via eit **aksesspunkt**, som leverer til FIKS (bak aksesspunktet til KS) over Peppol.
 
 ```mermaid
 graph LR
@@ -38,18 +38,18 @@ graph LR
 
 ## Når kommunen sender
 
-Når en kommune sender en melding, er det KS som bestemmer om den går over Peppol eller på løsningen med integrasjonspunkt. KS slår opp mottakeren i SML/SMP. Er mottakeren registrert der, sendes meldingen over Peppol via KS’ aksesspunkt. Hvis ikke, går den på løsningen med integrasjonspunkt.
+Når ein kommune sender ei melding, er det KS som avgjer om ho går over Peppol eller på løysinga med integrasjonspunkt. KS slår opp mottakaren i SML/SMP. Tek mottakaren imot over Peppol ([ADR 0033](adr/0033-val-av-transport-i-migreringsperioden.md)), blir meldinga send over Peppol via aksesspunktet til KS. Viss ikkje, går ho på løysinga med integrasjonspunkt. Kvifor det er to parallelle løp, står i [ADR 0031](adr/0031-parallelle-lop-hos-altinn-melding-og-ks.md).
 
-## Faser
+## Fasar
 
-| Fase | Innhold |
+| Fase | Innhald |
 | --- | --- |
-| 1 | DPF-prosesser/dokumenttyper registreres i peppol; FIKS knyttes til som hjørne 4-mottak bak KS’ aksesspunkt (eget eller en leverandørs) |
-| 2 | Nye brukere sender DPF rett mot aksesspunkt; gammelt løp fortsetter uendret |
-| 3 | Gammelt FIKS-løp fases ut |
+| 1 | DPF-prosessar/dokumenttypar blir registrerte i Peppol. FIKS blir knytt til som hjørne 4-mottak bak aksesspunktet til KS (eige eller ein leverandørs) |
+| 2 | Nye brukarar sender DPF rett mot aksesspunkt. Gammalt løp held fram uendra |
+| 3 | Gammalt FIKS-løp blir fasa ut |
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Migrering av DPV](06b-migrering-dpv.md) | [Innhold](index.md) | [Neste: Migrering av DPH →](06d-migrering-dph.md) |
+| [← Førre: Migrering av DPV](06b-migrering-dpv.md) | [Innhald](index.md) | [Neste: Migrering av DPH →](06d-migrering-dph.md) |

@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/03e-dph-maalarkitektur.html
-ingested: 2026-10-12
-sha256: f5ffa063a264fa139226de9c28b5d944346eb829bfb70d6d8329b2b71d78ec6b
+ingested: 2026-11-30
+sha256: 958757d5b479d5c487338ff1e077ff48b08e4894b7ee3ab43f6c291fa62301c0
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,105 +9,116 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Målarkitektur for DPF](03d-dpf-maalarkitektur.md) | [Innhold](index.md) | [Neste: Ende-til-ende-sikkerhet →](04-ende-til-ende-sikkerhet.md) |
+| [← Førre: Målarkitektur for DPF](03d-dpf-maalarkitektur.md) | [Innhald](index.md) | [Neste: Ende-til-ende-sikkerheit →](04-ende-til-ende-sikkerheit.md) |
 
 # 3e. Målarkitektur for DPH
 
-Denne siden samler det som er **særegent for DPH** i målarkitekturen. Det som er felles for meldingstjenestene, og sammenligningene mellom dem, ligger i [kap. 3](03-maalarkitektur.md).
-Migreringsløpet for DPH ligger i [kap. 6d](06d-migrering-dph.md).
+Denne sida samlar det som er **særeige for DPH** i målarkitekturen. Det som er felles for meldingstenestene, og samanlikningane mellom dei, ligg i [kap. 3](03-maalarkitektur.md). Migreringsløpet for DPH ligg i [kap. 6d](06d-migrering-dph.md).
 
-## Innhold
+## Innhald
 
 * [Målarkitektur](03e-dph-maalarkitektur.md#M%C3%A5larkitektur)
-* [Samanlikning av dagens løsning og målarkitektur](03e-dph-maalarkitektur.md#Samanlikning%20av%20dagens%20l%C3%B8sning%20og%20m%C3%A5larkitektur)
-* [Adressering til Norsk Helsenett](03e-dph-maalarkitektur.md#Adressering%20til%20Norsk%20Helsenett)
-* [Transport inn i Helsenettet](03e-dph-maalarkitektur.md#Transport%20inn%20i%20Helsenettet)
-* [Sending fra Helsenettet](03e-dph-maalarkitektur.md#Sending%20fra%20Helsenettet)
-* [Se også](03e-dph-maalarkitektur.md#Se%20ogs%C3%A5)
+* [Samanlikning av løysinga med integrasjonspunkt og målarkitekturen](03e-dph-maalarkitektur.md#Samanlikning%20av%20l%C3%B8ysinga%20med%20integrasjonspunkt%20og%20m%C3%A5larkitekturen)
+* [Adressering til Norsk helsenett](03e-dph-maalarkitektur.md#Adressering%20til%20Norsk%20helsenett)
+* [Transport inn i helsenettet](03e-dph-maalarkitektur.md#Transport%20inn%20i%20helsenettet)
+* [Sending frå helsenettet](03e-dph-maalarkitektur.md#Sending%20fr%C3%A5%20helsenettet)
+* [Sjå også](03e-dph-maalarkitektur.md#Sj%C3%A5%20ogs%C3%A5)
 
 ## Målarkitektur
 
-Fagsystemet i hjørne 1 gjør ett oppslag mot SR-light med prosess, dokumenttype og HER-id/fødselsnummer, og får tilbake NHNs participant-ID og krypteringssertifikatet — som SR-light henter fra nøkkelregisteret. Fagsystemet signerer og krypterer selv, og leverer til eget aksesspunkt, som slår opp NHNs organisasjonsnummer i SML/SMP og sender over Peppol til NHNs aksesspunkt i hjørne 3. Inne i Helsenettet verifiseres og dekrypteres meldingen før den leveres til MSH-API-et, og oppslagene i Adresseregisteret, Fastlegeregisteret og Folkeregisteret gjøres på NHN-siden.
+Meldinga går slik frå fagsystemet til helsenettet:
+
+1. Fagsystemet i hjørne 1 gjer eitt oppslag mot SR-light med prosess, dokumenttype og HER-id eller fødselsnummer. Det får tilbake deltakar-ID-en til NHN og krypteringssertifikatet, som SR-light hentar frå nøkkelregisteret.
+2. Fagsystemet signerer og krypterer sjølv, og leverer til eige aksesspunkt.
+3. Aksesspunktet slår opp organisasjonsnummeret til NHN i SML/SMP og sender over Peppol til aksesspunktet til NHN i hjørne 3.
+4. Inne i helsenettet blir meldinga verifisert og dekryptert før ho blir levert til MSH-API-et. Oppslaga i Adresseregisteret, Fastlegeregisteret og Folkeregisteret blir gjorde på NHN-sida.
 
 ![[DPH.png]]
-*Målarkitektur for DPH: fagsystem, SR-light og nøkkelregister, aksesspunkt i hjørne 2 og 3, og levering inn i Helsenettet til MSH-API-et*
+*Målarkitektur for DPH: fagsystem, SR-light og nøkkelregister, aksesspunkt i hjørne 2 og 3, og levering inn i helsenettet til MSH-API-et*
 
-## Samanlikning av dagens løsning og målarkitektur
+## Samanlikning av løysinga med integrasjonspunkt og målarkitekturen
 
-Figuren viser dagens løp til venstre og målarkitektur til høyre, og hvordan komponentene svarer til hverandre. Til venstre går fagsystemet via integrasjonspunktet, som slår opp i Service Registry og leverer gjennom NHN-Adapteren inn i Helsenettet. Til høyre gjør fagsystemet i hjørne 1 ett oppslag mot SR-light (som henter krypteringsnøkkelen fra nøkkelregisteret), pakker og krypterer selv, og sender over Peppol via eget aksesspunkt til NHNs aksesspunkt. Oppslagene i Adresseregisteret, Fastlegeregisteret og Folkeregisteret skjer på NHN-siden.
+Figuren viser løysinga med integrasjonspunkt til venstre og målarkitekturen til høgre, og korleis komponentane svarar til kvarandre.
+
+Til venstre går fagsystemet via integrasjonspunktet, som slår opp i Service Registry og leverer gjennom NHN-Adapteren inn i helsenettet.
+
+Til høgre gjer fagsystemet i hjørne 1 eitt oppslag mot SR-light, som hentar krypteringsnøkkelen frå nøkkelregisteret. Fagsystemet pakkar og krypterer sjølv, og sender over Peppol via eige aksesspunkt til aksesspunktet til NHN. Oppslaga i Adresseregisteret, Fastlegeregisteret og Folkeregisteret skjer på NHN-sida.
 
 ![[integrasjonspunktDPHpeppol.png]]
-*Integrasjonspunkt-løsningen for DPH i dag, sammenstilt med målmodellen over Peppol*
+*Integrasjonspunkt-løysinga for DPH i dag, samanstilt med målarkitekturen over Peppol*
 
-## Adressering til Norsk Helsenett
+## Adressering til Norsk helsenett
 
-Dette avsnittet beskriver hvordan meldingen adresseres til Norsk Helsenett.
+Dette avsnittet skildrar korleis meldinga blir adressert til Norsk helsenett.
 
-Meldingene som sendes over Peppol rutes til NHNs deltaker-ID i Peppol, og har HER-id/fnr som finkornet adressering på meldingsnivå(jf. [kap. 5](05-meldingsdefinisjon.md#Finkornet%20%28utvidet%29%20adressering)). Avsender finner NHNs deltaker-ID fra oppslag i [SR-light](03-maalarkitektur.md#Adresseoppslag).
+Meldingane som blir sende over Peppol, blir ruta til deltakar-ID-en til NHN. Dei har HER-id eller fødselsnummer som finkorna adressering på meldingsnivå (jf. [kap. 5](05-meldingsdefinisjon.md#Finkorna%20%28utvida%29%20adressering)). Avsendaren finn deltakar-ID-en til NHN med eit oppslag i [SR-light](03-maalarkitektur.md#Adresseoppslag).
 
-Når NHN mottar meldingen så gjør dei oppslag i ulike registere etter behov. Når meldingen er adressert til ein HER-id gjør NHN oppslag i Adresseregisteret. Når meldingen er adressert til eit fødselsnummer, så gjør NHN oppslag i Folkeregisteret, Fastlegeregisteret og Adresseregisteret for å finne navn og HER-id til fastlegen.
+Når NHN tek imot meldinga, gjer dei oppslag i ulike register etter behov:
 
-**Andre vurderte alternativer:**
+* Er meldinga adressert til **HER-id-en til fastlegen**, slår NHN opp i Adresseregisteret for å finne den overliggande HER-id-en til legekontoret.
+* Er meldinga adressert til eit **fødselsnummer**, slår NHN opp i Folkeregisteret, Fastlegeregisteret og Adresseregisteret for å finne HER-id-en til fastlegen og namnet til pasienten.
 
-* **Digdir-komponent som integrerer mot AR (f.eks. NHN-adapteren).** Digdir drifter en Helsenett-tilkoblet komponent som oversetter HER-id/fnr til orgnr før meldingen sendes over Peppol.
-* **NHN tilbyr et oppslags-API.** NHN eksponerer selv et API der avsenderen finner HER-id.
-* **Adresser direkte på helse-identifikator i Peppol — ikke orgnr.** HER-id brukes som Peppol-deltakeridentifikator, via et eget/utvidet identifikatorskjema. Forutsetter et registrert identifikatorskjema for helse-identifikatorer i Peppol og at hver relevant HER-id registreres i SMP.
+Adresseringa over er foreslått i [ADR 0029](adr/0029-adressering-til-norsk-helsenett.md), som òg viser dei andre måtane som er vurderte.
 
-## Transport inn i Helsenettet
+## Transport inn i helsenettet
 
-Meldingen er adressert til NHNs participant-ID og bærer fødselsnummer eller HER-id (jf. [Adressering til Norsk Helsenett](03e-dph-maalarkitektur.md#Adressering%20til%20Norsk%20Helsenett)). Resten av jobben gjøres på NHN-siden, av **NHNs aksesspunkt eller av en komponent etter det** Oppgavene som må gjøres er:
+Meldinga er adressert til deltakar-ID-en til NHN og ber fødselsnummer eller HER-id (jf. [Adressering til Norsk helsenett](03e-dph-maalarkitektur.md#Adressering%20til%20Norsk%20helsenett)). Resten av jobben blir gjord på NHN-sida, av **adapteren**, ein eigen komponent etter aksesspunktet til NHN. Oppgåvene som må gjerast, er:
 
-1. Dekryptere og verifisere meldingen.
-2. Finne fastlegens HER-id i Fastlegeregisteret ut fra pasientens fødselsnummer.
-3. Finne pasientens navn i Folkeregisteret.
-4. Finne organisasjonens HER-id ut fra HER-id, i Adresseregisteret.
-5. Rute meldingen videre til MSH-API-et.
+1. Dekryptere og verifisere meldinga.
+2. Finne HER-id-en til fastlegen i Fastlegeregisteret ut frå fødselsnummeret til pasienten.
+3. Finne namnet til pasienten i Folkeregisteret.
+4. Finne HER-id-en til organisasjonen (legekontoret) som fastlegen høyrer til, ut frå HER-id-en til fastlegen, i Adresseregisteret.
+5. Rute meldinga vidare til MSH-API-et.
 
-Sendes meldingen med HER-id i stedet for fødselsnummer, faller punkt 2 og 3 bort. Uansett hvor oppgavene ligger, forutsetter de tilgang til Helsenettet og de rettighetene det krever.
+Avsendaren oppgir anten fødselsnummeret til pasienten eller HER-id-en til fastlegen. Blir meldinga send med HER-id-en til fastlegen, fell punkt 2 bort. Punkt 3 og 4 trengst uansett: NHN treng både namnet til pasienten og HER-id-en til legekontoret.
 
-## Sending fra Helsenettet
+I løysinga med integrasjonspunkt gjer NHN-Adapter oppslaget i Adresseregisteret. Integrasjonspunktet får namnet til pasienten frå Service Registry, som hentar det frå Folkeregisteret.
 
-DPH kan også gå motsatt vei: NHN selv sender en helsemelding ut over Peppol, til et fagsystem i hjørne 4. Da bytter partene rolle — NHNs side blir avsender i hjørne 1 og 2. Meldingene som NHN sender ut er adressert til ein HER-id, så ein adapter må kunne finne ut kva orgnr det skal adresseres til på Peppol.
+Oppgåvene føreset tilgang til helsenettet og dei rettane det krev.
 
-Det er ikke avgjort hvordan adapteren initierer sendingen. To alternativer er vurdert:
+## Sending frå helsenettet
+
+DPH kan også gå motsett veg: NHN sjølv sender ei helsemelding ut over Peppol, til eit fagsystem i hjørne 4. Då byter partane rolle, og NHN-sida blir avsendar i hjørne 1 og 2. Meldingane som NHN sender ut, er adresserte til ein HER-id. Ein adapter må difor kunne finne ut kva organisasjonsnummer meldinga skal adresserast til på Peppol.
+
+Det er ikkje avgjort korleis adapteren initierer sendinga. To alternativ er vurderte:
 
 ![[sending-fra-nhn.png]]
-*Sending fra Helsenettet: NHN som avsender i hjørne 1 og 2, med alternativ A (NHN pusher meldingen) og alternativ B (adapteren poller)*
+*Sending frå helsenettet: NHN som avsendar i hjørne 1 og 2, med alternativ A (NHN pushar meldinga) og alternativ B (adapteren pollar)*
 
-**A — NHN pusher meldingen.**
+**A — NHN pushar meldinga.**
 
-1. NHN pusher meldingen som skal sendes til adapteren.
-2. Adapteren finner mottakerens organisasjonsnummer i Adresseregisteret ut fra HER-id.
-3. Adapteren henter krypteringsnøkkelen fra nøkkelregisteret basert på mottakers orgnr og prosess/dokumenttype.
-4. Adapteren signerer og krypterer meldingen.
-5. Sender over Peppol, via NHNs aksesspunkt.
+1. NHN pushar meldinga som skal sendast, til adapteren.
+2. Adapteren finn organisasjonsnummeret til mottakaren i Adresseregisteret ut frå HER-id.
+3. Adapteren slår opp mottakaren i SR-light med organisasjonsnummer og prosess, og får deltakar-ID og krypteringsnøkkel ([ADR 0002](adr/0002-sr-light-som-det-eine-oppslaget-til-avsendaren.md)).
+4. Adapteren signerer og krypterer meldinga.
+5. Adapteren sender meldinga over Peppol, via aksesspunktet til NHN.
 
-Forutsetter at NHN vet hvilke meldinger som skal pushes ut over Peppol. Dette er kanskje registrert i Adresseregisteret.
+Alternativet føreset at NHN veit kva meldingar som skal pushast ut over Peppol. Det er kanskje registrert i Adresseregisteret.
 
-**B — Adapteren poller.**
+**B — Adapteren pollar.**
 
-1. Adapteren finner listen over HER-id-er i Adresseregisteret den skal polle på.
-2. Adapteren poller på HER-id-ene.
-3. Finner at det har kommet en ny melding til en av HER-id-ene.
-4. Går i Adresseregisteret for å finne organisasjonsnummeret til HER-iden.
-5. Henter krypteringsnøkkelen fra nøkkelregisteret basert på mottakers orgnr og prosess/dokumenttype.
-6. Adapteren signerer og krypterer meldingen.
-7. Sender over Peppol, via NHNs aksesspunkt.
+1. Adapteren finn lista over HER-id-ar i Adresseregisteret som han skal polle på.
+2. Adapteren pollar på HER-id-ane.
+3. Adapteren finn at det har komme ei ny melding til ein av HER-id-ane.
+4. Adapteren slår opp i Adresseregisteret for å finne organisasjonsnummeret til HER-id-en.
+5. Adapteren slår opp mottakaren i SR-light med organisasjonsnummer og prosess, og får deltakar-ID og krypteringsnøkkel ([ADR 0002](adr/0002-sr-light-som-det-eine-oppslaget-til-avsendaren.md)).
+6. Adapteren signerer og krypterer meldinga.
+7. Adapteren sender meldinga over Peppol, via aksesspunktet til NHN.
 
-Uansett alternativ slår NHNs aksesspunkt (hjørne 2) opp mottakerens organisasjonsnummer i SML/SMP og sender over Peppol til mottakerens aksesspunkt (hjørne 3), som leverer til fagsystemet (hjørne 4) etter verifisering og dekryptering.
+Resten er likt for begge alternativa. Aksesspunktet til NHN (hjørne 2) slår opp organisasjonsnummeret til mottakaren i SML/SMP og sender over Peppol til aksesspunktet til mottakaren (hjørne 3). Det leverer til fagsystemet (hjørne 4), som verifiserer og dekrypterer meldinga.
 
-**Ikke avgjort:** hvilket av alternativ A og B som velges.
+**Ikkje avgjort:** kva for eit av alternativ A og B som blir valt (jf. [ope spørsmål #15](07-opne-sporsmaal.md)).
 
-## Se også
+## Sjå også
 
-* [Kap. 3 — adresseoppslag](03-maalarkitektur.md#Adresseoppslag): hva SR-light svarer for DPH
-* [Kap. 3a — meldingsflyt](03a-meldingsflyt.md#DPH): sekvensdiagram for DPH, med fødselsnummer og med HER-id, både i målmodellen og med integrasjonspunkt i overgangsperioden
-* [Kap. 4a — kryptering](04a-kryptering.md#DPH%20til%20NHNs%20plattformsertifikat): krypteringen termineres på NHNs plattform
-* [Kap. 5a — kvitteringer og statuser](05a-kvitteringer-og-statuser.md): hvordan statuser realiseres er åpent (jf. [åpent spørsmål #6](07-aapne-sporsmaal.md))
+* [Kap. 3 — adresseoppslag](03-maalarkitektur.md#Adresseoppslag): kva SR-light svarar for DPH
+* [Kap. 3a — meldingsflyt](03a-meldingsflyt.md#DPH): sekvensdiagram for DPH, med fødselsnummer og med HER-id, både i målarkitekturen og med integrasjonspunkt i migreringsperioden
+* [Kap. 4a — kryptering](04a-kryptering.md#DPH%20til%20plattformsertifikatet%20til%20NHN): krypteringa blir terminert på plattforma til NHN
+* [Kap. 5a — kvitteringar og statusar](05a-kvitteringar-og-statusar.md)
 * [Kap. 6d — migrering av DPH](06d-migrering-dph.md)
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Målarkitektur for DPF](03d-dpf-maalarkitektur.md) | [Innhold](index.md) | [Neste: Ende-til-ende-sikkerhet →](04-ende-til-ende-sikkerhet.md) |
+| [← Førre: Målarkitektur for DPF](03d-dpf-maalarkitektur.md) | [Innhald](index.md) | [Neste: Ende-til-ende-sikkerheit →](04-ende-til-ende-sikkerheit.md) |

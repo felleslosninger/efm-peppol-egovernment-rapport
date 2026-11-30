@@ -5,7 +5,7 @@ updated: 2026-10-06
 type: omgrep
 tags: [status, transport, peppol, meldingsformat]
 sources:
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/05a-kvitteringer-og-statuser]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/05a-kvitteringar-og-statusar]]"
   - "[[kunnskapsbase/raw/efm-peppol-meldingsformat/draft/formats/message-status]]"
   - "[[kunnskapsbase/raw/efm-peppol-meldingsformat/eGoverment/documenttypes/status/README]]"
   - "[[kunnskapsbase/raw/digdir-docs/eFormidling/Utvikling/Meldingstjenester/eformidlings_meldingstjeneste]]"
@@ -18,7 +18,7 @@ contested: true
 
 To slag statusar (kap. 5a):
 1. **Frå mottakar (hj.4)** om handsaminga — mottatt, lagt i innboks, lese, handsama. Går som **vanlege Peppol-meldingar** hj.4 → hj.1 med eigne dokumenttypar.
-2. **Transportstatusar i Peppol** — AS4-kvittering/feilsignal hj.3 → hj.2, og **Message Level Status (Peppol MLS)** hj.3 → hj.2 etter leveringsforsøk mot hj.4: `AP` (levert m/ stadfesting), `AB` (levert u/ stadfesting), `RE` (avvist, med årsakskode). Hj.2 gir dei vidare til hj.1, t.d. via eit endepunkt hj.1 pollar. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/05a-kvitteringer-og-statuser.md]
+2. **Transportstatusar i Peppol** — AS4-kvittering/feilsignal hj.3 → hj.2, og **Message Level Status (Peppol MLS)** hj.3 → hj.2 etter leveringsforsøk mot hj.4: `AP` (levert m/ stadfesting), `AB` (levert u/ stadfesting), `RE` (avvist, med årsakskode). Hj.2 gir dei vidare til hj.1, t.d. via eit endepunkt hj.1 pollar. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/05a-kvitteringar-og-statusar.md]
 
 ## Transportstatusar hj.2 → hj.1 (forslag i kap. 5a)
 | Status | Tyding |

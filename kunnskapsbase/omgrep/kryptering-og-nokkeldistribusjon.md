@@ -5,10 +5,10 @@ updated: 2026-10-06
 type: omgrep
 tags: [kryptering, oppslag, adr, presedens]
 sources:
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04-ende-til-ende-sikkerhet]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04-ende-til-ende-sikkerheit]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04a-kryptering]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utenfor-peppol]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0004-kryptering-til-plattformens-sertifikat]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utanfor-peppol]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0004-kryptering-til-sertifikatet-til-plattforma]]"
   - "[[kunnskapsbase/raw/digdir-docs/dpi-nyinfrastruktur/oversikt/sikkerhet]]"
 provenance: digdir-draft
 confidence: high
@@ -35,7 +35,7 @@ Kvifor DPV må endrast: i dag går DPV berre gjennom Digdir-eigd infrastruktur; 
 > Ekte E2E krev at kapabiliteten (nøklar, kryptering, signering, nøkkelforvaltning) finst hos **både avsendaren og mottakaren, i deira eigne system**. Det er den reelle splitten: kva som blir bygd hos partane, og kva som blir sett ut til plattform eller AP. Sjå [[kunnskapsbase/omgrep/prisen-for-ende-til-ende]].
 
 ## ADR 0003 — nøkkeldistribusjon utanfor Peppol (besluttet 17.09.2026)
-Valt: **Virksert vidareført**, oppslag på **orgnr + prosess** (slik at ein kommune bak KS gir KS-nøkkelen). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utenfor-peppol.md]
+Valt: **Virksert vidareført**, oppslag på **orgnr + prosess** (slik at ein kommune bak KS gir KS-nøkkelen). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utanfor-peppol.md]
 
 | Forkasta alternativ | Kvifor |
 |---|---|
@@ -50,7 +50,7 @@ Valt: **Virksert vidareført**, oppslag på **orgnr + prosess** (slik at ein kom
 **Føresetnad:** Virksert må støtte nøkkel per bruksområde (orgnr + prosess), ikkje berre éin per organisasjon, og truleg betre sjølvbetening.
 
 ## ADR 0004 — kryptering til plattformen sitt sertifikat (besluttet 18.09.2026)
-Der sluttmottakaren ikkje sjølv er i Peppol for prosessen, krypterer avsendaren til **plattforma i hj.4** (Altinn/KS/NHN). Presedens: DPI, der KRR gir postkasseleverandøren sin nøkkel. Forkasta: ukryptert (AP ser klartekst), ekte E2E til sluttmottakar (plattforma må lese; mange har ingen nøkkel), lagdelt kryptering (dobbel kompleksitet, ingen presedens). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0004-kryptering-til-plattformens-sertifikat.md]
+Der sluttmottakaren ikkje sjølv er i Peppol for prosessen, krypterer avsendaren til **plattforma i hj.4** (Altinn/KS/NHN). Presedens: DPI, der KRR gir postkasseleverandøren sin nøkkel. Forkasta: ukryptert (AP ser klartekst), ekte E2E til sluttmottakar (plattforma må lese; mange har ingen nøkkel), lagdelt kryptering (dobbel kompleksitet, ingen presedens). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0004-kryptering-til-sertifikatet-til-plattforma.md]
 
 > [!question] Ikkje vurdert i ADR 0004: hentemelding og mellombels mottakarnøkkel *(advisory — Rune, 2026-10-06)*
 > **E — hentemelding:** eit varsel får mottakaren til å registrere nøkkel, og så blir meldinga send ende-til-ende. **F — Altinn som hj.4 med mellombels nøkkel per mottakar:** innhaldet forblir kryptert i Altinn til mottakaren har sin eigen nøkkel. Med CertPub (deltakar × prosess) endrar dette berre *kva* sertifikat som er publisert; avsendaren får same oppslag. Mest aktuelt for DPV. Treng ikkje endre utfallet, men utfordrar den praktiske regelen om at ekte E2E ikkje skal vere eit mål. Sjå [[kunnskapsbase/vurderingar/radgjevar-observasjonar]] O14.

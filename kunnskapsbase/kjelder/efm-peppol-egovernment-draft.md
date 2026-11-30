@@ -1,7 +1,7 @@
 ---
 title: "Kjelde: eFormidling til Peppol (efm-peppol-egovernment-draft)"
 created: 2026-10-05
-updated: 2026-10-12
+updated: 2026-11-30
 type: kjelde
 tags: [kjelde, malarkitektur, migrering, adr]
 sources:
@@ -13,7 +13,7 @@ confidence: high
 # Kjelde: eFormidling til Peppol — Digdir sitt arbeidsutkast
 
 **URL:** https://felleslosninger.github.io/efm-peppol-egovernment-draft/
-**Status i kjelda:** «Utkast», sist oppdatert **2026-10-08 12:25 UTC** (henta på nytt 2026-10-12; 41 sider, ADR 0001–0018). Førre snapshot (2026-09-24) ligg i `raw/_arkiv/efm-peppol-egovernment-draft-2026-09-24/`; endringane er oppsummerte i [[kunnskapsbase/samanlikningar/endringar-utkast-2026-09-24-mot-2026-10-08]]. Kjeldekoden ligg ikkje offentleg (repoet `felleslosninger/efm-peppol-egovernment-draft` kan ikkje slåast opp via GitHub-API), så vi crawlar GitHub Pages-utgåva.
+**Status i kjelda:** «Utkast», sist oppdatert **2026-11-26 12:19 UTC** (henta på nytt 2026-11-30; 62 sider, ADR 0001–0037, no på nynorsk). Førre snapshot (2026-10-08) ligg i `raw/_arkiv/efm-peppol-egovernment-draft-2026-10-08/`, og den før det i `raw/_arkiv/efm-peppol-egovernment-draft-2026-09-24/`. Endringane er oppsummerte i [[kunnskapsbase/samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26]] og [[kunnskapsbase/samanlikningar/endringar-utkast-2026-09-24-mot-2026-10-08]]. Kjeldekoden ligg ikkje offentleg, så vi crawlar GitHub Pages-utgåva.
 **Råfiler:** `raw/efm-peppol-egovernment-draft/` (36 sider, ~200 000 teikn, mermaid-diagram bevarte), figurar i `raw/assets/efm-peppol-egovernment-draft/`.
 
 ## Kva det er

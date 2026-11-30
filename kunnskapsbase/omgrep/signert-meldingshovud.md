@@ -6,7 +6,7 @@ type: omgrep
 tags: [integritet, autorisasjon, meldingsformat, adr]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04b-integritet]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innholdet-i-det-signerte-meldingshodet]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innhaldet-i-det-signerte-meldingshovudet]]"
   - "[[kunnskapsbase/raw/efm-peppol-meldingsformat/eGoverment/schema/jsonforjwt.json]]"
   - "[[kunnskapsbase/raw/digdir-docs/dpi-nyinfrastruktur/oversikt/nyinfrastruktur]]"
 provenance: digdir-draft
@@ -31,7 +31,7 @@ Meldinga går gjennom kommersielle aksesspunkt som kan bli kompromitterte. Verne
 ## ADR 0007 — kva hovudet skal bere (status: *Foreslått*)
 Tenestenøytral, **ikkje-sensitiv** metadata som hj.2–4 skal kunne handle på utan å opne innhaldet:
 identitet og tid · partar og (finkorna) adressering · autentisering/autorisasjon · binding til dokumentpakken · ruting og handsaming (prioritet, varsling, sikkerheitsnivå) · referansar · statusinformasjon.
-Grensa går mellom **det som kan liggje ope for aksesspunkta** og det som ikkje kan — ikkje mellom «metadata» og «dokument». Feltnamn og format vert ikkje låst i ADR-en. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innholdet-i-det-signerte-meldingshodet.md]
+Grensa går mellom **det som kan liggje ope for aksesspunkta** og det som ikkje kan — ikkje mellom «metadata» og «dokument». Feltnamn og format vert ikkje låst i ADR-en. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innhaldet-i-det-signerte-meldingshovudet.md]
 
 > [!tip] Lærdom frå Peppol Payment *(advisory)*
 > Payment har i praksis valt det minimale hovudet som ADR 0007 forkastar. Den signerte klartekstdelen er berre ein SBDH-kopi, medan instruksjonar, metadata for mottakaren og autorisasjon (banksignatur) ligg krypterte. Argumentet mot A slår saman AP-ane (hj.2/3) og plattforma (hj.4), men hj.4 dekrypterer uansett (ADR 0004). Framlegg: del hovudet i ein klartekstdel for AP-ane og ein kryptert del for hj.4. Sjå [[kunnskapsbase/samanlikningar/adr-0005-0007-mot-peppol-payment]].

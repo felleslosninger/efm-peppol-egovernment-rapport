@@ -6,8 +6,8 @@ type: omgrep
 tags: [adressering, personvern, adr, peppol]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/05-meldingsdefinisjon]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0006-finkornet-adressering-paa-meldingsnivaa]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsender]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0006-plassering-av-finkorna-adressering]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsendar]]"
   - "[[kunnskapsbase/raw/efm-peppol-meldingsformat/eGoverment/schema/jsonforjwt.json]]"
   - "[[kunnskapsbase/raw/peppol-codelists/participant-identifier-schemes-v9.7-utdrag]]"
 provenance: digdir-draft
@@ -19,7 +19,7 @@ confidence: high
 Peppol adresserer på **verksemdsnivå** (`0192:orgnr`). Ofte skal meldinga lenger: ei avdeling/sak hos mottakar, ein fastlege (HER-id) eller innbyggjar (fnr) bak NHN, ein tenesteeigar bak Altinn/KS. På avsendarsida kan fleire avgjevarsystem dele same deltakar-ID og AP.
 
 ## ADR 0006 (besluttet 18.09.2026)
-Finkorna adressering vert uttrykt som **standardiserte felt i det signerte meldingshovudet (JWT)** — både på mottakar- og avsendarsida. SBDH-adressa er alltid på verksemdsnivå. JWT-en er det einaste staden som både er **lesbar før dekryptering** og **integritetsverna av avsendar**. Feltet er standardisert; **verdiane eig mottakaren/plattforma**. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0006-finkornet-adressering-paa-meldingsnivaa.md]
+Finkorna adressering vert uttrykt som **standardiserte felt i det signerte meldingshovudet (JWT)** — både på mottakar- og avsendarsida. SBDH-adressa er alltid på verksemdsnivå. JWT-en er det einaste staden som både er **lesbar før dekryptering** og **integritetsverna av avsendar**. Feltet er standardisert; **verdiane eig mottakaren/plattforma**. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0006-plassering-av-finkorna-adressering.md]
 
 I repo-skjemaet: `receiver.internalAddress{type, value}` med `type` ∈ {avdeling, seksjon, enhet, HER-id, fødselsnr}.
 
@@ -37,7 +37,7 @@ I repo-skjemaet: `receiver.internalAddress{type, value}` med `type` ∈ {avdelin
 > [!abstract] Prinsippet
 > Målet er **tilstrekkeleg laus kopling** mellom avsendar og mottakar: avsendaren skal ikkje trenge å kjenne den indre organiseringa til mottakaren. I Peppol adresserer ein i praksis ein **kapabilitet**, altså eit steg i ein prosess: deltakar × prosess × dokumenttype. Det er ein referanse til ei handling ein ønskjer utført. Meldinga ber nok informasjon til å «dytte i gang» prosessen hos mottakaren; resten er mottakaren si sak.
 
-ADR 0006 vurderer adressering som eit val mellom *Peppol-ID* og *felt i meldinga*. Ho vel felt i JWT-en. Den største svakheita står i ADR-en sjølv: «avsender må vite hvilke verdier mottaker forstår, og det finnes ikke noe oppslag for dette». Det er **tett kopling**, sjølv om transportadressa er grov. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0006-finkornet-adressering-paa-meldingsnivaa.md]
+ADR 0006 vurderer adressering som eit val mellom *Peppol-ID* og *felt i meldinga*. Ho vel felt i JWT-en. Den største svakheita står i ADR-en sjølv: «avsender må vite hvilke verdier mottaker forstår, og det finnes ikke noe oppslag for dette». Det er **tett kopling**, sjølv om transportadressa er grov. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0006-plassering-av-finkorna-adressering.md]
 
 | # | Mekanisme | Kva avsendaren må vite | Styring | Døme |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ Randi Eggum spurde korleis kapabilitet i SMP kan gi finkorna adressering. Rune s
 Finkorna adressering *bak døra* (rolle, kontor, saksbehandlar) ligg etter steg 3, i fraktbrevet eller i forhandling. Det gir ein ryddigare måte å plassere dei fem–seks mekanismane over på. Sjå [[kunnskapsbase/einingar/ebw]] og [[kunnskapsbase/samanlikningar/forhandling-wmp-og-smp]].
 
 ## ADR 0001 — ingen eigen «kanal» i formatet (besluttet 14.09.2026)
-DPI har `kanal`, Payment sitt SREST-API har `channel`, Tieto/Unit4 har kanal i hj.2-API. Valt: **ikkje del av formatet** — avsendarsida si finkorna adressering eller AP-funksjonalitet dekkjer behovet. Ulempe: AP-ar løyser «kanal» ulikt → vanskelegare å byte AP. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsender.md]
+DPI har `kanal`, Payment sitt SREST-API har `channel`, Tieto/Unit4 har kanal i hj.2-API. Valt: **ikkje del av formatet** — avsendarsida si finkorna adressering eller AP-funksjonalitet dekkjer behovet. Ulempe: AP-ar løyser «kanal» ulikt → vanskelegare å byte AP. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0001-bruk-av-kanal-hos-avsendar.md]
 
 ## Konsekvensar kjelda sjølv peikar på
 - Avsendar må vite kva verdiar mottakar forstår — **ingen oppslag** for dette i Peppol; ugyldig verdi vert oppdaga først i hj.4.

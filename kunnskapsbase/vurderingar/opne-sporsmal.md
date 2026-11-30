@@ -5,7 +5,7 @@ updated: 2026-10-06
 type: vurdering
 tags: [apne-sporsmal, adr, governance]
 sources:
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-aapne-sporsmaal]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-opne-sporsmaal]]"
   - "raw/efm-peppol-egovernment-draft/adr/"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/06b-migrering-dpv]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03e-dph-maalarkitektur]]"
@@ -27,7 +27,7 @@ Tre kjelder til opne spørsmål: (1) kap. 7, (2) uavgjorde ADR-ar, (3) vegval so
 | 7 | **AS4 og meldingsstorleik** — held grensene, og kva avbøtande tiltak? | 3 | Sjå [[kunnskapsbase/omgrep/transport-og-store-meldingar]] |
 | 8 | **Fingeravtrykk-feil og replay** i hj.4 | 4b, 5 | Skjemaet manglar felta replay-vernet treng ([[kunnskapsbase/omgrep/signert-meldingshovud]]) |
 | 10 | **DPO direkte mot Altinn Formidling utan IP** — korleis migrere? | 6a | Overgangsgateway-hypotesen ([[kunnskapsbase/omgrep/migrering]]) |
-^[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-aapne-sporsmaal.md]
+^[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-opne-sporsmaal.md]
 
 **Forsvunne nummer:** #1 (nøkkeldistribusjon → avgjort i ADR 0003), #6 (realisering av statusar → framleis vist til frå 3e og ADR 0007), #9 (meldingskø/status → vist til frå kap. 3). Sjå [[kunnskapsbase/vurderingar/inkonsistensar-i-utkastet]].
 

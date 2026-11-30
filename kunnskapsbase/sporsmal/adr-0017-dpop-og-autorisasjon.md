@@ -5,7 +5,7 @@ updated: 2026-10-19
 type: sporsmal
 tags: [autorisasjon, integritet, adr]
 sources:
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-begrense-misbruk-av-maskinporten-token-i-meldingshodet]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0017-avgrense-misbruk-av-maskinporten-token-i-meldingshovudet]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04b-integritet]]"
 provenance: advisory
 confidence: medium

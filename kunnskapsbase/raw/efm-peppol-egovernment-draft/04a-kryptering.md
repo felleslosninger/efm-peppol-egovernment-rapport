@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/04a-kryptering.html
-ingested: 2026-10-12
-sha256: 2136f62edfd4e0b4ff31bcddc0c7bbd82570bdaf6224e5f36336d424c21cc3a3
+ingested: 2026-11-30
+sha256: 3b6ff5b10d2ff08ce9e07296af8623b96d667b39383de74ff561413cd672bd77
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,84 +9,94 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Ende-til-ende-sikkerhet](04-ende-til-ende-sikkerhet.md) | [Innhold](index.md) | [Neste: Integritet ende-til-ende →](04b-integritet.md) |
+| [← Førre: Ende-til-ende-sikkerheit](04-ende-til-ende-sikkerheit.md) | [Innhald](index.md) | [Neste: Integritet ende-til-ende →](04b-integritet.md) |
 
 # 4a. Ende-til-ende-kryptering
 
-## Innhold
+## Innhald
 
-* [Sikkerhetsmodell i dag](04a-kryptering.md#Sikkerhetsmodell%20i%20dag)
+* [Sikkerheitsmodell i dag](04a-kryptering.md#Sikkerheitsmodell%20i%20dag)
 * [Nøkkeloppslag i Peppol](04a-kryptering.md#N%C3%B8kkeloppslag%20i%20Peppol)
-* [Hvordan DPI løser det](04a-kryptering.md#Hvordan%20DPI%20l%C3%B8ser%20det)
-* [Krypteringsnivå per meldingstjeneste](04a-kryptering.md#Krypteringsniv%C3%A5%20per%20meldingstjeneste)
+* [Korleis DPI løyser det](04a-kryptering.md#Korleis%20DPI%20l%C3%B8yser%20det)
+* [Krypteringsnivå per meldingsteneste](04a-kryptering.md#Krypteringsniv%C3%A5%20per%20meldingsteneste)
 * [Nøkkeldistribusjon](04a-kryptering.md#N%C3%B8kkeldistribusjon)
 * [Post-kvantesikker kryptering (PQC)](04a-kryptering.md#Post-kvantesikker%20kryptering%20%28PQC%29)
 * [Meldingsflyt](04a-kryptering.md#Meldingsflyt)
-* [Vurderte alternativer vi har gått bort fra](04a-kryptering.md#Vurderte%20alternativer%20vi%20har%20g%C3%A5tt%20bort%20fra)
+* [Vurderte alternativ vi har gått bort frå](04a-kryptering.md#Vurderte%20alternativ%20vi%20har%20g%C3%A5tt%20bort%20fr%C3%A5)
 
-## Sikkerhetsmodell i dag
+## Sikkerheitsmodell i dag
 
-For DPO bygger avsenders integrasjonspunkt en [dokumentpakke](https://docs.digdir.no/docs/eFormidling/Utvikling/Dokumenttyper/standard_dokumentpakke): ASiC-E-container signert med CAdES, kryptert med CMS (AES-256-CBC engangsnøkkel, nøkkelen kryptert med mottakers offentlige nøkkel via RSA-OAEP). **Mottakers offentlige nøkkel hentes gjennom Service Registry.** Dette gir ende-til-ende-konfidensialitet mellom integrasjonspunktene. Altinn Formidling ser aldri innholdet.
+For DPO byggjer integrasjonspunktet til avsendaren ei [dokumentpakke](https://docs.digdir.no/docs/eFormidling/Utvikling/Dokumenttyper/standard_dokumentpakke). Ho er ein ASiC-E-container som er signert med CAdES og kryptert med CMS. Innhaldet blir kryptert med ein eingongsnøkkel (AES-256-CBC), og eingongsnøkkelen blir kryptert med den offentlege nøkkelen til mottakaren (RSA-OAEP).
 
-**DPF** krypterer innholdet på innholdsnivå til **KS SvarUts plattformsertifikat**, ikke til mottakerkommunens eget. Innholdet er dermed kryptert fram til KS/FIKS-plattformen, som kan lese det og levere videre til kommunen (jf. [Krypteringsnivå per meldingstjeneste](04a-kryptering.md#Krypteringsniv%C3%A5%20per%20meldingstjeneste)).
+**Den offentlege nøkkelen til mottakaren blir henta gjennom Service Registry.** Dette gir ende-til-ende-konfidensialitet mellom integrasjonspunkta. Altinn Formidling ser aldri innhaldet.
 
-**DPV** krypterer **ikke** innholdet; beskyttelsen ligger på transport- og plattformnivå (TLS og Altinn som betrodd plattform), og Altinn ser innholdet i klartekst.
+**DPF** krypterer innhaldet til **plattformsertifikatet til KS SvarUt**, ikkje til det eigne sertifikatet til mottakarkommunen. Innhaldet er dermed kryptert fram til KS/FIKS-plattforma, som kan lese det og levere vidare til kommunen (jf. [Krypteringsnivå per meldingsteneste](04a-kryptering.md#Krypteringsniv%C3%A5%20per%20meldingsteneste)).
+
+**DPV** krypterer **ikkje** innhaldet. Vernet ligg på transport- og plattformnivå (TLS og Altinn som betrudd plattform), og Altinn ser innhaldet i klartekst.
 
 ## Nøkkeloppslag i Peppol
 
-Peppol har ingen logikk for ende-til-ende-kryptering av innholdet. Det ligger utenfor Peppols ansvarsområde: Peppol sikrer transporten mellom aksesspunktene (AS4), mens innholdskryptering helt frem til mottaker er noe avsender og mottaker må håndtere selv.
+Peppol har ingen logikk for ende-til-ende-kryptering av innhaldet. Det ligg utanfor ansvarsområdet til Peppol. Peppol sikrar transporten mellom aksesspunkta (AS4). Innhaldskryptering heilt fram til mottakaren må avsendaren og mottakaren handtere sjølve.
 
-For å kryptere innhold til mottaker trenger avsenderen mottakerens offentlige **krypteringsnøkkel**. Den kan distribueres enten som et fullt sertifikat (X.509) eller som en ren offentlig nøkkel. I dette kapittelet brukes «krypteringsnøkkel» som fellesbetegnelse, og «sertifikat» bare der det faktisk må være et sertifikat.
+For å kryptere innhald til mottakaren treng avsendaren den offentlege **krypteringsnøkkelen** til mottakaren. Han kan distribuerast anten som eit fullt sertifikat (X.509) eller som ein rein offentleg nøkkel. I dette kapittelet blir «krypteringsnøkkel» brukt som fellesnemning, og «sertifikat» der det faktisk må vere eit sertifikat.
 
-Det som publiseres i SMP-en, er **aksesspunktets AS4-sertifikat** (hjørne 3), utstedt av Peppol PKI og brukt til transportsikring mellom aksesspunktene (se [Peppol AS4 Profile](https://docs.peppol.eu/edelivery/as4/specification/)).
+Det som blir publisert i SMP-en, er **AS4-sertifikatet til aksesspunktet** (hjørne 3). Det er utstedt av Peppol PKI og blir brukt til transportsikring mellom aksesspunkta (sjå [Peppol AS4 Profile](https://docs.peppol.eu/edelivery/as4/specification/)).
 
-Avsenderen henter derfor krypteringsnøkkelen fra **SR-light**, i samme oppslag som gir leveringsveien (jf. [kap. 3](03-maalarkitektur.md#Adresseoppslag)). SR-light lagrer aldri nøkkelmateriale selv; den henter alltid nøkkelen fra et register. Alternativene lenger ned i kapittelet handler om hvilket register det skal være, ikke om grensesnittet avsenderen forholder seg til.
+Avsendaren hentar difor krypteringsnøkkelen frå **SR-light**, i same oppslaget som gir leveringsvegen (jf. [kap. 3](03-maalarkitektur.md#Adresseoppslag)). SR-light lagrar aldri nøklar sjølv. Han hentar alltid nøkkelen frå eit register. Registeret er CertPub, med Virksert som reserve ([ADR 0003](adr/0003-nokkeldistribusjon-utanfor-peppol.md)).
 
-## Hvordan DPI løser det
+## Korleis DPI løyser det
 
-Avsender slår opp i **Kontaktregisteret (KRR)** og får postkasseleverandørens organisasjonsnummer **og krypteringsnøkkel** derfra. Dokumentpakken (ASiC-E) krypteres til denne nøkkelen før den sendes til hjørne 2. SMP brukes kun til ruting (hvilket aksesspunkt som betjener mottaker). Se [DPI Transportinfrastruktur](https://docs.digdir.no/dpi_nyinfrastruktur.html) og [DPI Sertifikathåndtering](https://docs.digdir.no/dpi_sertifikathandtering.html).
+Avsendaren slår opp i **Kontaktregisteret (KRR)** og får organisasjonsnummeret **og krypteringsnøkkelen** til postkasseleverandøren derifrå. Dokumentpakka (ASiC-E) blir kryptert til denne nøkkelen før ho blir send til hjørne 2. SMP blir brukt til ruting (kva aksesspunkt som betener mottakaren), ikkje til nøkkeloppslag. Sjå [DPI Transportinfrastruktur](https://docs.digdir.no/dpi_nyinfrastruktur.html) og [DPI Sertifikathåndtering](https://docs.digdir.no/dpi_sertifikathandtering.html).
 
-## Krypteringsnivå per meldingstjeneste
+## Krypteringsnivå per meldingsteneste
 
-Tjenestene har ulikt krypteringsnivå i dag. DPO, DPF og DPH viderefører sitt nivå i Peppol, mens DPV endrer nivå. DPV er ukryptert i dag, men krypteres til Altinns plattformsertifikat i målmodellen.
+Tenestene har ulikt krypteringsnivå i dag. DPO, DPF og DPH vidarefører nivået sitt i Peppol, medan DPV endrar nivå. DPV er ukryptert i dag. I målarkitekturen blir meldingar som skal krypterast, krypterte til plattformsertifikatet til Altinn. For kvart brukstilfelle seier spesifikasjonen om det er prosessen eller dokumenttypen som avgjer om meldinga blir kryptert ([ADR 0026](adr/0026-kva-som-avgjer-om-ei-melding-blir-kryptert.md)).
 
-### DPO: ende-til-ende til mottakervirksomheten
+### DPO: ende-til-ende til mottakarverksemda
 
-DPO er ende-til-ende-kryptert. Integrasjonspunktet slår opp mottakerens eget virksomhetssertifikat (per organisasjonsnummer) og CMS-krypterer innholdet til det før sending; mottakeren dekrypterer med sin egen private nøkkel.
+DPO er ende-til-ende-kryptert. Integrasjonspunktet slår opp den eigne krypteringsnøkkelen til mottakaren (per organisasjonsnummer) og CMS-krypterer innhaldet til han før sending. Mottakaren dekrypterer med sin eigen private nøkkel.
 
-I Peppol endrer bare oppslagskilden seg: sertifikatet hentes gjennom SR-light i stedet for fra dagens Service Registry.
+I Peppol er det oppslagskjelda som endrar seg: krypteringsnøkkelen blir henta gjennom SR-light i staden for frå dagens Service Registry.
 
-### DPF: til KS’ plattformsertifikat
+### DPF: til plattformsertifikatet til KS
 
-DPF krypteres til **KS SvarUts plattformsertifikat**, ikke til kommunens eget. Krypteringen termineres altså på plattformen (fram til KS/FIKS). KS leser innholdet og står for videre levering til kommunen.
+DPF blir kryptert til **plattformsertifikatet til KS SvarUt**, ikkje til det eigne sertifikatet til kommunen. Krypteringa blir altså terminert på plattforma (fram til KS/FIKS). KS les innhaldet og står for vidare levering til kommunen.
 
-Nøkkeloppslaget gjøres på mottakerens orgnr + prosess. For en kommune som betjenes via KS, holder registeret **KS’ sertifikat** for de aktuelle prosessene, mens samme prosess for en annen mottaker gir mottakerens eget sertifikat. Oppslaget trenger dermed ikke å kjenne leveringsveien separat. Hvilket sertifikat som returneres, følger av kombinasjonen orgnr + prosess, ikke av prosessen eller orgnr-et alene. Dette tilsvarer DPI-mønsteret, der KRR-oppslaget returnerer *postkasseleverandørens* nøkkel, ikke innbyggerens egen.
+Nøkkeloppslaget blir gjort på organisasjonsnummer + prosess for mottakaren. For ein kommune som blir betent via KS, held registeret **sertifikatet til KS** for dei aktuelle prosessane. Same prosess for ein annan mottakar gir det eigne sertifikatet til mottakaren. Oppslaget treng dermed ikkje kjenne leveringsvegen separat. Kva sertifikat som blir returnert, følgjer av kombinasjonen organisasjonsnummer + prosess, ikkje av prosessen eller organisasjonsnummeret åleine.
 
-### DPH: til NHNs plattformsertifikat
+Dette svarar til DPI-mønsteret, der KRR-oppslaget returnerer nøkkelen til *postkasseleverandøren*, ikkje den eigne nøkkelen til innbyggjaren.
 
-DPH følger samme plattform-modell som DPF: innholdet krypteres til **NHNs plattformsertifikat**, ikke til fastlegens/EPJ-systemets eget. NHN er den betrodde plattformen i hjørne 4 (jf. [kap. 6d](06d-migrering-dph.md)).
+### DPH: til plattformsertifikatet til NHN
 
-### DPV: kryptert til Altinns plattformsertifikat
+DPH følgjer same plattformmodell som DPF. Innhaldet blir kryptert til **plattformsertifikatet til NHN**, ikkje til det eigne sertifikatet til fastlegen/EPJ-systemet. NHN er den betrudde plattforma i hjørne 4 (jf. [kap. 6d](06d-migrering-dph.md)).
 
-DPV har ikke innholdskryptering i dag. Transporten er sikret med TLS, men innholdet er ikke kryptert ende-til-ende. Meldingen går fra integrasjonspunktet via en Digdir-eid DPV-proxy til Altinn, og Altinn ser innholdet i klartekst når meldingen er mottatt. Beskyttelsen hviler på transportsikringen og på at både proxyen og Altinn er betrodde komponenter. Det fungerer fordi DPV i dag går gjennom Digdir-eid infrastruktur helt frem til Altinn, uten kommersielle mellomledd.
+### DPV: kryptert til plattformsertifikatet til Altinn
 
-Ved overgang til Peppol rutes meldingen via **aksesspunkt (hjørne 2/3)**, som er kommersielle tredjeparter, og ukryptert DPV ville da eksponert klarteksten for dem. Derfor **krypteres DPV til Altinns plattformsertifikat** i Peppol-modellen. Krypteringen termineres på Altinn-plattformen, og nøkkeloppslaget må returnere Altinns sertifikat for DPV-mottakere.
+DPV har ikkje innhaldskryptering i dag. Transporten er sikra med TLS, men innhaldet er ikkje kryptert ende-til-ende. Meldinga går frå integrasjonspunktet via ein Digdir-eigd DPV-proxy til Altinn, og Altinn ser innhaldet i klartekst når meldinga er motteken. Vernet kviler på transportsikringa og på at både proxyen og Altinn er betrudde komponentar. Det fungerer fordi DPV i dag går gjennom Digdir-eigd infrastruktur heilt fram til Altinn, utan kommersielle mellomledd.
+
+Ved overgang til Peppol blir meldinga ruta via **aksesspunkt (hjørne 2/3)**, som er kommersielle tredjepartar. Med ukryptert DPV ville dei kunne lese innhaldet i klartekst. Difor **blir DPV-meldingar som skal krypterast, krypterte til plattformsertifikatet til Altinn** i Peppol-modellen. Krypteringa blir terminert på Altinn-plattforma, og nøkkeloppslaget må returnere sertifikatet til Altinn for DPV-mottakarar.
 
 ## Nøkkeldistribusjon
 
-Avsenderen slår opp gjennom SR-light uansett, og SR-light henter nøkkelen fra registeret. Nøkkelregisteret er **Virksert** — samme mekanisme som i dag — besluttet i [ADR 0003](adr/0003-nokkeldistribusjon-utenfor-peppol.md), som også viser alternativene som ble vurdert og hvorfor de ble forkastet. Virksert vil trolig trenge noe videreutvikling for målmodellen, blant annet bedre støtte for selvbetjening.
+Avsendaren slår opp gjennom SR-light uansett, og SR-light hentar nøkkelen frå registeret. Nøkkelregisteret er **CertPub**, same mekanisme som i Peppol Payment-domenet ([ADR 0003](adr/0003-nokkeldistribusjon-utanfor-peppol.md)). ADR-en viser òg alternativa som vart vurderte. Korleis CertPub skal brukast for meldingstenestene i praksis, må avklarast i samarbeid med Payment-domenet.
+
+Blir ikkje CertPub eit reelt alternativ, blir **Virksert** vidareført. Virksert vil då truleg trenge noko vidareutvikling for målarkitekturen, mellom anna betre støtte for sjølvbetening.
 
 ## Post-kvantesikker kryptering (PQC)
 
-En tilstrekkelig stor kvantedatamaskin vil kunne bryte RSA, som i dag brukes til å kryptere engangsnøkkelen til mottakeren. AES-256, som krypterer selve innholdet, regnes fortsatt som robust. Trusselen er likevel aktuell allerede nå: den som lagrer krypterte meldinger i dag, kan dekryptere dem når kvantedatamaskinen finnes («lagre nå, dekryptere senere»). Meldingstjenestene frakter innhold som skal være konfidensielt i mange år, som taushetsbelagt og helseopplysninger. [NSM](https://nsm.no/kvantemigrasjon) oppfordrer derfor virksomheter til å ha tatt hånd om kvantetrusselen innen 2030.
+Ei tilstrekkeleg stor kvantedatamaskin vil kunne bryte RSA, som i dag blir brukt til å kryptere eingongsnøkkelen til mottakaren. AES-256, som krypterer sjølve innhaldet, blir framleis rekna som robust.
 
-**Vi ser bare på ende-til-ende-krypteringen.** PQC i transporten mellom aksesspunktene (AS4) og i HTTPS styres av Peppol og aksesspunktleverandørene og er utenfor vårt omfang. Transportsikring beskytter heller ikke mot at aksesspunktene ser innholdet.
+Trusselen er likevel aktuell alt no: den som lagrar krypterte meldingar i dag, kan dekryptere dei når kvantedatamaskina finst («lagre no, dekryptere seinare»). Meldingstenestene fraktar innhald som skal vere konfidensielt i mange år, som taushetsbelagt og helseopplysningar. [NSM](https://nsm.no/kvantemigrasjon) oppmodar difor verksemder om å ha teke hand om kvantetrusselen innan 2030.
 
-[ADR 0016](adr/0016-pqc-for-ende-til-ende-kryptering.md) (*Foreslått*) beholder CMS, men bytter RSA-OAEP ut med den post-kvantesikre nøkkelinnkapslingen ML-KEM ([FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)), slik det er standardisert for CMS i [RFC 9629](https://www.rfc-editor.org/rfc/rfc9629.html) og [RFC 9936](https://www.rfc-editor.org/rfc/rfc9936.html). Formatet og lagdelingen er de samme som i dag, med CMS rundt ASiC-E ([ADR 0009](adr/0009-forretningsmeldingen-ligger-i-asic-containeren.md)).
+**Vi ser på ende-til-ende-krypteringa, ikkje på transporten.** PQC i transporten mellom aksesspunkta (AS4) og i HTTPS blir styrt av Peppol og aksesspunktleverandørane og er utanfor omfanget vårt. Transportsikring vernar heller ikkje mot at aksesspunkta ser innhaldet.
 
-**Kryptosmidighet.** CMS er selvbeskrivende: algoritmene står som identifikatorer i selve meldingen, så mottakeren ser hvilken algoritme som er brukt. Det gir rom for å bytte algoritme uten å endre formatet. Avsenderen velger algoritme ut fra hvilken krypteringsnøkkel mottakeren har publisert i nøkkelregisteret, og overgangen kan dermed skje mottaker for mottaker. Det som må gjøres på nytt ved et senere bytte, er å publisere nye nøkler, ikke å endre meldingsformatet. Én begrensning: en melding som er kryptert både til en RSA-nøkkel og til en ML-KEM-nøkkel, er ikke sterkere enn RSA-delen.
+[ADR 0016](adr/0016-post-kvantesikker-ende-til-ende-kryptering.md) beheld CMS, men byter ut RSA-OAEP med den post-kvantesikre nøkkelinnkapslinga ML-KEM ([FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)). Det er standardisert for CMS i [RFC 9629](https://www.rfc-editor.org/rfc/rfc9629.html) og [RFC 9936](https://www.rfc-editor.org/rfc/rfc9936.html). Formatet og lagdelinga er dei same som i dag, med CMS rundt ASiC-E ([ADR 0027](adr/0027-asic-e-som-dokumentpakke.md), [ADR 0028](adr/0028-cms-for-ende-til-ende-kryptering.md), [ADR 0009](adr/0009-forretningsmeldinga-ligg-i-asic-containeren.md)).
 
-Hvilken algoritme, hvilket parametersett og om det skal være en hybrid løsning, er fortsatt åpent (jf. [åpent spørsmål #4](07-aapne-sporsmaal.md)). Det samme gjelder post-kvantesikre signaturer.
+**Kryptosmidigheit.** CMS er sjølvskildrande: algoritmane står som identifikatorar i sjølve meldinga, så mottakaren ser kva algoritme som er brukt. Det gir rom for å byte algoritme utan å endre formatet. Avsendaren vel algoritme ut frå kva krypteringsnøkkel mottakaren har publisert i nøkkelregisteret, og overgangen kan dermed skje mottakar for mottakar. Det som må gjerast på nytt ved eit seinare byte, er å publisere nye nøklar, ikkje å endre meldingsformatet.
+
+Éi avgrensing: ei melding som er kryptert både til ein RSA-nøkkel og til ein ML-KEM-nøkkel, er ikkje sterkare enn RSA-delen.
+
+Tre ting blir avgjorde i spesifikasjonsrepoet (jf. [ADR 0016](adr/0016-post-kvantesikker-ende-til-ende-kryptering.md)): parametersettet, om det skal vere ei hybrid løysing, og om innhaldskrypteringa skal gå frå AES-CBC til AES-GCM. Post-kvantesikre signaturar tek vi på eit seinare tidspunkt ([ADR 0024](adr/0024-post-kvantesikre-signaturar.md)).
 
 ## Meldingsflyt
 
@@ -94,88 +104,88 @@ Hvilken algoritme, hvilket parametersett og om det skal være en hybrid løsning
 
 ```mermaid
 sequenceDiagram
-    participant F as Avsender hjørne 1
+    participant F as Avsendar hjørne 1
     participant REG as SR-light
     participant AP as Aksesspunkt hjørne 2 og 3
-    participant V as Mottakervirksomhet hjørne 4
-    F->>REG: Slår opp leveringsvei og nøkkel
-    REG-->>F: Mottakers deltaker-ID og eget sertifikat
-    F->>F: Krypter innholdet (CMS)
-    F->>AP: Send kryptert innhold
-    Note over AP: Ser kun metadata for ruting
-    AP->>V: Lever kryptert innhold
-    V->>V: Dekrypter med egen privat nøkkel
+    participant V as Mottakarverksemd hjørne 4
+    F->>REG: Slår opp leveringsveg og nøkkel
+    REG-->>F: Deltakar-ID og eige sertifikat til mottakaren
+    F->>F: Krypter innhaldet (CMS)
+    F->>AP: Send kryptert innhald
+    Note over AP: Ser metadata for ruting, ikkje innhaldet
+    AP->>V: Lever kryptert innhald
+    V->>V: Dekrypter med eigen privat nøkkel
 ```
 
 ### DPF
 
 ```mermaid
 sequenceDiagram
-    participant F as Avsender hjørne 1
+    participant F as Avsendar hjørne 1
     participant REG as SR-light
     participant AP as Aksesspunkt hjørne 2 og 3
     participant KS as KS SvarUt hjørne 4
     participant K as Kommune
-    F->>REG: Slår opp leveringsvei og nøkkel
-    REG-->>F: Kommunens deltaker-ID og KS' plattformsertifikat
-    F->>F: Krypter innholdet (CMS)
-    F->>AP: Send kryptert innhold
-    Note over AP: Ser kun metadata for ruting
-    AP->>KS: Lever kryptert innhold
-    KS->>KS: Dekrypter med plattformens nøkkel
-    KS->>K: Videre levering (SvarInn / utskrift)
+    F->>REG: Slår opp leveringsveg og nøkkel
+    REG-->>F: Deltakar-ID til kommunen og plattformsertifikatet til KS
+    F->>F: Krypter innhaldet (CMS)
+    F->>AP: Send kryptert innhald
+    Note over AP: Ser metadata for ruting, ikkje innhaldet
+    AP->>KS: Lever kryptert innhald
+    KS->>KS: Dekrypter med nøkkelen til plattforma
+    KS->>K: Vidare levering (SvarInn / utskrift)
 ```
 
 ### DPH
 
 ```mermaid
 sequenceDiagram
-    participant F as Avsender hjørne 1
+    participant F as Avsendar hjørne 1
     participant REG as SR-light
-    participant AP2 as Avsenders aksesspunkt (hjørne 2)
-    participant NHN as NHN-siden (aksesspunkt eller komponent etter det)
+    participant AP2 as Aksesspunktet til avsendaren (hjørne 2)
+    participant AP3 as Aksesspunktet til NHN (hjørne 3)
+    participant NHN as Adapter
     participant L as Fastlege / EPJ
-    F->>REG: Slår opp leveringsvei og nøkkel
-    REG-->>F: NHNs deltaker-ID og plattformsertifikat
-    F->>F: Krypter innholdet (CMS)
-    F->>AP2: Send kryptert innhold
-    Note over AP2: Ser kun metadata for ruting
-    AP2->>NHN: AS4
-    NHN->>NHN: Verifiser og dekrypter med plattformens nøkkel
-    NHN->>L: Videre levering til EPJ
+    F->>REG: Slår opp leveringsveg og nøkkel
+    REG-->>F: Deltakar-ID og plattformsertifikat til NHN
+    F->>F: Krypter innhaldet (CMS)
+    F->>AP2: Send kryptert innhald
+    Note over AP2: Ser metadata for ruting, ikkje innhaldet
+    AP2->>AP3: AS4
+    AP3->>NHN: Lever kryptert innhald
+    NHN->>NHN: Verifiser og dekrypter med nøkkelen til plattforma
+    NHN->>L: Vidare levering til EPJ
 ```
 
 ### DPV
 
-Uten innholdskryptering i dag (bare transportkryptert til Altinn), men i Peppol-modellen krypteres DPV til Altinns plattformsertifikat, siden meldingen da rutes via kommersielle aksesspunkt. Altinn dekrypterer og viser innholdet i innboksen.
+DPV har ikkje innhaldskryptering i dag: transporten til Altinn er kryptert, innhaldet ikkje. I Peppol-modellen blir meldingar som skal krypterast, krypterte til plattformsertifikatet til Altinn, sidan meldinga då blir ruta via kommersielle aksesspunkt. Altinn dekrypterer og viser innhaldet i innboksen.
 
 ```mermaid
 sequenceDiagram
-    participant F as Avsender hjørne 1
+    participant F as Avsendar hjørne 1
     participant REG as SR-light
     participant AP as Aksesspunkt hjørne 2 og 3
-    participant A as Altinn hjørne 4
-    participant V as Altinn melding
-    F->>REG: Slår opp leveringsvei og nøkkel
-    REG-->>F: Altinns deltaker-ID og plattformsertifikat
-    F->>F: Krypter innholdet (CMS)
-    F->>AP: Send kryptert innhold
-    Note over AP: Ser bare metadata for ruting
-    AP->>A: Lever kryptert innhold
-    A->>A: Dekrypter med plattformens nøkkel
-    A->>V: Vises i Altinn-innboksen
+    participant A as Altinn Melding Proxy
+    participant V as Altinn Melding hjørne 4
+    F->>REG: Slår opp leveringsveg og nøkkel
+    REG-->>F: Deltakar-ID og plattformsertifikat til Altinn
+    F->>F: Krypter innhaldet (CMS)
+    F->>AP: Send kryptert innhald
+    Note over AP: Ser metadata for ruting, ikkje innhaldet
+    AP->>A: Lever kryptert innhald
+    A->>A: Dekrypter med nøkkelen til plattforma
+    A->>V: Lever til innboksen
 ```
 
-## Vurderte alternativer vi har gått bort fra
+## Vurderte alternativ vi har gått bort frå
 
-Underveis har vi vurdert to andre måter å distribuere mottakerens krypteringsnøkkel på, og gått bort fra begge.
+Andre måtar å distribuere krypteringsnøkkelen til mottakaren på er vurderte. Kva dei er, og kvifor dei ikkje er valde, står i [ADR 0003](adr/0003-nokkeldistribusjon-utanfor-peppol.md).
 
-**Nøkkel i SMP Extension-element.** Tanken var å legge krypteringssertifikatet i `Extension`-elementet i SMP-en, slik at ett SMP-oppslag ga både leveringsadresse og nøkkel. Vi gikk bort fra det fordi Peppol-spesifikasjonen krever at extensions skal kunne *ignoreres* av enhver klient — man kan derfor ikke bygge en påkrevd, interoperabel nøkkeldistribusjon på det innenfor standard Peppol. Det ville dessuten kreve at alle SMP-/AP-leverandører støtter egendefinert innhold, at governance avklares med OpenPeppol, og nøkkelens tillit ville hvile på SMP-leverandørens signatur framfor en tydelig PKI-kjede. Ingen av presedensene gjør dette heller: DPI legger nøkkelen i KRR, og Payment-domenet bygde CertPub som en egen løsning.
-
-**Sertifikatutsteders kataloger (LDAP).** Her skulle avsenderen hente mottakerens virksomhetssertifikat direkte fra Buypass’/Commfides’ LDAP-kataloger. Vi gikk bort fra det fordi et oppslag ikke entydig sier *hvilket* sertifikat som er riktig for meldingsmottak (en virksomhet kan ha flere), det er to kataloger å forholde seg til, og det finnes ingen kobling til mottakerens kapabiliteter. Viktigst: det dekker bare ekte E2E (DPO). For de plattform-terminerte tjenestene (DPF/DPH) skal det krypteres til *plattformens* sertifikat, og et oppslag på mottakerens organisasjonsnummer gir da feil sertifikat. LDAP kan på sin høyde være en råkilde bak et register (alt. A), ikke en oppslagsmekanisme avsenderen forholder seg direkte til.
+Andre format for ende-til-ende-kryptering er òg vurderte, mellom anna Messaging Layer Security (MLS). Dei står i [ADR 0028](adr/0028-cms-for-ende-til-ende-kryptering.md). Messaging Layer Security er ikkje det same som Message Level Status (MLS) i Peppol.
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Ende-til-ende-sikkerhet](04-ende-til-ende-sikkerhet.md) | [Innhold](index.md) | [Neste: Integritet ende-til-ende →](04b-integritet.md) |
+| [← Førre: Ende-til-ende-sikkerheit](04-ende-til-ende-sikkerheit.md) | [Innhald](index.md) | [Neste: Integritet ende-til-ende →](04b-integritet.md) |

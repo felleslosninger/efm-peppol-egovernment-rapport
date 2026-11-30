@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/05-meldingsdefinisjon.html
-ingested: 2026-10-12
-sha256: 3a8c15d963c01c647aaca43a62eb0dc0a93f9a9141ec04f0268a94e95f79652c
+ingested: 2026-11-30
+sha256: f41b66e40007d0d6304a86d801902804e7ce9de0717b9c7862ca012944b3be27
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,95 +9,129 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Integritet ende-til-ende](04b-integritet.md) | [Innhold](index.md) | [Neste: Kvitteringer og statuser →](05a-kvitteringer-og-statuser.md) |
+| [← Førre: Integritet ende-til-ende](04b-integritet.md) | [Innhald](index.md) | [Neste: Kvitteringar og statusar →](05a-kvitteringar-og-statusar.md) |
 
 # 5. Meldingsdefinisjon
 
-Dette kapittelet beskriver de **arkitektoniske prinsippene** for meldingsdefinisjonen. De detaljerte spesifikasjonene (konkrete prosesser og dokumenttyper, feltdefinisjoner, og hva arkivmeldingen eventuelt erstattes med) defineres i et eget spesifikasjonsrepo: [felleslosninger/efm-peppol-meldingsformat](https://github.com/felleslosninger/efm-peppol-meldingsformat).
+Dette kapittelet skildrar prinsippa for korleis meldingane er bygde opp. Dei detaljerte spesifikasjonane, med prosessar og dokumenttypar, feltdefinisjonar og kva som skal erstatte arkivmeldinga, blir definerte i eit eige spesifikasjonsrepo: [felleslosninger/efm-peppol-meldingsformat](https://github.com/felleslosninger/efm-peppol-meldingsformat).
 
-## Innhold
+## Innhald
 
-* [Fra dagens situasjon til mer standardiserte prosesser](05-meldingsdefinisjon.md#Fra%20dagens%20situasjon%20til%20mer%20standardiserte%20prosesser)
-* [Prinsipp: konvolutt og nyttelast](05-meldingsdefinisjon.md#Prinsipp%20konvolutt%20og%20nyttelast)
-* [Foreslått meldingsstruktur](05-meldingsdefinisjon.md#Foresl%C3%A5tt%20meldingsstruktur)
+* [Frå dagens situasjon til meir standardiserte prosessar](05-meldingsdefinisjon.md#Fr%C3%A5%20dagens%20situasjon%20til%20meir%20standardiserte%20prosessar)
+* [Prinsipp: konvolutt og forretningsmelding](05-meldingsdefinisjon.md#Prinsipp%20konvolutt%20og%20forretningsmelding)
+* [Føreslått meldingsstruktur](05-meldingsdefinisjon.md#F%C3%B8resl%C3%A5tt%20meldingsstruktur)
 * [AdministrativeMessage](05-meldingsdefinisjon.md#AdministrativeMessage)
-* [Finkornet (utvidet) adressering](05-meldingsdefinisjon.md#Finkornet%20%28utvidet%29%20adressering)
-* [Prosess- og dokumenttypeidentifikatorer](05-meldingsdefinisjon.md#Prosess-%20og%20dokumenttypeidentifikatorer)
+* [Finkorna (utvida) adressering](05-meldingsdefinisjon.md#Finkorna%20%28utvida%29%20adressering)
+* [Prosess- og dokumenttypeidentifikatorar](05-meldingsdefinisjon.md#Prosess-%20og%20dokumenttypeidentifikatorar)
 
-## Fra dagens situasjon til mer standardiserte prosesser
+## Frå dagens situasjon til meir standardiserte prosessar
 
-I dag tilbyr eFormidling et knippe prosesser og dokumenttyper: saksbehandling og taushetsbelagt saksbehandling (begge med `arkivmelding`), digital post til virksomhet (DPV), og avtalt meldingsutveksling, pluss kvitterings-/statusmeldinger. Arkivmeldingen er definert som et NOARK-subsett, mens «avtalt» ikke har en felles, dokumentert definisjon og kan bære vilkårlig bilateralt avtalt innhold.
+I dag har eFormidling eFormidling-prosessar og eFormidling-dokumenttypar:
 
-Ved overgangen til Peppol er målet å standardisere: i stedet for et generisk «avtalt»-alternativ som ikke er nærmere spesifisert, modelleres spesialbehov som egne, veldefinerte prosesser med egne dokumenttyper. Minste felles multiplum er en generell saksbehandlings-prosess.
+* saksbehandling og taushetsbelagt saksbehandling, som begge brukar `arkivmelding`
+* digital post til verksemder (DPV)
+* avtalt meldingsutveksling
+* kvitteringar og statusmeldingar
 
-## Prinsipp: konvolutt og nyttelast
+Arkivmeldinga er definert som eit utval av Noark. «Avtalt» har derimot ingen felles, dokumentert definisjon og kan bere kva innhald som helst som partane har avtalt seg imellom.
 
-Dagens forretningsmelding `arkivmelding` blander sammen generisk adressering og **meldingstjeneste-spesifikke** instruksjoner: `arkivmelding.sikkerhetsnivaa` og `arkivmelding.dpf.forsendelseType` (kun KS SvarUt), og `arkivmelding.dpv.varselType`/`varselTekst`/… (kun Altinn). Feltene ignoreres avhengig av hvilken meldingstjeneste mottakeren bruker, og integrasjonspunktet må «berike og transformere» meldingen til hver meldingstjeneste (arkivmelding ↔ Altinn / KS SvarUt). Det er tjenestespesifikk kobling som ikke hører hjemme i en generisk Peppol-modell.
+Dagens meldingsformat blir støtta over Peppol frå starten, inkludert arkivmeldinga med felta for bestemte tenester. Overgangen ventar dermed ikkje på at nye prosessar og dokumenttypar er spesifiserte ([ADR 0036](adr/0036-dagens-meldingsformat-over-peppol.md)).
 
-Forslaget skiller de to lagene:
+Nye, standardiserte meldingar blir definerte i eit eige arbeid som kan gå parallelt. Målet med dei er at særskilde behov blir eigne, veldefinerte prosessar med eigne dokumenttypar, i staden for eit generelt «avtalt»-alternativ. Det felles grunnlaget er ein generell saksbehandlingsprosess.
 
-* **Konvolutten (AdministrativeMessage)** er lik for alle tjenester og samler det signerte meldingshodet og dokumentpakken i én payload — og ikke noe annet ([ADR 0005](adr/0005-administrativemessage-som-felles-peppol-konvolutt.md)). **Det signerte meldingshodet (JWT)** bærer den **tjenestenøytrale** informasjonen om sendingen: hvem meldingen faktisk er fra og til, inkludert finkornet adressering hos avsender og mottaker (jf. [Finkornet (utvidet) adressering](05-meldingsdefinisjon.md#Finkornet%20%28utvidet%29%20adressering)), autentisering og autorisasjon, prioritet, instruksjoner til mottaksplattformen (sikkerhetsnivå), referanser og statusinformasjon ([ADR 0007](adr/0007-innholdet-i-det-signerte-meldingshodet.md)). Hjørne 4 (Altinn / FIKS / fagsystem) plukker det som er relevant for sin plattform.
-* **Nyttelasten** er det faktiske forretningsdokumentet og varierer med dokumenttypen.
+## Prinsipp: konvolutt og forretningsmelding
 
-## Foreslått meldingsstruktur
+I dag blandar arkivmeldinga saman generell adressering og instruksjonar som gjeld bestemte meldingstenester:
 
-Ytterst ligger Peppols **Standard Business Document (SBD)**, selve «konvolutten». Den har to sidestilte deler: et **rutingshode (SBDH)** med `sender`/`receiver`, dokumenttype-ID og prosess-ID som aksesspunktene ruter på, og en **payload**. SBD-en med SBDH-en er Peppol-standard og kan ikke endres.
+* `arkivmelding.sikkerhetsnivaa`
+* `arkivmelding.dpf.forsendelseType`, som KS SvarUt brukar
+* `arkivmelding.dpv.*`-felta, som Altinn brukar, til dømes `varselType` og `varselTekst`
 
-Payloaden er vår eGovernment-del: **AdministrativeMessage**, som omslutter det signerte meldingshodet (JWT) og den krypterte **dokumentpakken**. Dokumentpakken (ASiC-E) inneholder nyttelasten, dokumentene og ASiC-signaturen. Peppol leser bare rutingshodet (SBDH) og frakter payloaden videre uten å tolke den.
+Felta blir ignorerte når mottakaren brukar ei anna meldingsteneste. Integrasjonspunktet må berike meldinga og gjere ho om til formatet til Altinn eller KS SvarUt.
 
-Den konkrete XML-strukturen for AdministrativeMessage og det endelige innholdet og formatet på det signerte meldingshodet ligger i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat) — innholdet i meldingshodet er ikke besluttet på feltnivå, bare hvilke typer informasjon det skal bære ([ADR 0007](adr/0007-innholdet-i-det-signerte-meldingshodet.md)).
+Slik kopling til bestemte tenester høyrer ikkje heime i ein generell Peppol-modell. Arkivmeldinga og dei andre meldingsformata frå i dag blir likevel støtta over Peppol til dei nye meldingane er på plass ([ADR 0036](adr/0036-dagens-meldingsformat-over-peppol.md)).
 
-**JWT-en som autentisering og autorisasjon hos mottaker.** Det signerte meldingshodet er signert med avsenders virksomhetssertifikat og bærer Maskinporten-tokenet (jf. [kap. 4b](04b-integritet.md#Signert%20meldingshode%20%28JWT%29)). Det vil dermed også kunne fungere som **autentisering og autorisasjon overfor systemene som skal motta meldingen**: siden JWT-en beviselig kommer fra den reelle avsenderen, kan mottakersystemet verifisere avsenderens identitet (signaturen) og sendetillatelse (tokenet) direkte fra meldingen.
+På sikt skil forslaget mellom to lag:
 
-| Del | Brukes av | Formål |
+* **Konvolutten** er lik for alle tenestene. Han består av AdministrativeMessage, som samlar det signerte meldingshovudet og dokumentpakka ([ADR 0005](adr/0005-administrativemessage-som-payload-i-peppol.md)). Meldingshovudet ber informasjonen om sendinga, og han er den same uansett teneste ([ADR 0007](adr/0007-innhaldet-i-det-signerte-meldingshovudet.md)). Mottakaren eller plattforma i hjørne 4, til dømes Altinn, KS eller eit fagsystem, brukar det som er relevant for henne.
+* **Forretningsmeldinga** er sjølve forretningsdokumentet og varierer med dokumenttypen.
+
+## Føreslått meldingsstruktur
+
+Ytst ligg Standard Business Document (SBD) frå Peppol. Det har to delar: eit rutingshovud (SBDH) med avsendar, mottakar, dokumenttype og prosess, som aksesspunkta rutar på, og ein payload. SBD-en og SBDH-en er Peppol-standard og kan ikkje endrast. Aksesspunkta les rutingshovudet og fraktar payloaden vidare utan å tolke han.
+
+Payloaden er den delen eGovernment definerer. Han er ein AdministrativeMessage, som omsluttar det signerte meldingshovudet (JWT) og dokumentpakka. Dokumentpakka er ein ASiC-E-container ([ADR 0027](adr/0027-asic-e-som-dokumentpakke.md)) med forretningsmeldinga, vedlegga og signaturen, og ho er kryptert når meldinga skal krypterast.
+
+Meldingshovudet er signert med verksemdssertifikatet til avsendaren og ber Maskinporten-tokenet (jf. [kap. 4b](04b-integritet.md#Signert%20meldingshovud%20%28JWT%29)). Mottakaren kan difor bruke det til å autentisere og autorisere avsendaren ([ADR 0012](adr/0012-autentisering-og-tilgangsstyring.md)). Signaturen viser kven avsendaren er, og tokenet viser at avsendaren har lov til å sende.
+
+| Del | Blir brukt av | Føremål |
 | --- | --- | --- |
-| **Peppol SBDH** | Hjørne 2 og 3 | Ruting mellom aksesspunktene |
-| **AdministrativeMessage** | Hjørne 1 til 4 | Konvolutt som samler meldingshode og dokumentpakke i én payload — ingen egne felt |
-| **Signert meldingshode (JWT)** | Hjørne 1 til 4 | Signert informasjon om sendingen: hvem den faktisk er fra og til (inkludert finkornet adressering hos avsender og mottaker), autentisering og autorisasjon, prioritet og instruksjoner til mottaksplattformen, referanser og statusinformasjon — lesbart for hjørne 2–4 før dekryptering og verifiserbart mot avsenders signatur |
-| **Dokumentpakke (ASiC-E)** | Hjørne 1 og 4 | Selve forretningsinnholdet |
+| **Rutingshovud (SBDH)** | Hjørne 2 og 3 | Ruting mellom aksesspunkta |
+| **AdministrativeMessage** | Hjørne 1 til 4 | Konvolutt som samlar meldingshovudet og dokumentpakka. Han har ingen eigne felt. |
+| **Signert meldingshovud (JWT)** | Hjørne 1 til 4 | Informasjon om sendinga: kven meldinga er frå og til, finkorna adressering, autentisering og autorisasjon, instruksjonar til mottaksplattforma, referansar og statusinformasjon. Hjørne 2, 3 og 4 kan lese han før dekryptering og kontrollere han mot signaturen til avsendaren. |
+| **Dokumentpakke (ASiC-E)** | Hjørne 1 og 4 | Forretningsinnhaldet, og finkorna adressering som ikkje skal vere synleg for mellomledd |
 
 ## AdministrativeMessage
 
-**AdministrativeMessage** er en XML som fungerer som **konvolutt/wrapper** rundt den signerte JWT-en og dokumentpakken. Den er **felles for alle tjenestene**. Mønsteret er hentet fra DPI, der signert forretningsmelding og dokumentpakke pakkes i en tilsvarende XML-melding kalt «Innbyggerpost».
+AdministrativeMessage er ein XML-konvolutt rundt det signerte meldingshovudet og dokumentpakka, og han er felles for alle tenestene. Mønsteret er henta frå DPI, der meldingshovudet og dokumentpakka blir pakka i ei tilsvarande XML-melding som heiter «Innbyggerpost».
 
-**Hvorfor en wrapper?** En SBD bærer bare én payload, men vi må levere to ting sammen: det signerte meldingshodet (JWT) og den krypterte dokumentpakken (ASiC-E). AdministrativeMessage løser dette ved å samle begge i én payload. Det er også alt den gjør: konvolutten har **ingen egne felt** — ingen ruting, adressering, prioritet, referanser eller annen metadata, og ingen klartekstkopi av det som står i meldingshodet ([ADR 0005](adr/0005-administrativemessage-som-felles-peppol-konvolutt.md)).
+Konvolutten trengst fordi eit SBD har plass til éin payload, medan meldinga består av to delar: meldingshovudet og dokumentpakka. Det er òg alt konvolutten gjer. Han har ingen eigne felt, verken for ruting, adressering, referansar eller anna metadata. Han har heller ingen kopi i klartekst av det som står i meldingshovudet ([ADR 0005](adr/0005-administrativemessage-som-payload-i-peppol.md)).
 
-**Metadata om sendingen ligger i det signerte meldingshodet.** All informasjon som hjørne 2, 3 og 4 skal kunne agere på uten å åpne innholdet — utvidet adressering, autentisering og autorisasjon, prioritet, instruksjoner til mottaksplattformen (sikkerhetsnivå), referanser og statusinformasjon — ligger i JWT-en, der den er integritetsbeskyttet av avsenders signatur (jf. [kap. 4b](04b-integritet.md#Signert%20meldingshode%20%28JWT%29)) og lesbar for mellomleddene før dekryptering ([ADR 0007](adr/0007-innholdet-i-det-signerte-meldingshodet.md)). Informasjonen er **tjenestenøytral** og erstatter dagens meldingstjeneste-spesifikke `dpv.*`/`dpf.*`/`sikkerhetsnivaa`-felt; instruksjoner som sikkerhetsnivå tolkes bare av de mottaksplattformene de er relevante for. Sensitivt innhold hører derimot ikke i meldingshodet — det ligger i den krypterte dokumentpakken. Endelig innhold, feltnavn og format på meldingshodet er ikke besluttet; det defineres i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat).
+Metadata om sendinga ligg difor i meldingshovudet. Det gjeld alt som hjørne 2, 3 og 4 skal kunne bruke utan å opne innhaldet ([ADR 0007](adr/0007-innhaldet-i-det-signerte-meldingshovudet.md)), til dømes:
 
-## Finkornet (utvidet) adressering
+* finkorna adressering
+* autentisering og autorisasjon
+* instruksjonar til mottaksplattforma, som sikkerheitsnivå
+* referansar og statusinformasjon
 
-Peppol adresserer på virksomhetsnivå (`0192:orgnr`) og ruter til mottakerens aksesspunkt. Ofte holder det, men noen ganger skal meldingen helt frem til en bestemt avdeling, enhet eller sak inne hos mottaker — eller til en fastlege (HER-id) eller innbygger (fødselsnummer) bak NHNs deltaker-ID, eller en tjenesteeier bak Altinns eller KS’ deltaker-ID. **Den finkornede adresseringen uttrykkes da på meldingsnivå, som standardiserte felt i det signerte meldingshodet (JWT)**, ved siden av `originalSender`/`finalRecipient`, og tolkes av mottaker eller mottaksplattform ved levering. Peppol-adressen i SBDH-en forblir alltid på virksomhetsnivå. Beslutningen er nedfelt i [ADR 0006](adr/0006-finkornet-adressering-paa-meldingsnivaa.md).
+Signaturen til avsendaren vernar informasjonen mot endringar (jf. [kap. 4b](04b-integritet.md#Signert%20meldingshovud%20%28JWT%29)), og mellomledda kan lese han før dekryptering.
 
-For at et mellomledd (hjørne 3 eller en mottaksplattform) skal kunne rute på feltet, må det kunne lese det før dekryptering. Samtidig kan alt som er lesbart for mellomledd endres underveis, så feltet må være integritetsbeskyttet for at mottaker skal oppdage eventuell manipulering (jf. [kap. 4b](04b-integritet.md)). JWT-en oppfyller begge krav: payloaden er kodet, ikke kryptert, og dermed lesbar for hjørne 2–4, og hele hodet er signert av avsender med virksomhetssertifikatet. Skal feltet tolkes likt på tvers av virksomheter, må selve feltet standardiseres — verdiene eier derimot mottakeren eller mottaksplattformen (avdelingskode, tjenesteeier, HER-id, fødselsnummer). Feltnavn og verdiformat defineres i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat). Å legge den finkornede adresseringen på meldingsnivå krever ingen endringer i Peppol-standarden, og gir fleksibilitet ved at mottakeren kan legge til eller endre interne destinasjoner (avdelinger, enheter, saker) uten å registrere dem i SML/SMP eller endre Peppol-adressen.
+Informasjonen i meldingshovudet er den same uansett teneste. På sikt skal han erstatte dagens felt for bestemte tenester, som `dpv.*`, `dpf.*` og `sikkerhetsnivaa`. Så lenge arkivmeldinga blir brukt, ligg desse felta der òg ([ADR 0036](adr/0036-dagens-meldingsformat-over-peppol.md)). Ei mottaksplattform brukar dei instruksjonane som gjeld henne, og ignorerer resten. For Digital DPV avheng det av [ADR 0035](adr/0035-prosess-og-dokumenttype-for-digital-dpv.md) om vala for varsling blir verande i dokumenttypen.
 
-For eksempel kan en melding adresseres til en kommunes organisasjonsnummer på Peppol-nivå, mens den finkornede adresseringen angir at den skal til byggesaksavdelingen. Peppol ruter til kommunens aksesspunkt, og kommunens eget system fordeler meldingen videre internt basert på feltet.
+Sensitivt innhald høyrer ikkje heime i meldingshovudet, men i dokumentpakka.
 
-**Også på avsendersiden.** Finkornet adressering kan angis på samme måte for avsenderen: hvilket avgiversystem eller hvilken enhet bak avsenderens deltaker-ID meldingen kommer fra. Flere avgiversystemer kan dele samme deltaker-ID og aksesspunkt, og trenger å kjenne igjen sine egne meldinger, kvitteringer og svar, mens mottakeren trenger en signert opprinnelsesenhet å svare til. Kvitteringer, statuser og svar må derfor bære feltene tilbake. Dette er også det som gjør at et eget «kanal»-felt ikke trengs i formatet (ADR 0001). Avsendersidens finkornede adressering er *ikke* det samme som «på vegne av»-skillet mellom databehandler og avsendervirksomhet, som fortsatt er åpent (jf. [åpent spørsmål #5](07-aapne-sporsmaal.md)).
+Kva felt meldingshovudet skal ha, og kva format dei skal ha, blir definert i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat).
 
-**Konsekvenser å være klar over.** Avsenderen må vite hvilke verdier mottakeren forstår — det finnes ikke noe oppslag for dette i Peppol, og en ugyldig verdi oppdages først hos hjørne 4. Feltet er dessuten lesbart for aksesspunktene, og for DPH kan det være et fødselsnummer: personopplysninger utenfor det krypterte innholdet, som må vurderes særskilt.
+## Finkorna (utvida) adressering
 
-**Presedens i Peppol (BIS).** BIS-formatene bygger på det samme skillet. I en Peppol-faktura er `cbc:EndpointID` ([BT-49](https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/cac-AccountingCustomerParty/cac-Party/cbc-EndpointID/)) leveringsadressen på virksomhetsnivå (med obligatorisk EAS-`schemeID`, f.eks. `0192`), mens intern ruting hos mottaker gjøres av det dokumentinterne feltet `cbc:BuyerReference` ([BT-10](https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/cbc-BuyerReference/)). EndpointID svarer omtrent til vår SBDH-`receiver`, og BuyerReference til den finkornede adresseringen i det signerte meldingshodet. Finkornetheten ligger altså i dokumentfeltet, ikke i adressen.
+Peppol adresserer på verksemdsnivå (`0192:orgnr`) og rutar til aksesspunktet til mottakaren. Som regel er det nok. Somme tider skal meldinga likevel heilt fram til ei bestemt avdeling, eit system eller ei sak hos mottakaren. Ho kan òg skulle til ein fastlege (HER-id) eller ein innbyggjar (fødselsnummer) bak deltakar-ID-en til NHN.
 
-### Alternativer som har vært vurdert
+Då blir den finkorna adresseringa oppgitt på meldingsnivå ([ADR 0006](adr/0006-plassering-av-finkorna-adressering.md)). Ho ligg som standardiserte felt i det signerte meldingshovudet eller kryptert i dokumentpakka, ved sida av avsendar og mottakar. Mottakaren eller mottaksplattforma tolkar ho ved levering. Peppol-adressa i SBDH-en er alltid på verksemdsnivå.
 
-**Utvide selve Peppol-adressen.** Bygge avdeling/enhet inn i Peppol-deltakeridentifikatoren, slik at adressering og ruting skjer i samme lag. En deltaker-ID består av en ISO 6523-kode (ICD) og en verdi; `0192` betyr *norsk organisasjonsnummer*, og en `0192`-verdi må være et gyldig orgnr, så `0192:<orgnr>:<avdeling>` avvises i scheme-valideringen. Det finnes ikke noe passende skjema i dag: GLN (`0088`, GS1) er innrettet mot vareflyt og betalt medlemskap, ikke saksbehandling. Finland har en presedens (OVT-tunnus, opprinnelig `0037`/FI:OVT, nå `0216`), med en valgfri suffiks som kan peke på en enhet i organisasjonen, men noen tilsvarende norsk ordning finnes ikke og måtte standardiseres mot OpenPeppol. Hver finkornet destinasjon måtte dessuten registreres som egen SML/SMP-oppføring, med tilhørende forvaltning, og intern organisasjonsstruktur ville eksponeres i felles register.
+Skal hjørne 3 eller ei mottaksplattform kunne rute på feltet, må dei kunne lese det før dekryptering. Det mellomledd kan lese, kan dei òg endre. Feltet må difor vere integritetsverna, slik at mottakaren oppdagar om det er endra (jf. [kap. 4b](04b-integritet.md)).
 
-Å utvide Peppol-adressen **utelukker ikke meldingsnivå**. De kan kombineres: en grov oppdeling kan ligge i Peppol-adressen (ruting mellom aksesspunkt, f.eks. til riktig etat, eventuelt med eget aksesspunkt per enhet), mens finere adressering fortsatt ligger på meldingsnivå og tolkes internt hos mottaker.
+Meldingshovudet oppfyller begge krava. Innhaldet er koda, ikkje kryptert, så hjørne 2, 3 og 4 kan lese det. Heile hovudet er signert av avsendaren med verksemdssertifikatet.
 
-**Benytte Peppol-dokumenttyper og -prosesser.** Uttrykke destinasjonen som en egen prosess/dokumenttype registrert i SMP, slik at den blir en del av kapabilitetsoppslaget i stedet for et eget adressefelt (DPI skiller slik mellom digital post og utskrift). Dette kan brukes der det passer problemet, altså når destinasjonen svarer til en distinkt, gjenbrukbar variant som mottakeren annonserer som kapabilitet, og som avsenderen kan slå opp i SMP før sending. Som generell finkornet adressering skalerer det dårlig: mange identifikatorer blir et forvaltningsproblem i SMP.
+Finkorna adressering som ikkje skal vere synleg for mellomledd, til dømes fødselsnummer og HER-id, kan i staden liggje kryptert i dokumentpakka. Då kan ho først lesast og brukast til ruting i hjørne 4, etter dekryptering.
 
-**Felt bare i AdministrativeMessage-konvolutten.** Den finkornede adressen legges i klartekst i konvolutten, uten signatur — enkelt å lese for alle mellomledd. Forkastet fordi et kompromittert eller feilende aksesspunkt da kan endre feltet uten at mottaker oppdager det (jf. [kap. 4b](04b-integritet.md)); konvolutten har dessuten ingen egne felt overhodet ([ADR 0005](adr/0005-administrativemessage-som-felles-peppol-konvolutt.md)).
+Skal feltet tolkast likt hos alle, må sjølve feltet standardiserast. Verdiane, som avdelingskode, organisasjonsnummer, HER-id eller fødselsnummer, er det mottakaren eller mottaksplattforma som bestemmer. Feltnamn og verdiformat blir definerte i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat).
 
-**Felt bare inne i dokumentpakken.** Adressen legges i forretningsmeldingen i ASiC-E-pakken, som i dagens arkivmelding — ende-til-ende-beskyttet sammen med innholdet. Forkastet fordi pakken er kryptert, så verken aksesspunkt eller mottaksplattform kan rute på feltet før dekryptering, og fordi det binder adresseringen til den enkelte forretningsmeldingen i stedet for å være felles for alle tjenestene.
+Løysinga krev ingen endringar i Peppol-standarden. Mottakaren kan leggje til eller endre interne adresser, som avdelingar, system og saker, utan å registrere dei i SML/SMP eller endre Peppol-adressa.
 
-## Prosess- og dokumenttypeidentifikatorer
+Ei melding kan til dømes adresserast til organisasjonsnummeret til ein kommune i Peppol, medan den finkorna adresseringa seier at ho skal til byggjesaksavdelinga. Peppol rutar meldinga til aksesspunktet til kommunen, og systemet til kommunen fordeler ho vidare internt ut frå feltet.
 
-Eksisterende forretningsmeldinger standardiseres og registreres med Peppol-identifikatorer i Peppol eGovernment-domenet, under samme `egovernment`-profil som DPI allerede bruker (f.eks. `urn:fdc:digdir.no:2020:profile:egovernment:innbyggerpost:digital:ver1.0`). Slik inngår meldingstjenestene i samme identifikatorfamilie som DPI.
+Finkorna adressering kan òg oppgjevast for avsendaren. Ho seier då kva system eller avdeling bak deltakar-ID-en til avsendaren meldinga kjem frå. Fleire system kan sende med same deltakar-ID og må kunne kjenne att sine eigne meldingar. Mottakaren treng ei signert avsendaradresse å svare til. Svar tilbake til avsendaren må difor ha med felta. Det er òg grunnen til at formatet ikkje treng eit eige felt for kanal ([ADR 0001](adr/0001-bruk-av-kanal-hos-avsendar.md)).
 
-De konkrete prosess- og dokumenttype-identifikatorene defineres i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat).
+Finkorna adressering på avsendarsida er ikkje det same som sending og mottak på vegner av ([ADR 0020](adr/0020-sending-og-mottak-paa-vegner-av.md)).
+
+Avsendaren må vite kva verdiar mottakaren forstår. Peppol har ikkje noko oppslag for det, så ein ugyldig verdi blir først oppdaga i hjørne 4. Finkorna adressering i meldingshovudet kan dessutan lesast av aksesspunkta. Inneheld ho personopplysningar, som fødselsnummer eller HER-id, bør ho liggje kryptert i dokumentpakka.
+
+Peppol BIS byggjer på det same skiljet. I ein Peppol-faktura er `cbc:EndpointID` ([BT-49](https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/cac-AccountingCustomerParty/cac-Party/cbc-EndpointID/)) leveringsadressa på verksemdsnivå, med obligatorisk `schemeID`, til dømes `0192`. Den interne rutinga hos mottakaren skjer med feltet `cbc:BuyerReference` ([BT-10](https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/cbc-BuyerReference/)) i dokumentet. `EndpointID` svarer om lag til `receiver` i SBDH-en, og `BuyerReference` til den finkorna adresseringa i meldingshovudet. Det finkorna ligg altså i eit felt i dokumentet, ikkje i adressa.
+
+Andre måtar å oppgje finkorna adressering på er vurderte. Kva dei er, og kvifor dei ikkje er valde, står i [ADR 0006](adr/0006-plassering-av-finkorna-adressering.md).
+
+## Prosess- og dokumenttypeidentifikatorar
+
+Dei eksisterande forretningsmeldingane blir standardiserte og registrerte med Peppol-identifikatorar i Peppol eGovernment, under den same `egovernment`-profilen som DPI brukar, til dømes `urn:fdc:digdir.no:2020:profile:egovernment:innbyggerpost:digital:ver1.0`. Meldingstenestene får dermed identifikatorar i same familie som DPI.
+
+Meldingane over Peppol får nye Peppol-prosessar og Peppol-dokumenttypar, sidan eFormidling-prosessane og eFormidling-dokumenttypane i dag ikkje er slik ein vil ha dei i Peppol. Innhaldet kan vere det same som i dag, men identifikatorane er ulike. I migreringsperioden kan ei verksemd difor vere registrert i ELMA for både dei gamle og dei nye. Avsendaren ser av registreringa om mottakaren tek imot over Peppol ([ADR 0033](adr/0033-val-av-transport-i-migreringsperioden.md)).
+
+Spesifikasjonen seier for kvart brukstilfelle om det er prosessen eller dokumenttypen som avgjer om meldinga blir kryptert ([ADR 0026](adr/0026-kva-som-avgjer-om-ei-melding-blir-kryptert.md)). Taushetsbelagt er ein eigen prosess, med dei same dokumenttypane som den tilsvarande prosessen utan teieplikt ([ADR 0011](adr/0011-taushetsbelagt-eigen-prosess-i-smp.md)).
+
+Dei konkrete identifikatorane blir definerte i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat).
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Integritet ende-til-ende](04b-integritet.md) | [Innhold](index.md) | [Neste: Kvitteringer og statuser →](05a-kvitteringer-og-statuser.md) |
+| [← Førre: Integritet ende-til-ende](04b-integritet.md) | [Innhald](index.md) | [Neste: Kvitteringar og statusar →](05a-kvitteringar-og-statusar.md) |

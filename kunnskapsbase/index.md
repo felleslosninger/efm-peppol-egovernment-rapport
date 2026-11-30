@@ -1,7 +1,7 @@
 ---
 title: Indeks
 created: 2026-10-05
-updated: 2026-10-20
+updated: 2026-11-30
 type: indeks
 tags: [ordliste]
 sources:
@@ -62,6 +62,7 @@ provenance: advisory
 - [[kunnskapsbase/samanlikningar/adr-0005-0007-mot-peppol-payment]] — Konvolutt og hovud i utkastet mot Payment; D1/D2-framlegg
 - [[kunnskapsbase/samanlikningar/adr-0013-eksisterande-api-mot-nytt]] — Flytte eFormidling 2-API-et til hj.2 vs nytt referanse-API
 - [[kunnskapsbase/samanlikningar/endringar-utkast-2026-09-24-mot-2026-10-08]] — Kva som er nytt i utkastet 08.10 (ADR 0014–0018)
+- [[kunnskapsbase/samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26]] — Kva som er nytt i utkastet 26.11 (ADR 0019–0037, endra avgjerder i 0002–0018)
 - [[kunnskapsbase/samanlikningar/forhandling-wmp-og-smp]] — Oppslag vs forhandling; vegane A–D
 
 ## Spørsmål

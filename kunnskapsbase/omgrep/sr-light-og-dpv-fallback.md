@@ -6,7 +6,7 @@ type: omgrep
 tags: [oppslag, dpv, adressering, adr]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03-maalarkitektur]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0002-sr-light-som-avsenderens-ene-oppslag]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0002-sr-light-som-det-eine-oppslaget-til-avsendaren]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0008-ingen-altinn-fallback-ved-leveringsfeil]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/06b-migrering-dpv]]"
 provenance: digdir-draft
@@ -15,7 +15,7 @@ confidence: high
 
 # SR-light og DPV-fallback
 
-**SR-light** er ei slanka vidareføring av dagens Service Registry. Avsendaren sender inn *mottakar + prosess* og får tilbake **(1) deltakar-ID-en meldinga skal adresserast til** og **(2) krypteringsnøkkelen innhaldet skal krypterast til** — i same svar. SR-light held aldri nøklar sjølv; dei vert henta frå Virksert. Avgjort i **ADR 0002** (17.09.2026). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0002-sr-light-som-avsenderens-ene-oppslag.md]
+**SR-light** er ei slanka vidareføring av dagens Service Registry. Avsendaren sender inn *mottakar + prosess* og får tilbake **(1) deltakar-ID-en meldinga skal adresserast til** og **(2) krypteringsnøkkelen innhaldet skal krypterast til** — i same svar. SR-light held aldri nøklar sjølv; dei vert henta frå Virksert. Avgjort i **ADR 0002** (17.09.2026). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0002-sr-light-som-det-eine-oppslaget-til-avsendaren.md]
 
 ## Kva SR-light svarar per teneste
 | Teneste | Deltakar-ID | Nøkkel | Er oppslaget strengt naudsynt? |

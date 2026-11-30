@@ -6,9 +6,9 @@ type: omgrep
 tags: [analyse, malarkitektur, governance, kryptering, integritet, status, peppol]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/index]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innholdet-i-det-signerte-meldingshodet]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0007-innhaldet-i-det-signerte-meldingshovudet]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04a-kryptering]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/05a-kvitteringer-og-statuser]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/05a-kvitteringar-og-statusar]]"
 provenance: advisory
 confidence: medium
 ---

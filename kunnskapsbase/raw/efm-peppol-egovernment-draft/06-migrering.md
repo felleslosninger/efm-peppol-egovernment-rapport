@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/06-migrering.html
-ingested: 2026-10-12
-sha256: 43d8199be6a8c0cde1581dc3f1c652c431e6edf721bba44b380c36cafd07979f
+ingested: 2026-11-30
+sha256: b47a552092cadb0a4ffb4609e75d3cd08e99e9db78d829e4319332d3442e261a
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,36 +9,35 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Kvitteringer og statuser](05a-kvitteringer-og-statuser.md) | [Innhold](index.md) | [Neste: Migrering av DPO →](06a-migrering-dpo.md) |
+| [← Førre: Kvitteringar og statusar](05a-kvitteringar-og-statusar.md) | [Innhald](index.md) | [Neste: Migrering av DPO →](06a-migrering-dpo.md) |
 
 # 6. Migreringsstrategi
 
-DPO migreres først, etterfulgt av DPV, DPF og DPH (rekkefølge ikke avklart).
+## Innhald
 
-## Innhold
+* [Delsider per teneste](06-migrering.md#Delsider%20per%20teneste)
+* [Føresetnader](06-migrering.md#F%C3%B8resetnader)
 
-* [Delsider per tjeneste](06-migrering.md#Delsider%20per%20tjeneste)
-* [Forutsetninger](06-migrering.md#Forutsetninger)
+## Delsider per teneste
 
-## Delsider per tjeneste
-
-| Tjeneste | Delside |
+| Teneste | Delside |
 | --- | --- |
 | DPO | [6a. Migrering av DPO](06a-migrering-dpo.md) |
 | DPV | [6b. Migrering av DPV](06b-migrering-dpv.md) |
 | DPF | [6c. Migrering av DPF](06c-migrering-dpf.md) |
 | DPH | [6d. Migrering av DPH](06d-migrering-dph.md) |
-| DPI | [6e. DPI — alignment med øvrig eGovernment](06e-migrering-dpi.md) |
+| DPI | [6e. DPI — samordning med resten av eGovernment](06e-migrering-dpi.md) |
 
-## Forutsetninger
+## Føresetnader
 
-* **DPO-prosesser og dokumenttyper er registrert i ELMA**, slik at mottakere kan annonsere kapabiliteter og avsendere slå opp rute.
-* **Ny integrasjonspunkt-versjon med ELMA-bro er utviklet og tilgjengelig** for virksomhetene å oppgradere til.
-* **Adressering og kapabiliteter via SML/SMP (ELMA)** erstatter Service Registry for ruting mellom aksesspunktene.
-* **SR-light er operativt**, slik at avsenderen får leveringsvei (inkludert DPV-fallback) og mottakers krypteringsnøkkel i ett oppslag (jf. [kap. 3](03-maalarkitektur.md#Adresseoppslag)).
+* **Nye prosessar og dokumenttypar for DPO er definerte for Peppol** ([ADR 0033](adr/0033-val-av-transport-i-migreringsperioden.md)). Då kan mottakarar registrere seg for dei i ELMA, og avsendarar kan slå opp rute.
+* **Ein ny versjon av integrasjonspunktet, med bru, er utvikla og tilgjengeleg**, slik at verksemdene kan oppgradere ([ADR 0030](adr/0030-bru-i-integrasjonspunktet-under-migreringa.md)).
+* **Adressering og kapabilitetar via SML/SMP (ELMA)** erstattar Service Registry for ruting mellom aksesspunkta.
+* **SR-light er operativt**, slik at avsendaren får leveringsveg (inkludert DPV-fallback) og krypteringsnøkkelen til mottakaren i eitt oppslag (jf. [kap. 3](03-maalarkitektur.md#Adresseoppslag)).
+* **Nøkkelregisteret er i drift**, og mottakarane og plattformene har publisert krypteringsnøklane sine der. Då kan SR-light hente dei ([ADR 0003](adr/0003-nokkeldistribusjon-utanfor-peppol.md)).
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Kvitteringer og statuser](05a-kvitteringer-og-statuser.md) | [Innhold](index.md) | [Neste: Migrering av DPO →](06a-migrering-dpo.md) |
+| [← Førre: Kvitteringar og statusar](05a-kvitteringar-og-statusar.md) | [Innhald](index.md) | [Neste: Migrering av DPO →](06a-migrering-dpo.md) |

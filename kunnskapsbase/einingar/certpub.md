@@ -10,7 +10,7 @@ sources:
   - "[[kunnskapsbase/raw/certpub-docs/locator-1.0]]"
   - "[[kunnskapsbase/raw/certpub-docs/providers]]"
   - "[[kunnskapsbase/raw/certpub-docs/environment-production]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utenfor-peppol]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utanfor-peppol]]"
 provenance: anchored
 confidence: high
 ---
@@ -59,7 +59,7 @@ XML-namnerommet i Publisher 1.0 er `urn:fdc:difi.no:2017:virksert:v1`. ^[kunnska
 - **Våren 2027:** Bits tilbyr ein eigen **Bits CertPub Publisher** som alternativ til dagens Publisherar. Han skal på sikt opne for fleire sertifikatutferdarar.
 
 ## Avvik frå ADR 0003
-ADR 0003 (besluttet 17.09.2026, ei veke etter brevet) forkastar CertPub fordi «den dynamiske oppslagstjenesten faller bort når BITS overtar CertPub». Bits-brevet seier det motsette. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utenfor-peppol.md]
+ADR 0003 (besluttet 17.09.2026, ei veke etter brevet) forkastar CertPub fordi «den dynamiske oppslagstjenesten faller bort når BITS overtar CertPub». Bits-brevet seier det motsette. ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0003-nokkeldistribusjon-utanfor-peppol.md]
 
 | Motargument i ADR 0003 (alt. D) | Status etter Bits-brevet og spesifikasjonen |
 |---|---|

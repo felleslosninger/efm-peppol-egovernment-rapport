@@ -1,7 +1,7 @@
 ---
 source_url: https://felleslosninger.github.io/efm-peppol-egovernment-draft/04b-integritet.html
-ingested: 2026-10-12
-sha256: 71e53d11da3bb1d9f35ae56927adc8b0f4a270e775da1b0aa811d7cca32e7f4d
+ingested: 2026-11-30
+sha256: 13da03693264ca25f54c186eb2e8cc2a4274c38657d4a296661a7d6e3033bb8c
 converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 ---
 
@@ -9,51 +9,77 @@ converter: _meta/scripts/convert_draft.py (obsidian-lenkjer)
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Ende-til-ende-kryptering](04a-kryptering.md) | [Innhold](index.md) | [Neste: Meldingsdefinisjon →](05-meldingsdefinisjon.md) |
+| [← Førre: Ende-til-ende-kryptering](04a-kryptering.md) | [Innhald](index.md) | [Neste: Meldingsdefinisjon →](05-meldingsdefinisjon.md) |
 
 # 4b. Integritet ende-til-ende
 
-Integritet sikrer at meldingen ikke kan endres uoppdaget underveis, og at mottakeren kan stole på hvem avsenderen er. I Peppol går meldingen gjennom kommersielle aksesspunkt som verken avsender eller mottaker kontrollerer, og et aksesspunkt kan i prinsippet bli kompromittert. Beskyttelsen må derfor ligge i selve meldingen, ikke i transporten, etter samme mønster som DPI.
+Integritet sikrar at meldinga ikkje kan endrast utan at det blir oppdaga undervegs, og at mottakaren kan stole på kven avsendaren er. I Peppol går meldinga gjennom kommersielle aksesspunkt som verken avsendaren eller mottakaren kontrollerer, og eit aksesspunkt kan i prinsippet bli kompromittert. Vernet må difor liggje i sjølve meldinga, ikkje i transporten, etter same mønster som DPI.
 
-Måten dette gjøres på, er at avsenderen lager et eget meldingshode og signerer det med virksomhetssertifikatet sitt (en JWT). Hodet inneholder en digest av dokumentpakken, slik at det er knyttet til akkurat den pakken, og dokumentpakken er dessuten signert med CAdES. I hodet ligger også Maskinporten-tokenet som viser at avsenderen hadde tillatelse til å sende. Mottakeren i hjørne 4 kontrollerer så at signatursertifikatet samsvarer med den autoriserte avsenderen (consumer/supplier-claim).
+Avsendaren lagar eit eige meldingshovud og signerer det med verksemdssertifikatet sitt (ein JWT). Hovudet inneheld eit fingeravtrykk (digest) av dokumentpakka, slik at det er knytt til akkurat den pakka. Dokumentpakka er dessutan signert. I dag blir CAdES brukt, men signaturformatet blir fastsett i spesifikasjonen ([ADR 0027](adr/0027-asic-e-som-dokumentpakke.md)).
 
-Fordi både avsenderidentiteten og innholdet er bundet sammen og signert på denne måten, kan ikke et kompromittert aksesspunkt endre ruting eller metadata, eller injisere egne meldinger, uten at det blir oppdaget hos mottakeren.
+I hovudet ligg òg Maskinporten-tokenet som viser at avsendaren hadde lov til å sende. Tokenet har to opplysningar (claims) om kven det gjeld:
 
-## Innhold
+* `consumer` er den eigentlege avsendaren: verksemda som har tilgangen. `consumer` er alltid med.
+* `supplier` er verksemda som sender teknisk på vegner av den eigentlege avsendaren. `supplier` er med når den eigentlege avsendaren har delegert tilgangen i Maskinporten.
 
-* [Signert meldingshode (JWT)](04b-integritet.md#Signert%20meldingshode%20%28JWT%29)
+Mottakaren i hjørne 4 kan då kontrollere at signatursertifikatet samsvarer med den autoriserte avsendaren. Sender verksemda sjølv, er det `consumer`. Blir meldinga send på vegner av ei anna verksemd, er det `supplier`, sidan meldinga då er signert med sertifikatet til den som sender ([ADR 0020](adr/0020-sending-og-mottak-paa-vegner-av.md)). Sjå [token-dokumentasjonen til Maskinporten](https://docs.digdir.no/docs/Maskinporten/maskinporten_protocol_token) for ei fullstendig skildring.
 
-## Signert meldingshode (JWT)
+Tokenet dekkjer både autentisering og autorisasjon, så alle hjørna kan bruke det ([ADR 0012](adr/0012-autentisering-og-tilgangsstyring.md)):
 
-Meldingsstrukturen som ligger til grunn (SBD, AdministrativeMessage og dokumentpakke) er beskrevet i [kap. 5](05-meldingsdefinisjon.md#Foresl%C3%A5tt%20meldingsstruktur).
+* aksesspunktet til avsendaren (hjørne 2) kan avvise sendinga
+* aksesspunktet til mottakaren (hjørne 3) kan nekte å ta imot meldinga
+* mottakaren (hjørne 4) kan nekte å behandle ho
 
-Meldingshodet bærer to slag informasjon. Det ene er det dette kapittelet handler om: det som trengs for **integritet og autentisering** — meldingens identitet og tidsstempel, de autoritative partene, autorisasjonsbeviset og bindingen til dokumentpakken. Det andre er den øvrige **metadataen om sendingen** som hjørne 2, 3 og 4 skal kunne agere på uten å åpne innholdet — utvidet adressering hos avsender og mottaker, prioritet og andre behandlingsinstruksjoner, referanser og statusinformasjon — som ligger her nettopp fordi meldingshodet er signert og lesbart før dekryptering, mens konvolutten ikke har egne felt ([ADR 0005](adr/0005-administrativemessage-som-felles-peppol-konvolutt.md), [ADR 0007](adr/0007-innholdet-i-det-signerte-meldingshodet.md), [kap. 5](05-meldingsdefinisjon.md#AdministrativeMessage)). Alt sensitivt ligger i den krypterte dokumentpakken. Endelig innhold og format på meldingshodet er ikke besluttet og defineres i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat); eksempelet under viser bare integritets- og autentiseringsdelen, med illustrerende feltnavn.
+Peppol har mange aktørar, og overføringa kan ta tid. Har hjørne 3 nedetid, eller leverer det ikkje meldinga til hjørne 4 med ein gong, kan Maskinporten-tokenet ha gått ut på tid før meldinga blir kontrollert. Partane må ta høgd for det. Meldingshovudet og innhaldet er likevel signerte av avsendaren og til å stole på.
+
+Avsendaridentiteten og innhaldet er altså bundne saman og signerte. Eit kompromittert aksesspunkt kan difor ikkje endre ruting eller metadata, eller injisere eigne meldingar, utan at mottakaren oppdagar det.
+
+## Innhald
+
+* [Signert meldingshovud (JWT)](04b-integritet.md#Signert%20meldingshovud%20%28JWT%29)
+
+## Signert meldingshovud (JWT)
+
+[Kap. 5](05-meldingsdefinisjon.md#F%C3%B8resl%C3%A5tt%20meldingsstruktur) skildrar meldingsstrukturen som ligg til grunn: SBD, AdministrativeMessage og dokumentpakke.
+
+Meldingshovudet ber to slag informasjon:
+
+* **Integritet og autentisering**, som dette kapittelet handlar om: identiteten og tidsstempelet til meldinga, dei autoritative partane, autorisasjonsbeviset og bindinga til dokumentpakka.
+* **Annan metadata om sendinga**, som hjørne 2, 3 og 4 skal kunne bruke utan å opne innhaldet: utvida adressering hos avsendar og mottakar, behandlingsinstruksjonar og referansar.
+
+Metadataen ligg i meldingshovudet fordi det er signert og kan lesast før dekryptering. Konvolutten har ingen eigne felt ([ADR 0005](adr/0005-administrativemessage-som-payload-i-peppol.md), [ADR 0007](adr/0007-innhaldet-i-det-signerte-meldingshovudet.md), [kap. 5](05-meldingsdefinisjon.md#AdministrativeMessage)). Alt sensitivt ligg i den krypterte dokumentpakka.
+
+Endeleg innhald og format på meldingshovudet er ikkje avgjort, og blir definert i [spesifikasjonsrepoet](https://github.com/felleslosninger/efm-peppol-meldingsformat). Eksempelet under avgrensar seg til integritets- og autentiseringsdelen og brukar illustrerande feltnamn.
 
 ```
 {
   "instanceIdentifier": "<UUID>",
   "creationDateAndTime": "<ISO8601-tidsstempel>",
-  "originalSender": "0192:<orgnr-avsender>",
-  "finalRecipient": "0192:<orgnr-mottaker>",
+  "originalSender": "0192:<orgnr-avsendar>",
+  "finalRecipient": "0192:<orgnr-mottakar>",
   "maskinportenToken": "<token>",
   "documentPackageFingerprint": "<SHA-256>"
 }
 ```
 
-Hele hodet signeres som en JWT med avsenders virksomhetssertifikat. Hvert av feltene i eksempelet har en grunn:
+Heile hovudet blir signert som ein JWT med verksemdssertifikatet til avsendaren. Blir meldinga send på vegner av ei anna verksemd, er ho signert med sertifikatet til den som sender. `originalSender` er då verksemda det blir sendt på vegner av. Maskinporten-tokenet viser at sendinga er delegert, og mottakaren må godta det ([ADR 0020](adr/0020-sending-og-mottak-paa-vegner-av.md)).
 
-| Felt | Hvorfor det er med |
+Kvart av felta i eksempelet har ein grunn:
+
+| Felt | Kvifor det er med |
 | --- | --- |
-| `instanceIdentifier` | Unik ID for meldingen (UUID) — for sporing og for å koble kvitteringer til meldingen. Samme felt som `InstanceIdentifier` i den ytre Peppol-SBDH-en, men gjentatt her slik at det er ende-til-ende-signert |
-| `creationDateAndTime` | Tidsstempel for når meldingen ble opprettet. Samme felt som `CreationDateAndTime` i den ytre Peppol-SBDH-en, men gjentatt her slik at det er ende-til-ende-signert. Bidrar til at avsender ikke kan nekte for meldingen, og til at mottaker kan avvise for gamle meldinger |
-| `originalSender` / `finalRecipient` | De **autoritative** avsender-/mottakerpartene som hjørne 4 kan kontrollere meldingen mot |
-| `maskinportenToken` | Bevis på at avsender hadde sendetillatelse |
-| `documentPackageFingerprint` | Binder det signerte hodet til den krypterte pakken (digest) |
+| `instanceIdentifier` | Unik ID for meldinga (UUID). Blir brukt til sporing og til å kople kvitteringar til meldinga |
+| `creationDateAndTime` | Tidsstempel for når meldinga vart oppretta. Bidreg til at avsendaren ikkje kan nekte for meldinga, og til at mottakaren kan avvise for gamle meldingar |
+| `originalSender` / `finalRecipient` | Dei **autoritative** partane, avsendar og mottakar, som hjørne 4 kan kontrollere meldinga mot |
+| `maskinportenToken` | Bevis på at avsendaren hadde lov til å sende ([ADR 0012](adr/0012-autentisering-og-tilgangsstyring.md), [ADR 0017](adr/0017-avgrense-misbruk-av-maskinporten-token-i-meldingshovudet.md)) |
+| `documentPackageFingerprint` | Bind det signerte hovudet til den krypterte pakka (fingeravtrykk) |
 
-At en gammel melding ikke kan sendes på nytt (gjenbruk), sikres ved en **kombinasjon** av `creationDateAndTime` og `instanceIdentifier`: mottaker kan avvise meldinger der tidsstempelet ligger utenfor et akseptabelt tidsvindu, og kjenner igjen `instanceIdentifier`-er som allerede er mottatt innenfor vinduet. Begge feltene tilsvarer felt i den ytre Peppol-SBDH-en (`CreationDateAndTime` og `InstanceIdentifier`).
+`instanceIdentifier` og `creationDateAndTime` er dei same felta som `InstanceIdentifier` og `CreationDateAndTime` i den ytre Peppol-SBDH-en. Dei er gjentekne i meldingshovudet slik at dei er ende-til-ende-signerte.
+
+**Saman** gjer dei to felta at ei gammal melding ikkje kan sendast på nytt (gjenbruk). Mottakaren kan avvise meldingar der tidsstempelet ligg utanfor eit akseptabelt tidsvindauge. Innanfor vindauget kjenner mottakaren att `instanceIdentifier`-ar som alt er mottekne.
 
 ---
 
 |  |  |  |
 | --- | --- | --- |
-| [← Forrige: Ende-til-ende-kryptering](04a-kryptering.md) | [Innhold](index.md) | [Neste: Meldingsdefinisjon →](05-meldingsdefinisjon.md) |
+| [← Førre: Ende-til-ende-kryptering](04a-kryptering.md) | [Innhald](index.md) | [Neste: Meldingsdefinisjon →](05-meldingsdefinisjon.md) |

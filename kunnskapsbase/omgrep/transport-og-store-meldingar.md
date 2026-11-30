@@ -6,7 +6,7 @@ type: omgrep
 tags: [transport, peppol, presedens, apne-sporsmal]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03-maalarkitektur]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-aapne-sporsmaal]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-opne-sporsmaal]]"
 provenance: digdir-draft
 confidence: high
 ---
@@ -31,7 +31,7 @@ DPO 1 GB (begge på eFormidling 2, elles 75 MB) · DPV 250 MB · DPF 1 GB · DPI
 - DPV: typisk ≤ 100 kB; ~99,7 % under 10 MB; «stort» frå 100 MB.
 
 > [!tip] 08.10: test av store filer
-> Ein modifisert Oxalis-NG 1.5.0 med full strøyming handterte 8 samtidige overføringar på 500 MB og nyttelast opptil 1 GB. Minnebruken er ei implementasjonsgrense, ikkje ei AS4-grense. Att står diskplass, tidsavbrot, om andre AP-ar tåler det, og krav i avtaleverket (opent #7). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-aapne-sporsmaal.md]
+> Ein modifisert Oxalis-NG 1.5.0 med full strøyming handterte 8 samtidige overføringar på 500 MB og nyttelast opptil 1 GB. Minnebruken er ei implementasjonsgrense, ikkje ei AS4-grense. Att står diskplass, tidsavbrot, om andre AP-ar tåler det, og krav i avtaleverket (opent #7). ^[kunnskapsbase/raw/efm-peppol-egovernment-draft/07-opne-sporsmaal.md]
 >
 > **Rådgjevarsyn (Rune, 12.10):** Fokuser på reelle og ønskte bruksmønster. Meldingsutveksling eignar seg dårleg for store filer; store vedlegg høyrer heime i lenkje eller ekstern lagring. Talgrunnlaget støttar det: 94 % av DPO-meldingane er under 100 kB, og 89–94 % av DPV-meldingane under 1 MB (Altinn 3, feb.–sep. 2026).
 

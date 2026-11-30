@@ -7,7 +7,7 @@ tags: [analyse, kryptering, malarkitektur, migrering, governance]
 sources:
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/04a-kryptering]]"
   - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/03-maalarkitektur]]"
-  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0004-kryptering-til-plattformens-sertifikat]]"
+  - "[[kunnskapsbase/raw/efm-peppol-egovernment-draft/adr/0004-kryptering-til-sertifikatet-til-plattforma]]"
   - "[[kunnskapsbase/raw/digdir-docs/eFormidling/Utvikling/integrasjonspunkt_eformidling2_api]]"
 provenance: advisory
 confidence: high
