@@ -34,12 +34,12 @@ confidence: high
 | **0006** Finkorna adressering | E: berre i JWT | **D+E**: i JWT (synleg, signert) *og* kryptert i ASiC-E. Fødselsnummer og HER-id blir krypterte til hj.4 | Følgjer O15 og Payment-lærdomen i [[kunnskapsbase/samanlikningar/adr-0005-0007-mot-peppol-payment]] |
 | **0010** Varsling | B, delegerbart til hj.3 | B, delegerbart **til andre** | – |
 | **0011** Taushetsbelagt | Ikkje avgjort | **Avgjort, B**: eigen prosess med same dokumenttypar, med plikter (tilgangsstyring, varsling, inga nedgradering) | Følgjer O17 / [[kunnskapsbase/omgrep/taushetsbelagt-som-kapabilitet]] |
-| **0012** Tilgangsstyring | Berre spørsmål | **Avgjort, D**: Maskinporten-token; **alle hjørne kan bruke det** (hj.2 avvise, hj.3 nekte å ta imot, hj.4 nekte å behandle). Tilgangslista i Altinn blir vidareført | ⚠ Avvik frå standpunktet vårt om at løyvet høyrer til lag 3 og blir verifisert hos hj.4, sjå [[kunnskapsbase/sporsmal/adr-0017-dpop-og-autorisasjon]] |
+| **0012** Tilgangsstyring | Berre spørsmål | **Avgjort, D**: Maskinporten-token; **alle hjørne kan bruke det** (hj.2 avvise, hj.3 nekte å ta imot, hj.4 nekte å behandle). Tilgangslista i Altinn blir vidareført | «Fail fast» støtta (Rune 30.11), men kravet må knytast til endepunktet, ikkje gjelde alle meldingar — sjå [[kunnskapsbase/sporsmal/adr-0017-dpop-og-autorisasjon]] |
 | **0013** Referanse-API | B | B, presisert: Digdir spesifiserer, **minst eitt** aksesspunkt tilbyr det, dekkjer DPI; DPI-API-et blir fasa ut | O18 (flytte eksisterande API) er ikkje vurdert |
 | **0014** Altinn-fallback | Vedtak til innbyggjar | Utvida til **meldingar til innbyggjarar** (vedtak og informasjon) | – |
 | **0016** PQC | Foreslått | **Avgjort**, B | Signaturar er skilde ut i 0024 |
 | **0017** Token | B+C (DPoP der støtta) | **B**, DPoP **berre på HTTP-ledda** til referanse-API-et; hj.3 og hj.4 får ei melding, ikkje eit HTTP-kall | Følgjer vurderinga vår i [[kunnskapsbase/sporsmal/adr-0017-dpop-og-autorisasjon]] |
-| **0018** Scope | Foreslått | **Avgjort**, C | – |
+| **0018** Scope | Foreslått | **Avgjort**, C: eitt felles eGovernment-scope + eigne for DPI og helse | ⚠ For snever: berre scope per leveringsveg er vurdert. Manglar scope per teneste/dokumenttype, krav kunngjort per endepunkt og attestasjonar i lommebøker på sikt — sjå [[kunnskapsbase/sporsmal/adr-0017-dpop-og-autorisasjon]] |
 
 ## Nye ADR-ar 0019–0037
 
@@ -73,7 +73,7 @@ confidence: high
 
 ## Kva det betyr for rapporten (framlegg)
 1. **Må rettast:** store meldingar (1.3, vedlegg B) mot ADR 0019; ADR-tal og versjon i 5.1 og vedlegg A; radene for 0003, 0006, 0011, 0013 og 0017 i vedlegg B (fleire tilrådingar er følgde).
-2. **Usemje å omtale nøytralt:** ADR 0012 lèt hj.2 og hj.3 kontrollere løyvet. Rapporten plasserer løyvet på lag 3.
+2. **Autorisasjon (avklart 30.11):** støtt «fail fast» i ADR 0012, men knyt kravet til endepunktet; kommenter at scope-vurderinga i ADR 0018 er for snever.
 3. **Styrkjer rapporten:** 0025 (spesifikasjon framfor programvare, KI), 0022/0023 (ansvarsdeling), 0030–0036 (gradvis migrering), 0002 (SR-light ikkje obligatorisk), 0026 (døra open for kapabilitet på lag 3).
 
 ## Relatert

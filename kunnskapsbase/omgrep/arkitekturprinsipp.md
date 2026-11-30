@@ -1,7 +1,7 @@
 ---
 title: Prinsipp for vegen vidare — tre lag, laus kopling, opne dører
 created: 2026-10-13
-updated: 2026-10-13
+updated: 2026-11-30
 type: omgrep
 tags: [analyse, prinsipp, trelagsmodell, rapport]
 sources:
@@ -60,7 +60,9 @@ confidence: medium
 
 **Konklusjon (advisory):** Autorisasjon av avsendaren er ein lag 3-eigenskap. Tenestene som treng han (DPI, DPH, taushetsbelagt), har alt ende-til-ende-sikring, så tillegget er lite. ADR 0017 blir nesten overflødig dersom tokenet ligg i den krypterte delen til hj.4. Spørsmålet høyrer heime i ADR 0012.
 
-**Motargument:** hj.3 kan ville stoppe uautorisert trafikk før levering (svar: AP-ansvar er kontraktsregulert); volumet er stort (DPI 22,9 mill. i 2023, men alt E2E); attestasjonar for DPI/DPH finst ikkje enno — token no, attestasjon på sikt (kan forankrast via digitaliseringsrundskrivet). Detaljane i WE BUILD-scenarioet er *ikkje sjekka mot spesifikasjonen*.
+**Revidert standpunkt (Rune, 30.11):** Konklusjonen over er for streng. Det er eit reelt **«fail fast»-argument**: uønskt trafikk bør stoppast så tidleg som mogleg, også hos hj.2 og hj.3, slik ADR 0012 (avgjort 2026-10-20) opnar for. Scopet er nasjonale Digdir-tenester, ikkje alle typar aktørar. Det avgjerande er difor ikkje *kvar* kontrollen skjer, men at kravet **heng saman med endepunktet** (teneste, prosess eller dokumenttype) og ikkje blir eit blankokrav på alle meldingar. Hj.4 har framleis det siste ordet. Sjå rapporten 4.1 og [[kunnskapsbase/sporsmal/adr-0017-dpop-og-autorisasjon]].
+
+**Motargument (opphavleg, 13.10):** hj.3 kan ville stoppe uautorisert trafikk før levering (svar: AP-ansvar er kontraktsregulert); volumet er stort (DPI 22,9 mill. i 2023, men alt E2E); attestasjonar for DPI/DPH finst ikkje enno — token no, attestasjon på sikt (kan forankrast via digitaliseringsrundskrivet). Detaljane i WE BUILD-scenarioet er *ikkje sjekka mot spesifikasjonen*.
 
 Opne spørsmål frå diskusjonen (ADR 0004): kva kriterium gjer ei plattform til ein du kan stole på; aktivt val vs. default; mottakaren sin rett til å velje kanal. Sjå [[kunnskapsbase/vurderingar/radgjevar-observasjonar]] (O14, oppfølging 13.10).
 

@@ -1,7 +1,7 @@
 ---
 title: Opne spørsmål — samla register
 created: 2026-10-05
-updated: 2026-10-06
+updated: 2026-11-30
 type: vurdering
 tags: [apne-sporsmal, adr, governance]
 sources:
@@ -36,7 +36,7 @@ Tre kjelder til opne spørsmål: (1) kap. 7, (2) uavgjorde ADR-ar, (3) vegval so
 |---|---|
 | 0007 *Foreslått* | Innhaldskategoriar i JWT — retning er sett, ikkje formelt avgjort |
 | 0011 *Foreslått* | Taushetsbelagt som eigen prosess og/eller dokumenttype i SMP (repoet har allereie `administration-confidential`) |
-| 0012 *Foreslått* | Trengst autentisering/tilgangsstyring hos mottakar? Skal alle i Peppol kunne sende til Altinn og KS? Maskinporten? |
+| ~~0012~~ | *Avgjort 20.10 (D, Maskinporten-token, alle hjørne kan avvise).* Ope for rapporten: kravet må knytast til endepunktet, og scope-vurderinga i 0018 er for snever — sjå [[kunnskapsbase/sporsmal/adr-0017-dpop-og-autorisasjon]] |
 
 ## 3. Vegval som står opne i teksten (ikkje i kap. 7)
 | Kvar | Spørsmål |

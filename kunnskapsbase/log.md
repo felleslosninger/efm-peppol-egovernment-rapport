@@ -28,3 +28,8 @@
 - Ny side: samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26.
 - Oppdatert: adr/adr-register (alle 37 ADR-ar), kjelder/efm-peppol-egovernment-draft, index.
 
+## [2026-11-30] vurdering | Autorisasjon og scope (ADR 0012/0017/0018)
+- Revidert standpunkt (Rune): «fail fast» er eit gyldig argument for kontroll hos hj.2 og hj.3, men kravet må knytast til endepunktet, ikkje gjelde alle meldingar.
+- Kommentar til ADR 0018: berre scope per leveringsveg er vurdert; manglar scope per teneste/dokumenttype, krav kunngjort per endepunkt og attestasjonar i lommebøker på sikt (kopling til rapporten 2.2).
+- Oppdatert: sporsmal/adr-0017-dpop-og-autorisasjon, omgrep/arkitekturprinsipp (døme 2), vurderingar/opne-sporsmal, adr/adr-register, samanlikningar/endringar-utkast-2026-10-08-mot-2026-11-26. Rapporten 4.1 og vedlegg B.
+
