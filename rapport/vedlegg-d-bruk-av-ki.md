@@ -105,6 +105,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Tilgangsstyring: «fail fast» i alle hjørne, men kravet knytt til endepunktet, ikkje alle meldingar; scope-vurderinga i ADR 0018 er for snever, med attestasjonar i lommebøker på sikt | RK | Formulert av KI etter instruks frå RK; dei alternative scope-modellane konkretiserte av KI | 4.1, vedlegg B |
 | Store meldingar: ADR 0019/0037 forsvarleg for overgangen, referansemønsteret som retning på sikt, 1 GB som nasjonalt domenekrav | KI | Framlegg frå KI, godkjent av RK | 1.3, vedlegg B |
 | Rapporten oppdatert mot Digdir-utkastet 30.11.2026 (ADR 0001–0037): 2.1 (ADR 0025), 4.2 (0022/0023), 4.3 (0026), 5.4 (orkestrator i praksis), 5.5 (migrering), nye rader i vedlegg B; tilrådingane om testverktøy/validator og tidleg sluttdato | KI | Framlegg frå KI, godkjent av RK | 2.1, 4.2, 4.3, 5.1, 5.4, 5.5, vedlegg A og B |
+| Ordliste: omgrepsutval og dei fleste tydingane | RK | KI: utval av kandidatar, QA, språkvask, alfabetisk samanslåing, tydingane for trelagsmodellen og SR-light | Vedlegg C |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -123,3 +124,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 30.11.2026 | v0.5 | Ny rad i D.2: tilgangsstyring og scope (ADR 0012/0018), 4.1 og vedlegg B. |
 | 30.11.2026 | v0.5 | Ny rad i D.2: store meldingar etter ADR 0019 og 0037 (1.3, vedlegg B). |
 | 30.11.2026 | v0.5 | Ny rad i D.2: rapporten oppdatert mot ADR 0001–0037 (utkastet 30.11.2026). |
+| 30.11.2026 | v0.5 | Vedlegg C: ordlista skriven av RK, kvalitetssikra, språkvaska og sortert alfabetisk av KI; ny rad i D.2. |
