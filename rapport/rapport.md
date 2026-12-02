@@ -485,7 +485,117 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Store meldingar | 0019/0037 | Støtt 1 GB i overgangen, med tilrådd grense rundt 50 MB og oppfølging av avsendarar som jamt sender store meldingar. Kravet om 1 GB går ut over standard Peppol og er eit nasjonalt domenekrav (sjå 5.4). Referansemønsteret (med hash og tilgangsstyring) er retninga på sikt (sjå 1.3) | P1, P3, P4 |
 
 ## Vedlegg C — Ordliste
-eDelivery, ERDS/QERDS, EUBW/EBW, attestasjon, kapabilitet, hjørne 1–4, IETF MLS, Peppol MLS, SMP/SML, WMP, …
+
+**Grunnomgrep i rapporten**
+
+| Omgrep | Tyding |
+|---|---|
+| Meldingsutveksling (eDelivery) | Overføring av ei avgrensa datamengde (dokument) frå ein aktør til ein annan. Den digitale versjonen av å sende eit brev. |
+| Datadeling | Informasjonsdeling av ein aktør som kan nyttast av ein eller fleire andre aktørar. |
+|                                               |                                                              |
+|                                               | |
+|  | |
+| ERDS - Electronic Registered delivery service | Digital arkitektur for "rekommandert post", dvs at utføring av levering har juridisk virkning og blir deretter dokumentert og verifisert. |
+|                                               |                                                              |
+| Ende-til-ende (E2E) | Ende til ende blir ofte nytta som samlebegrep for konfidensialitetssikring av ei melding (kryptering) på ein måte som gjer at det er berre avsendar og mottakar som kan nytte seg av innhaldet. |
+| Kapabilitet | Evna til å utføre ei (digital) handling, f. eks ta i mot og prosessere meldingar gjennom ein digital infrastruktur. |
+| Orkestrator | Dirigent - ein som legger til rette for at ei oppgåve blir løyst, utan å delta direkte i utføringa. |
+| Domene (eGovernment-domenet) | Domene i OpenPeppol regi gir anledning til å sette spesifikke krav til både innhald og aktørar innanfor ei logisk avgrensa bruksområde av økosystemet. eGovernment omhandlar meldingar relatert til forvaltningsoppgåver. |
+
+**Peppol og eDelivery**
+
+| Omgrep | Tyding |
+|---|---|
+|                                   | |
+| Peppol | Opphavleg eit storskala EU prosjekt (Pan Eurpean Public Procurement Online) som med ugangspunkt i regulering av offentlege anskaffingar har skapt eit globalt økosystem for utveksling av digitale meldingar. |
+|  | |
+| OpenPeppol | OpenPeppol AISBL er organisasjonen som forvaltar økosystemet Peppol, styrt etter Belgisk rett. |
+| Peppol-myndigheit (PA) | Peppol Authority er ein offentleg etat som har ansvaret for Peppol i eit bestemt område (land). Ansvaret er regulert gjennom ein eigen avtale med OpenPeppol. |
+| Firehjørnemodellen | Grunnleggande arkitektur i Peppol nettverket. Kvar sluttbrukar (hjørne 1 og 4) må knytte til seg ein tjenestetilbydar (hjørne 2 og 3). OpenPeppol regulerar plikter og samarbeid mellom desse tjenestetilbydarane. |
+|                                   | |
+| Aksesspunkt (AP) | Aksesspunkt er den tekniske komponenten som ein tjenesteleverandør nyttar til sin kommunikasjon med andre aktørar i nettverket til overføring av meldingar. |
+| Tenesteleverandør | Leverandør som leverer tekniske tenester inn i Peppol økosystemet. Har signert ein tjenesteleverandøravtalen med ein Peppol myndighet om å etterleve Peppol Interoperabilty Framework. |
+| AS4 | Applicability Statement 4. Open standard og meldingsprotokoll for sikker utveksling av dokument. Forvalta av OASIS som ein profil av ebMS 3.0 implementert med W3C sine standardar for sikre web-services |
+| SML | Service Metadata Locator - den sentrale teneste som held styr på kva SMP som har ansvar for ein gitt verksemdsidentifikator (t.d. orgnummer) |
+| SMP | Service Metadata Publisher - ansvarleg for å publisere mottakskapabilitetane til ein gitt verksemdsidentifikator. I praksis oversikt over kva prosessar og meldingstypar mottakar støttar gjennom kva tekniske endepunkt. |
+| BDXL | Business Document Metadata Service Location - OASIS standard for koblinga mellom ein verksemdsidentifkator og oppslag på denne. Standarden ligg til grunn for SML tenesta. |
+| PKI | Public Key Infrastructure. Rammeverk for å utstede, forvalte og kontrollere digitale sertifikater brukt til autentisering, kryptering og signering. |
+| PASR | Peppol Authority Specific Requirements. Særkrav som detaljerer bruken av Peppol Interoperability Framework i området den Peppolmyndigheiten har ansvar. |
+| Peppol MLS (Message Level Status) | Ny meldingstype i Peppol nettverket som skal brukast til å dele status mellom tenestetilbydarar på handtering av ein gitt melding. |
+| Enhanced Peppol | Arbeidsnavn på ein profil av Peppol nettverket for utveksling av ende til ende krypterte meldingar. Utvikla i samband med eSENS (EU prosjekt) og i dag nyttar til Peppol Payment (norsk domene nytta til utveksling av ISO20022 meldingar mellom staten og staten sine avtalebankar) |
+
+**Tillitstenester, identitet og lommebøker**
+
+| Omgrep | Tyding |
+|---|---|
+| eIDAS | Electronic identification, autentication and trust services - det europeiske regelverket som regulerar eId og tillitstenester på tvers av landegrenser. |
+| Tillitsteneste | Tjeneste som gir tryggheit og juridisk verknad til handlingar utført digitalt |
+| QTSP | Qualified Trust Service Provider. Kvalifisert leverandør av ein eller fleire tillitstjeneister etter eIDAS lovverket |
+|                                       | |
+| QERDS | Qualified Electronic Registered Delivery Service. Tillitsteneste der handlingen med å levere digitale meldingar får juridisk verknad på tvers av landegrenser. Har spesiell regulering i eIDAS |
+| QERDSP | Tilbydar av QERDS |
+|                                       | |
+| ETSI | European Telecommunications Standards Institute. Standardiseringsorgan av kommunikasjons og digitaliseringsstandardar |
+| EUBW / EBW (European Business Wallet) | Utkast til regulering av tillitstenester spesielt retta mot juridiske personar (verksemder). Byggjer vidare på arbeidet gjort rundt EUDIW (personlommeboka). Forslaget flyttar relevante delar av eIDAS til seg sjølv. |
+|                                       | |
+| Attestasjon | Digitale bevis/verifiserbar opplysning/fakta relatert til ein naturleg eller juridisk person. "innhaldet" i lommebøkene. |
+| OID4VC | Open ID for Verifiable Credentials. Samling av opne standardar frå OpenID Foundation for utstedelse og presentere attestasjonar. Byggjer på OAutn 2.0 og OpenID Connect |
+| WE BUILD | EU finansiert storskalapilot som piloterar aspekt ved EUBW. |
+
+**Sikkerheit og tilgang**
+
+| Omgrep | Tyding |
+|---|---|
+| Maskinporten | DigDir sin fellesløysing for sikker autentisering og tilgangskontroll i maskin-til-maskin kommunikasjon. |
+| Scope | Ein tekststreng (parameter) i OAuth 2.0 som definerer rettar og tilgangsnivå for ein applikasjon som kallar ein gitt nettressurs (API). |
+| Token | Ein sikra tekststreng som ein applikasjon kan bruke for å få tilgang til beskytta nettressursar (API) på vegne av ein brukar, utan å måtte eksponere passordet eller andre sikringsmekanismar for brukaren. |
+|  | |
+| Kryptering | Algoritmar og teknikkar brukt til å sikre konfidentialitet for eit gitt dokument eller dokumentpakke. |
+| Dokumentpakke (ASiC-E) | ASiC-E er ein ETSI standard for å ta var på integritet og autentisitet for ei samling dokument over lang tid. Støttar seg på tillitstenester. Er i praksis ei zip-fil utforma på ein spesiell måte. |
+| Signert meldingshovud (JWT) | JSON Web Token. Open standard for å sikkert overføre informasjon mellom to partar som eit lite kompakt url-sikkert JSON objekt. |
+| Finkorna adressering | Ofte omtalt som "bak døra" adressering. Detaljert informasjon om kven ei melding er meint til. "til døra" adressering er då verksemda som meldinga skal til. |
+| IETF MLS (Messaging Layer Security) | Standard for å handtere nøklar for sikker kommunikasjon mellom to eller fleire aktørar. Brukt i meldingsapplikasjonar som Signal. |
+| WMP (Wallet Messaging Protocol) | Utkast til samling av standardar for å legge til rette til sikker ende til ende kommunkasjon som definert i EUBW reguleringa (secure communication channel) |
+| PQC (post-kvantekryptografi) | Algoritmar for tillitstenester som ikkje lar seg knekke når kvantedatamaskiner blir allment tilgjengelege. |
+| ISO 27001 | Internasjonal standard for å sette opp, forvalte og kontinuerleg forbedre eit informasjonssikkerheitsstyringssystem (ISMS). Forvalta av ISO. |
+| NIS2 | EU direktiv for cybersikkerheit som skal sikre nettverk og informasjonsystem innan 18 kritiske og viktige sektorar. |
+| GDPR | General Data Protection Regulation - personverforordninga. Regulerer bruk og lagring av persondata. |
+
+**Digdir-løysingar og norske aktørar**
+
+| Omgrep | Tyding |
+|---|---|
+| eFormidling | DigDir sin satsning på forenkling av meldingsutveksling til, frå og mellom forvaltninga. |
+| Integrasjonspunktet | Programvare utvikla og forvalta av DigDir i samband med eFormidling. Installerast lokalt hjå den enkelte offentleg aktør og handterer integrasjon mellom interne fagsystem og økosystema for meldingsutveksling. |
+| DPO, DPV, DPF, DPH, DPI | Internt arbeidstittel for dei forskjellige økosystema for meldingsutveksling.<br />DPO = Digital Post i Offentleg sektor. Nyttar Altinn formidling.<br />DPV = Digital Post til verksemder. Nyttar Altinn postkasse<br />DPF = Digital Post til FIKS - KS si løysing for kommunikasjon med kommunal sektor<br />DPH = Digital Post til helse - integrasjon med Helsenett<br />DPI = DigitalPost til innbyggar. DigDir si fellesløysing for digital postkasse, eBoks og Digipost |
+|  | |
+| Referanse-API | Beste praksis programmeringsgrensesnitt standardisert for å forenkle interoperabilitet |
+| KRR (Kontakt- og reservasjonsregisteret) | DigDir si fellesløysing for varslingsopplysningar til alle innbyggarar. Inneheld innbyggar sit val (eller reservasjon) for digital postkasse. |
+| HER-id | Helseregister ID - unik identifikator for kommunikasjonspart eller eining i Helsenettet. Tildelt av Notsk helsenett. |
+| Altinn Melding | Altinn si teneste for sikkert digital post og dialog med innbyggarar, verksemder og etatar. |
+| Altinn Formidling | Altinn si teneste for overføring av (store) filer og datamengder mellom system. |
+| Dialogporten | Fellesløysing som samlar oversikta over pågåande dialogar, status og handlingar på tvers av tenester og plattformer. |
+| Digdir Melding | Standardisert "brun konvolutt" for å sende dokument gjennom eFormidling. Basert på Noark metadata. |
+| KS (FIKS-plattforma) | KS digtalt si felles tjenesteplattform for integrasjon og tenester levert til kommunar og fylkeskommunal. Felleskomponentar, integrasjonar og digitale tenester for sikker samhandling mellom kommune og stat. |
+| NHN (Helsenett) | Norsk Helsenett - nasjonal IKT infrastruktur for samhandling mellom aktørane i helse og omsorgssektoren. Organisert som eit statsføretak eigd av Helse og omsorgsdepartementet. |
+|  | |
+| CertPub | Tjeneste for enkel distribusjon av den offentlege nøkkelen som skal nyttast i sikker kommunikasjon mellom to partar. |
+|                                          |                                                              |
+|                                          |                                                              |
+|                                          | |
+
+**Regelverk og EU-initiativ**
+
+| Omgrep | Tyding |
+|---|---|
+| eForvaltningsforskrifta | Forskrift om elektronisk kommuinikasjon med og i forvaltninga. Blir brukt for verkemiddel i forvaltningas arbeid med digitalisering. Hjemla i forvaltningslova |
+| Digitaliseringsrundskrivet | Felles instruks til alle departement og underliggande etatar som samlar krav, anbefalingar og føringar for digitalisering av forvaltninga. Bindande for staten, anbefalt for kommunal sektor. |
+|  | |
+| EIF (European Interoperability Framework) | Arkitekturrammeverk og prinsipp for å sikre betre interoperabilitet på tvers av sektor og landegrenser. Lovpålagt i EU gjennom Interoperable Europe Act. |
+| ViDA / DRR (Digital Reporting Requirements) | VAT in the Digitale Age. EU lovgivning som moderniserar MVA rapportering for grensekryssande transaksjonar. Legg opp til harmonisering av MVA rapportering i kvart enkelt medlemsland og. |
+| Public Procurement Act | Forslag til ny regulering av offentlege anskaffingar i EU |
+
+
 
 ## Vedlegg D — Bruk av KI
 Sjå [vedlegg-d-bruk-av-ki.md](vedlegg-d-bruk-av-ki.md).
