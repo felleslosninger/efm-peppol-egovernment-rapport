@@ -1,26 +1,24 @@
 ---
 title: "Meldingsutveksling i endring — arkitekturgrunnlag for felles meldingsutveksling på Peppol"
-versjon: 0.5 (disposisjon med utkast til tekst)
-dato: 2026-10-16
+versjon: 0.9 
+dato: 2026-12-03
 forfattar: Rune Kjørlaug, Emning AS
-status: Arbeidsutkast — ikkje til distribusjon
+status: Gjennomarbeida utkast klar til distribusjon
 ---
 
 # Meldingsutveksling i endring
 *Arkitekturgrunnlag for felles meldingsutveksling — og kvifor Peppol*
 
-> [!note] Om utkastet
-> Disposisjon etter avtalen med Digdir-teamet (grovstruktur i fem delar + vedlegg). Teksten er eit første utkast for å teste resonnementet. Merknader i hakeparentes **[…]** er arbeidsnotat. Påstandar merkte *(advisory)* er rådgjevarvurderingar utan skriftleg kjelde enno.
+## Samandrag
+Denne rapporten byggjer på strategien (2023) og mulighetsstudeien (2025), men set desse to inn i ein overordna arkitekturfagleg kontekst med mål om å gjere det meir handfast og realiserbart. Det viktigaste grepet er å sette eit klart scope - meldingsutveksling handlar om å overlevere ansvar for neste steg i ein prosess, ikkje berre transport av dokument.  
 
-## Samandrag *(skrivast sist)*
-- Meldingsutveksling er overlevering av ansvar for neste steg i ein prosess — ikkje berre transport av dokument.
-- Tre trendar endrar føresetnadene sidan strategien (2023) og mulighetsstudien (2025): KI, tillitstenester (EUBW/eIDAS 2) og eit indre marknad utan digitale landegrenser.
-- Ei prinsippbasert vurdering gir eit breiare grunnlag for løysingsvala enn ADR-ane gir åleine.
-- Trelagsmodellen (eDelivery — ERDS — ende-til-ende) skil det som skal vere felles og enkelt, frå det som berre nokre treng.
-- Peppol er rett val for lag 1 i dag, og eit trygt utgangspunkt for lag 2 og 3 — gitt at dørene blir haldne opne.
-- **[3–5 tilrådingar her når del 5 er skriven]**
+Verden har heller ikkje stått stille - rapporten detaljerer korleis tre trendar som spesielt påverkar meldingsutveksling: KI, tillitstenester (verksemdslommebok og eIDAS 2) og EU sitt arbeid for å fjerne digitale landegrenser i den indere marknaden. 
 
----
+Rapporten eksisterar i symbiose med DigDir sitt pågåande arbeid med å detaljere framtidig løysing. Teamet som har jobba med dette har nytta "Architecture Decision Records" (ADR) som mekanisme for å synleggjere bestlutningar. Denne rapporten lanserer eit utval arkitekturprinsipp som er blitt nytta til å gje eit breiare grunnlag enn det desse ADR-ane gir åleine.
+
+For å møte dei skisserte behova og utviklinga som skjer rundt oss er det lansert ein modell med tre lag: eDelivery, ERDS (ikkje-kvalifisert) og ende til ende sikra kommunikasjon. Laga byggjer på kvarandre, og målet er å skilje det som skal vera felles og enkelt frå det som er litt meir spesialisert og særeigne for nokre få, samstundes som at det gjer det mogleg å utnytte teknologiar og initativ som er signaliserte dei neste åra. Det å byggje vidare på Peppol eGovernment som det første laget gir eit trygt utgangspunkt for dei to neste, gitt at ein greier å halde dørene opne for dette.
+
+Tilrådinga er å byggje vidare på Peppol eGovernment med eit auge på utviklinga innan verksemdslommebøker som ein visjon og retning for lag 3, og at DigDir over tid går frå å vera løysingsbyggjar til å bli orkestrator av økosystemet for meldingsutveksling.
 
 ## Del 1 — Kva er meldingsutveksling?
 
