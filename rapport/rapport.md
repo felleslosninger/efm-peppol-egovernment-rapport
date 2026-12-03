@@ -10,15 +10,15 @@ status: Gjennomarbeida utkast klar til distribusjon
 *Arkitekturgrunnlag for felles meldingsutveksling — og kvifor Peppol*
 
 ## Samandrag
-Denne rapporten byggjer på strategien (2023) og mulighetsstudeien (2025), men set desse to inn i ein overordna arkitekturfagleg kontekst med mål om å gjere det meir handfast og realiserbart. Det viktigaste grepet er å sette eit klart scope - meldingsutveksling handlar om å overlevere ansvar for neste steg i ein prosess, ikkje berre transport av dokument.  
+Denne rapporten byggjer på strategien (2023) og mulighetsstudien (2025), men set dei inn i ein overordna arkitekturfagleg samanheng, med mål om å gjere dei meir handfaste og realiserbare. Det viktigaste grepet er ei klar avgrensing: meldingsutveksling handlar om å overlevere ansvaret for neste steg i ein prosess, ikkje berre om å transportere dokument.
 
-Verden har heller ikkje stått stille - rapporten detaljerer korleis tre trendar som spesielt påverkar meldingsutveksling: KI, tillitstenester (verksemdslommebok og eIDAS 2) og EU sitt arbeid for å fjerne digitale landegrenser i den indere marknaden. 
+Verda har heller ikkje stått stille. Rapporten skildrar tre trendar som særleg påverkar meldingsutveksling: KI, tillitstenester (verksemdslommebok og eIDAS 2) og arbeidet i EU med å fjerne digitale landegrenser i den indre marknaden.
 
-Rapporten eksisterar i symbiose med DigDir sitt pågåande arbeid med å detaljere framtidig løysing. Teamet som har jobba med dette har nytta "Architecture Decision Records" (ADR) som mekanisme for å synleggjere bestlutningar. Denne rapporten lanserer eit utval arkitekturprinsipp som er blitt nytta til å gje eit breiare grunnlag enn det desse ADR-ane gir åleine.
+Rapporten byggjer på og utfyller det pågåande arbeidet i Digdir med å detaljere den framtidige løysinga. Teamet bak dette arbeidet har brukt arkitekturavgjerder (Architecture Decision Records, ADR) for å gjere avgjerdene synlege. Denne rapporten vel ut eit sett arkitekturprinsipp og brukar dei til å gi eit breiare grunnlag enn ADR-ane gir åleine.
 
-For å møte dei skisserte behova og utviklinga som skjer rundt oss er det lansert ein modell med tre lag: eDelivery, ERDS (ikkje-kvalifisert) og ende til ende sikra kommunikasjon. Laga byggjer på kvarandre, og målet er å skilje det som skal vera felles og enkelt frå det som er litt meir spesialisert og særeigne for nokre få, samstundes som at det gjer det mogleg å utnytte teknologiar og initativ som er signaliserte dei neste åra. Det å byggje vidare på Peppol eGovernment som det første laget gir eit trygt utgangspunkt for dei to neste, gitt at ein greier å halde dørene opne for dette.
+For å møte desse behova og utviklinga rundt oss føreslår rapporten ein modell med tre lag: eDelivery, ikkje-kvalifisert ERDS og ende-til-ende-sikra kommunikasjon. Laga byggjer på kvarandre. Målet er å skilje det som skal vere felles og enkelt, frå det som er meir spesialisert og særeige for nokre få, og samstundes gjere det mogleg å ta i bruk teknologiar og initiativ som er varsla dei neste åra. Å byggje vidare på Peppol eGovernment som det første laget gir eit trygt utgangspunkt for dei to neste, gitt at ein klarer å halde dørene opne for dei.
 
-Tilrådinga er å byggje vidare på Peppol eGovernment med eit auge på utviklinga innan verksemdslommebøker som ein visjon og retning for lag 3, og at DigDir over tid går frå å vera løysingsbyggjar til å bli orkestrator av økosystemet for meldingsutveksling.
+Tilrådinga er å byggje vidare på Peppol eGovernment, med eit auge på utviklinga av verksemdslommebøker som visjon og retning for lag 3, og at Digdir over tid går frå å vere løysingsbyggjar til å bli orkestrator for økosystemet for meldingsutveksling.
 
 ## Del 1 — Kva er meldingsutveksling?
 
