@@ -1,0 +1,53 @@
+name: Innspel til rapporten
+description: Spørsmål, kommentar eller forslag til endring i rapporten
+title: "[Innspel] "
+labels: ["høyring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Takk for at du gir innspel! Lag gjerne eitt issue per tema. Innspel her er opne for alle, så ikkje skriv personopplysningar eller informasjon som ikkje skal vere offentleg.
+  - type: dropdown
+    id: del
+    attributes:
+      label: Kva del av rapporten gjeld innspelet?
+      options:
+        - Samandrag
+        - Del 1 — Kva er meldingsutveksling?
+        - Del 2 — Trendar som endrar føresetnadene
+        - Del 3 — Arkitekturprinsipp
+        - Del 4 — Trelagsmodellen
+        - Del 5 — Tilrådingar
+        - Vedlegg A–C
+        - Vedlegg D — Bruk av KI
+        - Heile rapporten / anna
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type innspel
+      options:
+        - Spørsmål
+        - Kommentar eller innvending
+        - Forslag til endring
+        - Faktafeil
+    validations:
+      required: true
+  - type: textarea
+    id: innspel
+    attributes:
+      label: Innspel
+      description: Kva meiner du? Vis gjerne til avsnitt eller sitat frå rapporten.
+    validations:
+      required: true
+  - type: textarea
+    id: forslag
+    attributes:
+      label: Forslag til endring (valfritt)
+      description: Korleis bør teksten endrast?
+  - type: input
+    id: verksemd
+    attributes:
+      label: Verksemd eller rolle (valfritt)
+      description: Til dømes kva verksemd du representerer i produktrådet.

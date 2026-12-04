@@ -1,3 +1,6 @@
 # GitHub Pages (Jekyll): publiser berre rapporten, ikkje kunnskapsbasen.
+title: Meldingsutveksling i endring
+description: Arkitekturgrunnlag for felles meldingsutveksling — utkast til høyring
 exclude:
   - kunnskapsbase
+  - README.md
