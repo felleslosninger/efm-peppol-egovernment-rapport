@@ -87,10 +87,6 @@ Tilrådinga er å innføre ei tilrådd øvre grense for meldingar på til dømes
 
 Digdir har valt å ikkje støtte eksterne vedlegg i overgangen til Peppol (ADR 0037), fordi eFormidling ikkje har det i dag og overgangen ikkje skal vente på nye spesifikasjonar (ADR 0036). Store meldingar blir i staden handterte innanfor Peppol, opptil 1 GB (ADR 0019). Det er eit forsvarleg val for overgangen. Referansemønsteret er likevel retninga på sikt, og ADR 0037 held døra open for det.
 
-**[Figur: melding med referanse + hash → mottakar hentar fil frå lager/teneste. Avklar rolla til Altinn Formidling, som mulighetsstudien føreslår å slå saman med Altinn Melding.]**
-
-**[Figur: stafettpinne over fire hjørne — C1 gir frå seg, C4 tek over, AP-ane ber pinnen.]**
-
 ### 1.4 Konsekvensar for arkitekturen
 
 Meldingsutveksling skjer i eit mange-til-mange-økosystem der deltakarane har ulike digitale kapabilitetar og ulik modenheit. Når ein skal lage ei fellesløysing for meldingsutveksling, handlar utfordringa like mykje om å stille krav til (eller løfte) den enkelte deltakaren opp på eit nivå der både dei minst og dei mest avanserte verksemdene kan vere med i same økosystemet, som om å finne ut kva teknisk løysing som skal brukast. Det er på dette grunnlaget vi har landa på definisjonen av meldingsutveksling, og vi har identifisert følgjande sentrale element som den valde løysinga må støtte:
@@ -197,8 +193,6 @@ Kvar ADR blir vurdert mot prinsippa i vedlegg B.
 ---
 
 ## Del 4 — Trelagsmodellen
-
-**[Figur: tre lag med kva som blir sett/garantert per lag og kven som eig laget.]**
 
 Diskusjonen om meldingsutveksling er samansett. For å gjere han enklare og meir strukturert legg denne rapporten ein modell med tre lag til grunn. Tenk gjerne på han som ei trapp der eigenskapane og kapabilitetane blir strammare for kvart trinn. Laga utelukkar ikkje kvarandre: alle tre vil truleg eksistere side om side over tid.
 
