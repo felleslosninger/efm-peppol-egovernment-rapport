@@ -304,15 +304,17 @@ Tenesta køyrer som pilot, har ingen Peppol-avhengnader og er testa med ein stan
 #### Ein idé: agentar som finn rett mottakar
 *Hypotetisk døme — kan bytast ut.*
 
-**Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». Løysinga er utvikla av KS Digital på vegne av Bufdir. I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. For ein privatperson kan det vere ein barriere: hen veit ikkje alltid kva kommune, kva interkommunalt samarbeid eller kva kontor som har ansvaret. *(Bufdir.no; KS Digital-rolla og mottakarvalet: Rune, ikkje stadfesta skriftleg)*
+**Bekymringsmelding til barnevernet.** Bufdir tilrår «digital bekymringsmelding for sikker innmelding til barnevernstjenesten». I dag må meldaren i praksis sjølv velje mottakar, altså barnevernstenesta i kommunen der barnet bur. Det føreset at meldaren veit kvar barnet bur, og kven som har ansvaret der. Ofte kjenner meldaren berre delar av biletet: kva skule eller barnehage barnet går i, at familien nyleg har flytta, eller kvar barnet pleier å vere. Ansvaret kan liggje hos eit interkommunalt samarbeid eller ein bydel, og organiseringa endrar seg over tid.
 
 Ein mogleg framtidig flyt:
-1. Meldaren oppgir det hen veit (t.d. adresse eller skule). Agenten til tenesta opprettar ein sikker kanal mot agentar hos aktuelle mottakarar.
-2. Agentane forhandlar med **reinska data** — t.d. kommune og sakstype — aldri innhaldet i meldinga.
-3. Mottakaren sin agent svarar med eit konkret endepunkt og ein nøkkel.
+1. Meldaren oppgir det hen veit. Agenten til tenesta stiller oppfølgingsspørsmål ved behov og opprettar ein sikker kanal mot agentar hos aktuelle mottakarar.
+2. Agentane forhandlar med **reinska data**, til dømes stad og sakstype, aldri innhaldet i meldinga.
+3. Kvar mottakar svarar ut frå eiga organisering. Den som har ansvaret, svarar med eit konkret endepunkt og ein nøkkel.
 4. Meldinga blir send ende-til-ende-kryptert direkte til rett mottakar, med bevis for overlevering (lag 2) og kvittering til meldaren.
 
-Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsendaren treng ikkje kjenne korleis kommunen er organisert. Stafettpinnen kjem fram sjølv om løparen ikkje veit kven som står klar. 
+Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og kunnskapen om korleis kommunen er organisert, ligg der han høyrer heime. Stafettpinnen kjem fram sjølv om løparen ikkje veit kven som står klar.
+
+Same mønster kan brukast der avsendaren ikkje kjenner organiseringa av offentleg sektor. Ei verksemd i privat sektor kan få hjelp til å finne rett mottakar ut frå teksten i brevet, og ei verksemd som sender ut ei sak, kan få hjelp til å finne høyringsinstansar og aktørar i randsona som i dag ikkje blir varsla.
 
 ### 4.5 Kven eig kva lag?
 
