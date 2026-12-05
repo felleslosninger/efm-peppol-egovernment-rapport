@@ -313,6 +313,7 @@ Ein mogleg framtidig flyt:
 Dette er P2 og P3 i praksis: kompleksiteten blir løyst hos mottakaren, og avsendaren treng ikkje kjenne korleis kommunen er organisert. Stafettpinnen kjem fram sjølv om løparen ikkje veit kven som står klar. 
 
 ### 4.5 Kven eig kva lag?
+
 | Lag | Kven eig | Kva Digdir kan gjere no |
 |---|---|---|
 | 1 | OpenPeppol (globalt), DFØ (nasjonalt), Digdir (eGovernment-domenet) | Bruke dei lovlege dørene: domenekrav, PASR, lokale utvidingar |
