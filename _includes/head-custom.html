@@ -1,0 +1,35 @@
+<!-- Gjer om Obsidian-callouts (> [!note] Tittel) til boksar på GitHub Pages. -->
+<style>
+  .callout { border-left: 4px solid var(--c); background: var(--bg); border-radius: 6px; padding: .75em 1em; margin: 1em 0; color: inherit; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout-title { font-weight: 600; color: var(--c); margin-bottom: .35em; }
+  .callout-title::before { content: var(--icon) "\00a0"; }
+  .callout-note    { --c: #0969da; --bg: #ddf4ff; --icon: "ℹ︎"; }
+  .callout-info    { --c: #0969da; --bg: #ddf4ff; --icon: "ℹ︎"; }
+  .callout-tip     { --c: #1a7f37; --bg: #dafbe1; --icon: "💡"; }
+  .callout-warning { --c: #9a6700; --bg: #fff8c5; --icon: "⚠︎"; }
+  .callout-important { --c: #8250df; --bg: #fbefff; --icon: "❗"; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var namn = { note: "Merk", info: "Info", tip: "Tips", warning: "Åtvaring", important: "Viktig" };
+  document.querySelectorAll("blockquote").forEach(function (bq) {
+    var p = bq.querySelector("p");
+    if (!p || !p.firstChild || p.firstChild.nodeType !== 3) return;
+    var m = p.firstChild.nodeValue.match(/^\s*\[!(\w+)\][+-]?[ \t]*([^\n]*)\n?/);
+    if (!m) return;
+    var type = m[1].toLowerCase();
+    p.firstChild.nodeValue = p.firstChild.nodeValue.slice(m[0].length);
+    if (p.firstChild.nodeValue === "" && p.childNodes.length > 1 && p.childNodes[1].nodeName === "BR") p.removeChild(p.childNodes[1]);
+    var t = document.createElement("div");
+    t.className = "callout-title";
+    t.textContent = m[2].trim() || namn[type] || type;
+    var div = document.createElement("div");
+    div.className = "callout callout-" + (namn[type] ? type : "note");
+    div.appendChild(t);
+    while (bq.firstChild) div.appendChild(bq.firstChild);
+    if (!p.textContent.trim() && !p.children.length) p.remove();
+    bq.replaceWith(div);
+  });
+});
+</script>
