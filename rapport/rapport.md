@@ -281,7 +281,7 @@ Oppsummert:
 
 - **Prisen for ekte ende-til-ende** er at kapabiliteten må finnast hos både avsendar og mottakar – ikkje berre nøklar, men òg innhald og pakking. Aksesspunktet blir rein transport.
 - Ein må alltid seie **kvar ende-til-ende sluttar**: fagsystem, verksemd, plattform (Altinn, KS, NHN, postkasseleverandør) eller lommebok.
-- **Kryptering etter tenestetype no, kapabilitet på sikt.** I Digdir-utkastet avgjer prosessen eller dokumenttypen om ei melding blir kryptert. Ein eigen kapabilitet for ende-til-ende i SMP er ikkje valt, fordi behovet ikkje finst i dag, men han må vurderast på nytt om fleire typar ende-til-ende-kryptering blir aktuelle (ADR 0026). Det er døra lag 3 og lommebøker treng (sjå 4.4).
+- **Kryptering etter tenestetype no, kapabilitet på sikt.** I Digdir-utkastet avgjer prosessen eller dokumenttypen om ei melding blir kryptert. Ein eigen kapabilitet for ende-til-ende i SMP er ikkje valt, fordi behovet ikkje finst i dag, men han må vurderast på nytt om fleire typar ende-til-ende-kryptering blir aktuelle (ADR 0026). Det er døra lag 3 og lommebøker treng (sjå 4.4, der det òg er skildra eit enklare alternativ: ei standardisert utviding av prosess-ID-en for krypterte variantar).
 - **Dialog i staden for melding.** Moderne protokollar som IETF MLS (Messaging Layer Security, RFC 9420) og Wallet Messaging Protocol (WMP, uavhengig utkast) gjer det mogleg å føre ein sikker dialog — ikkje berre sende ei melding. WMP har utvidingar for ERDS-bevis og eDelivery/AS4.
 
 ### 4.4 Dynamisk oppslag – nøkkelfunksjonen som gir fleksibilitet
@@ -290,6 +290,8 @@ SML/SMP-mønsteret gjer avsendar og mottakar uavhengige av kvarandre. Mottakaren
 
 * Han føreset at éin SMP har heile biletet. Ein organisasjon kan berre vere registrert i éin SMP, men kan bruke fleire aksesspunkt – til dømes knytte til ulike fagsystem – og desse kan høyre til andre tenesteleverandørar enn den som driv SMP-en. Ingen regel krev at SMP-leverandøren tek imot og publiserer kapabilitetar for aksesspunkt hos andre leverandørar.
 * Han føreset at avsendaren veit kva identifikator meldinga skal sendast til. Organisasjonar er samansette i seg sjølve, og enkelte offentlege tenester blir leverte gjennom felles organisasjonar som går på tvers, til dømes interkommunale samarbeid.
+
+**Laga kan kunngjerast per prosess.** Fordi mottakaren sjølv kunngjer kva hen støttar, kan same prosess tilbydast på fleire lag. Ein mottakar kan til dømes ta imot ein prosess både med og utan ende-til-ende-kryptering, og ein annan kan velje å berre ta imot den krypterte varianten. Då kan overgangen skje gradvis, éin prosess og éin mottakar om gongen, utan at alle må oppgradere samstundes (P4). Ein enkel måte å gjere dette på er ei standardisert utviding av prosess-ID-en for den krypterte varianten, som kan brukast på alle prosessar der det er relevant. Det gir éin regel som er lett å forstå og implementere, og krev ingen ny funksjon i SMP. Same mønster er alt brukt for taushetsbelagde meldingar (ADR 0011).
 
 **Døme: modellen kan realiserast.** Referanseimplementasjonen [webuild-smp](https://github.com/kjorlaug/webuild-smp), utvikla av rådgjevaren i WE BUILD, viser at oppslaget for alle tre laga kan publiserast i éi og same SMP 2.0- og BDXL-teneste:
 
@@ -473,7 +475,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | PQC | 0016/0024 | Rett for lag 3; lag 1–2 til Peppol; kvantesikre signaturar seinare | P1 |
 | Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.5) | P1, P3 |
 | Implementering | 0025 | Støtt spesifikasjon framfor bibliotek (2.1). Spesifikasjonane må vere presise nok til at uavhengige implementasjonar verkar saman; tilby testverktøy eller validator | P2, P5 |
-| Kryptering | 0026 | Støtt for overgangen; hald døra open for ein eigen kapabilitet for ende-til-ende i SMP (4.3, 4.4) | P4 |
+| Kryptering | 0026 | Støtt for overgangen. Vurder i tillegg ei standardisert utviding av prosess-ID-en for krypterte variantar (alternativ E): éin regel, inga ny SMP-funksjon, gradvis oppgradering per prosess og mottakar, og mottakarar kan velje å berre støtte den krypterte varianten. Hald døra open for ein eigen kapabilitet for ende-til-ende i SMP på sikt (4.3, 4.4) | P1, P2, P4 |
 | Migrering | 0030–0034, 0036 | Støtt gradvis overgang; fastset og kommuniser sluttdatoen for bru og reserve tidleg (5.5) | P4 |
 | Store meldingar | 0019/0037 | Støtt 1 GB i overgangen, med tilrådd grense rundt 50 MB og oppfølging av avsendarar som jamt sender store meldingar. Kravet om 1 GB går ut over standard Peppol og er eit nasjonalt domenekrav (sjå 5.4). Referansemønsteret (med hash og tilgangsstyring) er retninga på sikt (sjå 1.3) | P1, P3, P4 |
 
