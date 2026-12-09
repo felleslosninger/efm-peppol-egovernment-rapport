@@ -301,6 +301,20 @@ SML/SMP-mønsteret gjer avsendar og mottakar uavhengige av kvarandre. Mottakaren
 
 Tenesta køyrer som pilot, har ingen Peppol-avhengnader og er testa med ein standard SMP-klient. Ho viser at *oppdaging og kunngjering* av kapabilitetar på alle tre laga kan gjerast i praksis. Ho implementerer ikkje sjølve ERDS-bevisa eller krypteringa ende-til-ende.
 
+#### Når hjørne 3 og 4 er éin og same
+I fleire tilfelle er hjørne 3 og 4 slått saman i ei plattform som tek imot på vegner av mange: Altinn for verksemder utan eiga løysing for ende-til-ende-kryptering, KS for kommunane og Norsk helsenett for helsesektoren. Plattformene gjer det mogleg for mange mottakarar å vere med utan å byggje noko sjølve, og det er ein styrke. Problemet oppstår når plattforma blir brukt som standard mottak, utan at mottakaren har valt det, og når valet blir teke i eit sentralt oppslag i staden for å vere synleg i SMP:
+
+- **Ende-til-ende sluttar i plattforma** utan at det går fram av oppslaget (sjå 4.3).
+- **Ansvaret blir uklart.** Plattforma tek over stafettpinnen for ein mottakar som ikkje har gjort avtale om det.
+- **Avsendaren blir avhengig av eit sentralt oppslag** (SR-light) som kjenner reglane for kven som tek imot på vegner av kven. Det strir mot P2.
+- **Mottakarane får lite insentiv** til å byggje eigen kapabilitet, fordi reserven alltid finst.
+
+SR-light skjuler denne kompleksiteten for avsendaren. Det er ein fordel i overgangen, men det løyser ikkje problemet. Det flyttar det berre. Retninga bør vere å skyve kompleksiteten dit han høyrer heime (P3):
+
+- **Plattforma blir eit synleg og aktivt val.** Ein mottakar som brukar Altinn, KS eller NHN, er registrert i SMP med plattforma som endepunkt, på same måte som med ein annan tenesteleverandør. Då gir eit vanleg oppslag i Peppol rett svar, og det går fram kvar ende-til-ende sluttar.
+- **Plattforma handterer den finkorna adresseringa.** Plattforma rutar vidare ut frå det som ligg i den innkomne meldinga. For helse betyr det at NHN finn rett mottakar ut frå HER-id eller fødselsnummer. Utkastet går alt i denne retninga (ADR 0029).
+- **SR-light blir eit overgangsverktøy.** Når valet av plattform er synleg i SMP, trengst det ikkje lenger eit sentralt oppslag for å finne leveringsvegen. ADR 0002 opnar alt for at SR-light ikkje er eit krav.
+
 #### Ein idé: agentar som finn rett mottakar
 *Hypotetisk døme — kan bytast ut.*
 
@@ -407,7 +421,7 @@ Det har gjort det enkelt for avsendarane, men Digdir ber kostnaden og risikoen, 
 
 **Framlegg: Digdir som orkestrator.** Digdir bør i større grad samordne, motivere og leggje til rette for overgangen i økosystemet, i staden for å eige all kompleksitet og byggje alle komponentane sjølv. Regelverket opnar for dette: forslaget til ny § 36 i eForvaltningsforskrifta skal gjere tydeleg at Digdir har ansvar for å «drifte, forvalte eller på annen måte stille til rådighet» dei digitale fellesløysingane («Høring – forslag til endringer i eForvaltningsforskriften», Digitaliserings- og forvaltningsdepartementet 2.9.2026). Digdir kan altså sørgje for at funksjonen finst, utan sjølv å drifte alt. Det betyr ikkje at Digdir sleppar taket med ein gong:
 
-- **Ber kompleksiteten i ein overgangsperiode – med ein plan for å flytte han.** Svaret kan vere ulikt for kvar komponent. For kvar av dei bør det vere klart kven som tek over, og i kva takt.
+- **Ber kompleksiteten i ein overgangsperiode – med ein plan for å flytte han.** Svaret kan vere ulikt for kvar komponent. For kvar av dei bør det vere klart kven som tek over, og i kva takt. Plattformer som tek imot på vegner av mottakarar som ikkje har valt det, er eit døme på kompleksitet som bør flyttast (sjå 4.4).
 - **Forenklar integrasjonspunktet, utan nødvendigvis å fjerne det.** Skil mellom *rolla* integrasjonspunktet har i dag og *kapabilitetane* det gir. For kvar kapabilitet kan ein spørje om ho skal
   - *flyttast* (til dømes til aksesspunktet, hjørne 2, jf. ADR 0013),
   - *standardiserast* (til dømes i ein profil for lag 3), eller
@@ -495,6 +509,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Taushetsbelagt | 0010/0011 | *Følgt opp:* eigen prosess med plikter, inkl. varsling | P3, P6 |
 | Autorisasjon | 0012/0017 | Støtt «fail fast» (alle hjørne kan avvise), men knyt kravet om token til endepunktet – tenesta, prosessen eller dokumenttypen – ikkje til alle meldingar; hj.4 har det siste ordet (sjå 4.1) | P1, P3 |
 | Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
+| Plattformer som mottak | 0002/0004/0029 | Gjer valet av plattform synleg i SMP i staden for ein sentral regel for reserve. La plattforma handtere finkorna adressering ut frå meldinga. SR-light som overgangsverktøy (sjå 4.4) | P2, P3, P6 |
 | Referanse-API | 0013 | Støtt: éin spesifikasjon frå Digdir, tilbydd av aksesspunkta, gjer det lett å byte leverandør. Vurder framleis om eksisterande API kan flyttast til hj.2 | P2, P5 |
 | PQC | 0016/0024 | Rett for lag 3; lag 1–2 til Peppol; kvantesikre signaturar seinare | P1 |
 | Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.6) | P1, P3 |

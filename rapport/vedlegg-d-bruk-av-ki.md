@@ -109,6 +109,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Kryptering markert med standardisert utviding av prosess-ID-en (alternativ til ADR 0026), med gradvis oppgradering og mottakarar som berre støttar kryptert variant | Erlend Klakegg Bergheim (intern QA i Emning) | KI: kopling mot alternativa i ADR 0026 og mønsteret i ADR 0011, formulering; RK: avgrensing til kryptering og kunngjering per prosess i SML/SMP | 4.3, 4.4, vedlegg B |
 | Agentdømet i 4.4 nyansert; andre bruksområde: finne rett mottakar ut frå teksten i brevet, og finne høyringsinstansar og aktørar i randsona | Erlend Klakegg Bergheim (intern QA i Emning) | RK: nyansering av casen utan å drøfte regelmotor; KI: omformulering | 4.4 |
 | Migreringsstrategi i to spor: dagens arkivmelding først, transformasjon til strukturerte data gjennom fagfellesskap; faktura som døme | RK | KI: struktur, kopling til prinsippa og ADR-ane, formulering og nye rader i vegkartet | 5.5, 5.6 |
+| Når hjørne 3 og 4 er éin og same: plattformer som påtvinga standardmottak; skyve kompleksiteten til plattforma i staden for å skjule han i SR-light | RK | KI: formulering, kopling til ADR 0002, 0004 og 0029 | 4.4, 5.4, vedlegg B |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -131,3 +132,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 05.12.2026 | v0.9 | Ny rad i D.2: innspel frå Erlend Klakegg Bergheim om utviding av prosess-ID-en for kryptering (4.3, 4.4, vedlegg B). |
 | 05.12.2026 | v0.9 | Agentdømet i 4.4 nyansert etter innspel frå Erlend Klakegg Bergheim; ny rad i D.2. Intern merknad om kjelde fjerna. |
 | 05.12.2026 | v0.9 | Ny 5.5 Migreringsstrategi (vegkartet er no 5.6); ny rad i D.2. |
+| 05.12.2026 | v0.9 | Ny underbolk i 4.4 om plattformer der hjørne 3 og 4 er slått saman; ny rad i vedlegg B og D.2. |
