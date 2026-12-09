@@ -92,7 +92,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Digdir som orkestrator, ikkje løysingsbyggjar; svake insentiv i marknaden; integrasjonspunktet forenkla, ikkje nødvendigvis fjerna | Digdir og RK | Frå drøfting med Digdir 11.11.2026; formulert av KI | 5.4 |
 | Skilje mellom rolla og kapabilitetane til integrasjonspunktet: flytte, standardisere eller tilby enklare | KI | Byggjer på drøftinga 11.11.2026 og RK sitt framlegg om ADR 0013 | 5.4 |
 | Styringsnivå: marknad, PASR, akkreditering, eigne aksesspunkt | RK | Forankring i regelverk frå drøftinga 11.11.2026; tabellen av KI | 5.4 |
-| Gjennomføringsevne framfor fleire konsept; vegkart i tre fasar | Digdir og RK | Fasar og årstal føreslått av KI | 5.5 |
+| Gjennomføringsevne framfor fleire konsept; vegkart i tre fasar | Digdir og RK | Fasar og årstal føreslått av KI | 5.6 |
 | Public Procurement Act (COM(2026) 590) som drivar for internasjonalisering | Digdir og RK | Frå drøfting med Digdir 11.11.2026; artiklane kontrollerte av KI | 2.3, 5.5 |
 | Krav om ERDS i eForvaltningsforskrifta: avklar kva eIDAS alt gir | RK | Drøfta med Digdir 11.11.2026; skiljet mellom rettsverknad (eIDAS) og plikt til bruk (nasjonalt) av KI | 4.2 |
 | Forslaget til § 36 i eForvaltningsforskrifta («eller på annen måte stille til rådighet») som forankring for orkestratorrolla | KI | Funne i høyringsnotatet etter spørsmål frå RK | 5.4 |
@@ -108,6 +108,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Ordliste: omgrepsutval og dei fleste tydingane | RK | KI: utval av kandidatar, QA, språkvask, alfabetisk samanslåing, tydingane for trelagsmodellen og SR-light | Vedlegg C |
 | Kryptering markert med standardisert utviding av prosess-ID-en (alternativ til ADR 0026), med gradvis oppgradering og mottakarar som berre støttar kryptert variant | Erlend Klakegg Bergheim (intern QA i Emning) | KI: kopling mot alternativa i ADR 0026 og mønsteret i ADR 0011, formulering; RK: avgrensing til kryptering og kunngjering per prosess i SML/SMP | 4.3, 4.4, vedlegg B |
 | Agentdømet i 4.4 nyansert; andre bruksområde: finne rett mottakar ut frå teksten i brevet, og finne høyringsinstansar og aktørar i randsona | Erlend Klakegg Bergheim (intern QA i Emning) | RK: nyansering av casen utan å drøfte regelmotor; KI: omformulering | 4.4 |
+| Migreringsstrategi i to spor: dagens arkivmelding først, transformasjon til strukturerte data gjennom fagfellesskap; faktura som døme | RK | KI: struktur, kopling til prinsippa og ADR-ane, formulering og nye rader i vegkartet | 5.5, 5.6 |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -129,3 +130,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 30.11.2026 | v0.5 | Vedlegg C: ordlista skriven av RK, kvalitetssikra, språkvaska og sortert alfabetisk av KI; ny rad i D.2. |
 | 05.12.2026 | v0.9 | Ny rad i D.2: innspel frå Erlend Klakegg Bergheim om utviding av prosess-ID-en for kryptering (4.3, 4.4, vedlegg B). |
 | 05.12.2026 | v0.9 | Agentdømet i 4.4 nyansert etter innspel frå Erlend Klakegg Bergheim; ny rad i D.2. Intern merknad om kjelde fjerna. |
+| 05.12.2026 | v0.9 | Ny 5.5 Migreringsstrategi (vegkartet er no 5.6); ny rad i D.2. |

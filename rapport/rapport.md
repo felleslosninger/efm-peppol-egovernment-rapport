@@ -251,7 +251,7 @@ Lag 2 i den føreslegne trelagsmodellen er tenkt å gi:
 - **Prinsipp: ikkje gå i retning QERDS før ein må.** Arkitekturen skal gjere det mogleg å løfte lag 2 til kvalifisert nivå seinare (P4), men kvalifisering blir først aktuelt når regelverk (t.d. EBW-kanalen) krev det.
 - Svarer direkte på stafettpinnen: *når* og *til kven* ansvaret vart overlevert.
 - Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. Det er likevel mogleg å stille krav til tenesteleverandørane gjennom avtaleverket, slik at gapet blir dekt.
-- Digdir-utkastet gjer transportstatusane til ansvaret til aksesspunktet, og lèt aksesspunkt og kunde avtale om aksesspunktet skal tilby ERDS-bevis (ADR 0023). Kvitteringar frå mottakaren blir eigne Peppol-meldingar (ADR 0022). Det er ei rett ansvarsdeling: transporten er ansvaret til postmannen, kvitteringa frå mottakaren viser at stafettpinnen er teken over. Å krevje ERDS-bevis gjennom avtaleverket er eit seinare steg (5.5), ikkje eit avvik frå ADR 0023.
+- Digdir-utkastet gjer transportstatusane til ansvaret til aksesspunktet, og lèt aksesspunkt og kunde avtale om aksesspunktet skal tilby ERDS-bevis (ADR 0023). Kvitteringar frå mottakaren blir eigne Peppol-meldingar (ADR 0022). Det er ei rett ansvarsdeling: transporten er ansvaret til postmannen, kvitteringa frå mottakaren viser at stafettpinnen er teken over. Å krevje ERDS-bevis gjennom avtaleverket er eit seinare steg (5.6), ikkje eit avvik frå ADR 0023.
 
 **Treng ein krav i forskrift?** Det er drøfta å ta inn krav om ERDS i eForvaltningsforskrifta. Før det bør ein avklare kva eIDAS alt gir:
 
@@ -429,7 +429,27 @@ Framlegget er å liggje i mellomrommet: grunnmuren og nasjonale krav for alle, o
 - **Ber mindre sensitive data sjølv.** Høyringsnotatet grunngir at Digdir kan behandle særlege kategoriar personopplysningar (personvernforordninga art. 9), til dømes helseopplysningar, med at fellesløysingane dekkjer «samhandling på tvers av virksomheter», og nemner lagring av meldingar i Altinn-innboksen. *Rådgjevar si vurdering:* når innhaldet er kryptert ende-til-ende (lag 3) og Digdir berre ber konvolutten, behandlar Digdir færre slike opplysningar. Det reduserer både personvernrisikoen og behovet for vide behandlingsgrunnlag.
 - **Skaper insentiv der marknaden ikkje gjer det sjølv.** Fleire etablerte aktørar har lita økonomisk motivasjon til å endre dagens modell. Tekniske argument åleine flyttar ikkje forvaltninga. Det trengst samordning, pilotar og ei tydeleg retning, og aktiv deltaking frå nærliggjande sektorar og tunge aktørar.
 
-### 5.5 Vegkart
+### 5.5 Migreringsstrategi: to spor
+
+Overgangen til Peppol eGovernment er både ei teknisk migrering og ein del av ein større digital transformasjon. Dei to spora har ulik takt og ulike verkemiddel, og bør haldast frå kvarandre.
+
+**Spor 1 – teknisk migrering: ny transport, same innhald.** Første steg er å flytte dagens meldingar over på Peppol utan å endre innhaldet. Arkivmeldinga blir brukt som meldingsformat frå starten (ADR 0036), slik at fagsystema berre treng å endre transporten. Overgangen kan skje gradvis, med bru i integrasjonspunktet, parallelle løp og ein fast sluttdato (ADR 0030–0034). Dette sporet er avgrensa i tid, og Digdir kan styre det.
+
+**Spor 2 – digital transformasjon: frå dokument til strukturerte data.** Arkivmeldinga er i hovudsak ein digital konvolutt rundt dokument. Målet på sikt er meldingar der innhaldet er strukturert, slik at mottakaren kan behandle det automatisk, og der store datamengder blir delte i staden for sende (1.3). Den overgangen kan ikkje vedtakast sentralt. Han må vekse fram i fellesskap mellom dei som sender og tek imot meldingar innanfor eit fagområde, fordi det er dei som veit kva informasjon som trengst. Digdir si rolle er å vere vertskap og orkestrator for desse fellesskapa (5.4): leggje til rette for at nye dokumenttypar blir utvikla og forvalta i fellesskap, tilby testverktøy, og skape insentiv der marknaden ikkje gjer det sjølv. KI gjer det billegare å byggje om fagsystema (2.1), og kan dermed senke terskelen for å ta steget.
+
+Faktura er eit godt døme. Overgangen frå ein digitalisert papirblankett (PDF) til strukturert e-faktura gir meir korrekte data, gjer automatisk behandling mogleg og aukar gjenbruken av dataa, til dømes til rapportering av meirverdiavgift (sjå ViDA i vedlegg C). Same gevinst kan hentast ut for andre meldingar som i dag blir sende som dokument.
+
+**Kvifor skiljet verkar.** Fordi Peppol skil transport frå innhald, kan innhaldet utviklast utan at transporten må endrast. Ein ny, strukturert dokumenttype kan kunngjerast i SMP ved sida av arkivmeldinga. Mottakaren seier kva hen støttar, og avsendaren vel det beste formatet begge kan bruke. Overgangen kan dermed skje éin dokumenttype og éin mottakar om gongen, på same måte som for krypterte prosessar (4.4). Når eit nytt format er godt nok utbreidd, kan arkivmeldinga fasast ut for det aktuelle området.
+
+| Prinsipp | Korleis det verkar |
+|---|---|
+| P1 Tre lag | Transport og innhald blir skilde (separation of payload and transfer), så innhaldet kan utviklast uavhengig av transporten |
+| P2 Laus kopling | Formata kan leve side om side og blir valde gjennom oppslaget, utan at nokon må byte samstundes |
+| P3 Kompleksitet nær kjelda | Fagfellesskapa eig innhaldet, fordi kunnskapen om kva som trengst, ligg der |
+| P4 Hald dører opne | Arkivmeldinga stengjer ikkje for nye format |
+| P5 Gjenbruk | Spor 1 gjenbruker det som finst, så overgangen ikkje stoppar opp |
+
+### 5.6 Vegkart
 
 Den største kostnaden er ikkje lenger først og fremst teknologien, men sein avgjerdstaking og manglande gjennomføring. Vegkartet legg difor vekt på handlingsrom og modulære val: det som kan startast no, bør ikkje vente på at alt anna er avklart. Trelagsmodellen gjer det mogleg, sidan laga kan eksistere side om side og overgangen kan gå gradvis.
 
@@ -441,8 +461,10 @@ Den største kostnaden er ikkje lenger først og fremst teknologien, men sein av
 | **Neste** (2027–2028) | Definere kva bevis forvaltninga treng; krevje ikkje-kvalifisert ERDS gjennom avtaleverket; avklare om det trengst krav i eForvaltningsforskrifta (4.2) | 2 | ERDS-arbeidet i Peppol |
 | | Profil for lag 3: ende-til-ende, nøkkeldistribusjon, kvantesikring (ADR 0016) | 3 | Plattformene med |
 | | Flytte, standardisere eller forenkle kapabilitetane i integrasjonspunktet (5.4) | 1–3 | Plan per komponent |
+| | Etablere fagfellesskap for strukturerte meldingar på utvalde område; første nye dokumenttype kunngjord parallelt med arkivmeldinga (5.5) | 1 | Digdir som vertskap; deltaking frå fagområda |
 | **Seinare** (2028 →) | Lommebok som endepunkt; EBW-kanalen (tidlegast 2028–2029) | 2–3 | EBW vedteke og teke inn i EØS |
 | | Agentar som finn rett mottakar – pilot (4.4) | 3 | Juridiske avklaringar |
+| | Fase ut arkivmeldinga per område når eit nytt format er godt nok utbreidd (5.5) | 1 | Semje i fagfellesskapet |
 | | QERDS – berre dersom regelverket krev det (P4) | 2 | Regelverk |
 
 **Parallelt:** Europeisk regelverk – eIDAS 2, EBW, Public Procurement Act og vidareutviklinga av Peppol – vil forme dei norske vala uansett. Noreg bør difor posisjonere seg tidleg i staden for å vente på full avklaring. Digdir kan forankre retninga i digitaliseringsrundskrivet før EU-regelverket er teke inn i EØS-avtalen.
@@ -475,10 +497,10 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
 | Referanse-API | 0013 | Støtt: éin spesifikasjon frå Digdir, tilbydd av aksesspunkta, gjer det lett å byte leverandør. Vurder framleis om eksisterande API kan flyttast til hj.2 | P2, P5 |
 | PQC | 0016/0024 | Rett for lag 3; lag 1–2 til Peppol; kvantesikre signaturar seinare | P1 |
-| Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.5) | P1, P3 |
+| Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.6) | P1, P3 |
 | Implementering | 0025 | Støtt spesifikasjon framfor bibliotek (2.1). Spesifikasjonane må vere presise nok til at uavhengige implementasjonar verkar saman; tilby testverktøy eller validator | P2, P5 |
 | Kryptering | 0026 | Støtt for overgangen. Vurder i tillegg ei standardisert utviding av prosess-ID-en for krypterte variantar (alternativ E): éin regel, inga ny SMP-funksjon, gradvis oppgradering per prosess og mottakar, og mottakarar kan velje å berre støtte den krypterte varianten. Hald døra open for ein eigen kapabilitet for ende-til-ende i SMP på sikt (4.3, 4.4) | P1, P2, P4 |
-| Migrering | 0030–0034, 0036 | Støtt gradvis overgang; fastset og kommuniser sluttdatoen for bru og reserve tidleg (5.5) | P4 |
+| Migrering | 0030–0034, 0036 | Støtt gradvis overgang; fastset og kommuniser sluttdatoen for bru og reserve tidleg (5.6) | P4 |
 | Store meldingar | 0019/0037 | Støtt 1 GB i overgangen, med tilrådd grense rundt 50 MB og oppfølging av avsendarar som jamt sender store meldingar. Kravet om 1 GB går ut over standard Peppol og er eit nasjonalt domenekrav (sjå 5.4). Referansemønsteret (med hash og tilgangsstyring) er retninga på sikt (sjå 1.3) | P1, P3, P4 |
 
 ## Vedlegg C — Ordliste

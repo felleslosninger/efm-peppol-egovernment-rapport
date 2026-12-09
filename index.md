@@ -24,7 +24,7 @@ Rapporten er skriven av Rune Kjørlaug (Emning AS) på oppdrag frå Digdir. Han 
 | [Del 2 — Trendar som endrar føresetnadene](rapport/rapport.html#del-2--trendar-som-endrar-føresetnadene) | KI, tillitstenester og den indre marknaden |
 | [Del 3 — Arkitekturprinsipp](rapport/rapport.html#del-3--arkitekturprinsipp) | Prinsippa som ligg til grunn for vurderingane |
 | [Del 4 — Trelagsmodellen](rapport/rapport.html#del-4--trelagsmodellen) | eDelivery, ERDS og ende-til-ende |
-| [Del 5 — Tilrådingar](rapport/rapport.html#del-5--frå-arkitektur-til-løysing-tilrådingar) | Alternativ, Digdir si rolle og vegkart |
+| [Del 5 — Tilrådingar](rapport/rapport.html#del-5--frå-arkitektur-til-løysing-tilrådingar) | Alternativ, Digdir si rolle, migreringsstrategi og vegkart |
 | [Vedlegg A–C](rapport/rapport.html#vedlegg-a--metode) | Metode, vurdering av ADR-ane og ordliste |
 | [Vedlegg D — Bruk av KI](rapport/vedlegg-d-bruk-av-ki.html) | Korleis KI er brukt i arbeidet |
 
