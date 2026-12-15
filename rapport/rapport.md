@@ -227,7 +227,7 @@ Føresetnaden er at kravet heng saman med endepunktet. Det er tenesta – proses
 Vurderinga av scope i ADR 0018 er for snever. Dei tre alternativa som er vurderte, delar scopet etter *leveringsveg* (verksemd, Altinn, KS, DPI, helse), og det valde alternativet gir eitt felles eGovernment-scope for alle meldingar til verksemder, Altinn og KS. Dess grovare scopet er, dess nærare kjem ein eit blankokrav, og eit misbrukt token gjeld då alle desse mottakarane. Fleire alternativ burde vore vurderte:
 
 * **Scope per teneste, prosess eller dokumenttype.** Avsendaren veit kva hen sender, slik ADR 0018 sjølv peikar på for DPI og helsemeldingar. Då følgjer kravet tenesta, ikkje leveringsvegen, og argumentet om at tokenet må hentast etter oppslaget fell bort.
-* **Kravet kunngjort per endepunkt.** Mottakaren eller tenesta kunngjer i oppslaget (SMP eller SR-light) om det trengst løyve, og kva scope som gjeld. Prosessar utan slikt krav forblir opne for alle deltakarar.
+* **Kravet kunngjort per endepunkt.** Mottakaren eller tenesta kunngjer i oppslaget (SMP eller SR) om det trengst løyve, og kva scope som gjeld. Prosessar utan slikt krav forblir opne for alle deltakarar.
 * **På sikt: attestasjonar i lommebøker.** Eit løyve kan uttrykkjast som ein attestasjon i lommeboka til verksemda, til dømes «godkjend avsendar» eller autorisert tenesteleverandør (sjå 2.2). Han kan utferdast av tenesteeigaren, lever lenger enn eit token, kan trekkjast tilbake og kan brukast over landegrensene. Det er ikkje mogleg i dag, men valet av scope bør ikkje stengje døra for det (P4).
 
 ### 4.2 Lag 2 — ERDS: bevis med rettsverknad
@@ -306,14 +306,14 @@ I fleire tilfelle er hjørne 3 og 4 slått saman i ei plattform som tek imot på
 
 - **Ende-til-ende sluttar i plattforma** utan at det går fram av oppslaget (sjå 4.3).
 - **Ansvaret blir uklart.** Plattforma tek over stafettpinnen for ein mottakar som ikkje har gjort avtale om det.
-- **Avsendaren blir avhengig av eit sentralt oppslag** (SR-light) som kjenner reglane for kven som tek imot på vegner av kven. Det strir mot P2.
+- **Avsendaren blir avhengig av eit sentralt oppslag** (SR) som kjenner reglane for kven som tek imot på vegner av kven. Det strir mot P2.
 - **Mottakarane får lite insentiv** til å byggje eigen kapabilitet, fordi reserven alltid finst.
 
-SR-light skjuler denne kompleksiteten for avsendaren. Det er ein fordel i overgangen, men det løyser ikkje problemet. Det flyttar det berre. Retninga bør vere å skyve kompleksiteten dit han høyrer heime (P3):
+SR skjuler denne kompleksiteten for avsendaren. Det er ein fordel i overgangen, men det løyser ikkje problemet. Det flyttar det berre. Retninga bør vere å skyve kompleksiteten dit han høyrer heime (P3):
 
 - **Plattforma blir eit synleg og aktivt val.** Ein mottakar som brukar Altinn, KS eller NHN, er registrert i SMP med plattforma som endepunkt, på same måte som med ein annan tenesteleverandør. Då gir eit vanleg oppslag i Peppol rett svar, og det går fram kvar ende-til-ende sluttar.
 - **Plattforma handterer den finkorna adresseringa.** Plattforma rutar vidare ut frå det som ligg i den innkomne meldinga. For helse betyr det at NHN finn rett mottakar ut frå HER-id eller fødselsnummer. Utkastet går alt i denne retninga (ADR 0029).
-- **SR-light blir eit overgangsverktøy.** Når valet av plattform er synleg i SMP, trengst det ikkje lenger eit sentralt oppslag for å finne leveringsvegen. ADR 0002 opnar alt for at SR-light ikkje er eit krav.
+- **SR blir eit overgangsverktøy.** Når valet av plattform er synleg i SMP, trengst det ikkje lenger eit sentralt oppslag for å finne leveringsvegen. ADR 0002 opnar alt for at SR ikkje er eit krav.
 
 #### Ein idé: agentar som finn rett mottakar
 *Hypotetisk døme — kan bytast ut.*
@@ -416,7 +416,7 @@ Det har gjort det enkelt for avsendarane, men Digdir ber kostnaden og risikoen, 
 | Alternativ | Kva det inneber | For | Mot |
 |---|---|---|---|
 | Meldingsutveksling tek alt | Digdir held fram med fasadar, reservar og adapterar for alle | Enkelt for avsendarane; ingen krav til andre | Digdir ber kostnad og risiko; tett kopling |
-| Forenkle Digdir sine eigne løysingar | Rydde i det Digdir sjølv eig, til dømes SR-light, KRR-oppslaget og Altinn-reserven | Innanfor Digdir sin kontroll | Brukarane av løysingane må tilpasse seg |
+| Forenkle Digdir sine eigne løysingar | Rydde i det Digdir sjølv eig, til dømes SR, KRR-oppslaget og Altinn-reserven | Innanfor Digdir sin kontroll | Brukarane av løysingane må tilpasse seg |
 | Krevje endringar hos andre | Plattformer som NHN og KS tilpassar seg Peppol-modellen sjølve | Kompleksiteten blir løyst nær kjelda (P3) | Krev avtalar og tid; avheng av prioriteringane til andre |
 
 **Framlegg: Digdir som orkestrator.** Digdir bør i større grad samordne, motivere og leggje til rette for overgangen i økosystemet, i staden for å eige all kompleksitet og byggje alle komponentane sjølv. Regelverket opnar for dette: forslaget til ny § 36 i eForvaltningsforskrifta skal gjere tydeleg at Digdir har ansvar for å «drifte, forvalte eller på annen måte stille til rådighet» dei digitale fellesløysingane («Høring – forslag til endringer i eForvaltningsforskriften», Digitaliserings- og forvaltningsdepartementet 2.9.2026). Digdir kan altså sørgje for at funksjonen finst, utan sjølv å drifte alt. Det betyr ikkje at Digdir sleppar taket med ein gong:
@@ -427,7 +427,7 @@ Det har gjort det enkelt for avsendarane, men Digdir ber kostnaden og risikoen, 
   - *standardiserast* (til dømes i ein profil for lag 3), eller
   - *tilbydast enklare* (til dømes som eksempelkode eller referansemønster).
 
-  Utkastet har alt teke fleire steg i denne retninga: SR-light blir ikkje eit krav for avsendarar med enkle behov (ADR 0002, foreslått), adapteren mot Norsk helsenett blir eigd av NHN, Digdir lagar spesifikasjonar i staden for felles bibliotek (ADR 0025), og eitt referanse-API blir spesifisert av Digdir og tilbode av aksesspunkta (ADR 0013).
+  Utkastet har alt teke fleire steg i denne retninga: SR blir ikkje eit krav for avsendarar med enkle behov (ADR 0002, foreslått), adapteren mot Norsk helsenett blir eigd av NHN, Digdir lagar spesifikasjonar i staden for felles bibliotek (ADR 0025), og eitt referanse-API blir spesifisert av Digdir og tilbode av aksesspunkta (ADR 0013).
 - **Brukar styring for å heve tillit og kvalitet – utan å låse marknaden.** Styringa kan leggjast på fleire nivå, og nivåa kan kombinerast:
 
 | Nivå | Verkemiddel | Kven avgjer |
@@ -501,7 +501,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 
 | Tema | ADR | Tilråding (kort) | Prinsipp |
 |---|---|---|---|
-| Oppslag | 0002 | Støtt at SR-light ikkje blir eit krav: behald reglane (reserve, reservasjon, taushetsbelagt) éin stad, men la oppslag i SMP vere nok der det held | P2, P3 |
+| Oppslag | 0002 | Støtt at SR ikkje blir eit krav: behald reglane (reserve, reservasjon, taushetsbelagt) éin stad, men la oppslag i SMP vere nok der det held | P2, P3 |
 | Nøkkeldistribusjon | 0003 | *Følgt opp:* CertPub, med Virksert som reserve. Avklar kven som eig nøkkelregisteret (uavklart i utkastet) | P2, P5 |
 | Plattformsertifikat | 0004 | Behald D, men skriv at ende-til-ende sluttar i plattforma; legg til hentemelding og lommebok som vurderte alternativ | P4, P6 |
 | Konvolutt og hovud | 0005/0007 | Minimalt signert hovud i klartekst, resten kryptert til hj.4 (jf. Peppol Payment) | P1, P6 |
@@ -509,7 +509,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Taushetsbelagt | 0010/0011 | *Følgt opp:* eigen prosess med plikter, inkl. varsling | P3, P6 |
 | Autorisasjon | 0012/0017 | Støtt «fail fast» (alle hjørne kan avvise), men knyt kravet om token til endepunktet – tenesta, prosessen eller dokumenttypen – ikkje til alle meldingar; hj.4 har det siste ordet (sjå 4.1) | P1, P3 |
 | Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
-| Plattformer som mottak | 0002/0004/0029 | Gjer valet av plattform synleg i SMP i staden for ein sentral regel for reserve. La plattforma handtere finkorna adressering ut frå meldinga. SR-light som overgangsverktøy (sjå 4.4) | P2, P3, P6 |
+| Plattformer som mottak | 0002/0004/0029 | Gjer valet av plattform synleg i SMP i staden for ein sentral regel for reserve. La plattforma handtere finkorna adressering ut frå meldinga. SR som overgangsverktøy (sjå 4.4) | P2, P3, P6 |
 | Referanse-API | 0013 | Støtt: éin spesifikasjon frå Digdir, tilbydd av aksesspunkta, gjer det lett å byte leverandør. Vurder framleis om eksisterande API kan flyttast til hj.2 | P2, P5 |
 | PQC | 0016/0024 | Rett for lag 3; lag 1–2 til Peppol; kvantesikre signaturar seinare | P1 |
 | Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.6) | P1, P3 |
@@ -578,7 +578,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Signert meldingshovud (JWT) | JSON Web Token: open standard for sikker overføring av informasjon mellom to partar som eit lite, kompakt og URL-sikkert JSON-objekt. I Digdir-utkastet ligg det avsendarsignerte meldingshovudet som ein JWT. |
 | SML | Service Metadata Locator: den sentrale tenesta som held oversikt over kva SMP som har ansvaret for ein gitt verksemdsidentifikator (til dømes organisasjonsnummer). |
 | SMP | Service Metadata Publisher: publiserer mottakskapabilitetane til ein gitt verksemdsidentifikator, i praksis kva prosessar og meldingstypar mottakaren støttar, og gjennom kva tekniske endepunkt. |
-| SR-light (Service Registry) | Oppslagsteneste frå Digdir som gir avsendaren deltakar-ID-en meldinga skal adresserast til, og krypteringsnøkkelen innhaldet skal krypterast til, i eitt oppslag. Ho samlar reglane for reserve (fallback), meldingar til innbyggjarar og taushetsbelagde meldingar éin stad. Ei slanka vidareføring av Service Registry i eFormidling. Ikkje eit krav for avsendarar med enkle behov (ADR 0002). |
+| SR (Service Registry) | Oppslagsteneste frå Digdir som gir avsendaren deltakar-ID-en meldinga skal adresserast til, og krypteringsnøkkelen innhaldet skal krypterast til, i eitt oppslag. Ho samlar reglane for reserve (fallback), meldingar til innbyggjarar og taushetsbelagde meldingar éin stad. Ei slanka vidareføring av Service Registry i eFormidling, kalla SR-light i tidlegare versjonar av Digdir-utkastet. Ikkje eit krav for avsendarar med enkle behov (ADR 0002). |
 | Tenesteleverandør | Leverandør av tekniske tenester i Peppol-økosystemet. Har signert avtale med ei Peppol-myndigheit om å følgje Peppol Interoperability Framework. |
 | Tillitsteneste | Teneste som gir tryggleik og rettsverknad til handlingar som blir utførte digitalt. |
 | Token | Sikra tekststreng som ein applikasjon kan bruke for å få tilgang til verna nettressursar (API) på vegner av ein brukar, utan å eksponere passordet eller andre sikringsmekanismar til brukaren. |
