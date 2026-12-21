@@ -277,6 +277,10 @@ Erfaringa viser at dette laget gir to konkrete utfordringar:
 
 Utfordringane kjem av det enkle faktum at kryptering og dekryptering må skje heilt ute hos sluttbrukarane av løysinga om sikringa skal vere ekte ende-til-ende. Det er ein evig balansegang i kva «sikker» eigentleg betyr – tryggleik er meir enn konfidensialitet. Løysinga må vere robust nok til at partane stolar på henne.
 
+**Kven ber komponenten som krypterer?** I dag gjer integrasjonspunktet dette for begge partar, og mange små og mellomstore verksemder har lent seg på det. Digdir-utkastet legg opp til at integrasjonspunktet blir ei bru i overgangen, med ein sluttdato (ADR 0030, 0034), og at leverandørane implementerer kryptering og dokumentpakke etter spesifikasjonen i staden for å bruke eit felles bibliotek (ADR 0025). Det blir få slike implementasjonar, og dei blir laga av fagsystem- og plattformleverandørane, ikkje av kvar enkelt verksemd. For dei fleste verksemder kjem kapabiliteten med fagsystemet eller plattforma dei brukar. Digdir kan gjere dette enklare med presise spesifikasjonar, testverktøy og validator (vedlegg B), og ved å vere tydeleg på kor lenge integrasjonspunktet skal leve, og kven som forvaltar det fram til då.
+
+**Kryptoagilitet.** Kryptografien må kunne bytast ut. Ei stor nok kvantedatamaskin vil kunne bryte dagens offentlege nøkkelkryptografi, og meldingar som blir kopierte i dag, kan dekrypterast seinare («lagre no, dekryptere seinare»). Utkastet innfører kvantesikker nøkkelinnkapsling i krypteringa (ADR 0016) og tek kvantesikre signaturar seinare (ADR 0024). Like viktig som valet av algoritme er at spesifikasjonane og implementasjonane gjer det mogleg å byte algoritme utan å byggje om løysinga. Når mange uavhengige implementasjonar følgjer same spesifikasjon, kan dei oppdaterast parallelt, men det krev at spesifikasjonen er versjonert og testbar.
+
 Oppsummert:
 
 - **Prisen for ekte ende-til-ende** er at kapabiliteten må finnast hos både avsendar og mottakar – ikkje berre nøklar, men òg innhald og pakking. Aksesspunktet blir rein transport.
