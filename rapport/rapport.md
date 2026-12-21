@@ -20,6 +20,9 @@ For å møte desse behova og utviklinga rundt oss føreslår rapporten ein model
 
 Tilrådinga er å byggje vidare på Peppol eGovernment, med eit auge på utviklinga av verksemdslommebøker som visjon og retning for lag 3, og at Digdir over tid går frå å vere løysingsbyggjar til å bli orkestrator for økosystemet for meldingsutveksling.
 
+> [!info] Om rapporten og Digdir-utkastet
+> Rapporten er eit rådgjevingsarbeid. Han vurderer retninga og grunnlaget for overgangen, ikkje detaljane i løysinga. Ansvaret for løysingsarkitekturen og arkitekturavgjerdene (ADR) ligg hos utviklingsteamet i Digdir, i arbeidsutkastet *eFormidling til Peppol* (5.1). Tilrådingane i rapporten er råd til Digdir, ikkje avgjerder. Vedlegg E samlar spørsmåla kvar verksemd må ta stilling til, og forslag til vidare lesing.
+
 ## Del 1 — Kva er meldingsutveksling?
 
 Digitalisering og digital transformasjon er vanskeleg. Meldingsutveksling byggjer på lange og stolte tradisjonar, der postmannen og postmottaket har stått i sentrum. På den eine sida er det freistande å tenkje heilt nytt når vi har dagens tekniske løysingar tilgjengelege. På den andre sida er det grunn til å reflektere over fordelane ved den gamle tankegangen. Ansvarsdelinga mellom partane var klar: postmannen frakta brevet (innhaldet) frå avsendaren til mottakaren. Konvolutten hadde nok informasjon til at postmannen kunne få brevet fram. Postmottaket opna brevet, journalførte det og la det i innkorga til sakshandsamaren som hadde ansvaret for vidare oppfølging.
@@ -201,6 +204,15 @@ Diskusjonen om meldingsutveksling er samansett. For å gjere han enklare og meir
 Grunnmuren i meldingsutveksling er «klassisk» eDelivery: ein postmann som tek imot ein ferdig adressert konvolutt og sørgjer for at han kjem fram til mottakaren han er adressert til. Det gir ein felles infrastruktur for mange-til-mange-kommunikasjon, der avsendar og mottakar ikkje treng å kjenne kvarandre på førehand for å kommunisere digitalt. For å gjere analysen enkel legg vi Peppol-nettverket til grunn (eDelivery er òg ein standard byggjestein i arkitekturen til EU). Poenget er at dette handlar om meir enn teknisk løysing – det handlar like mykje om styrings- og forvaltningsregime.
 
 Den grunnleggjande arkitekturen er den såkalla firehjørnemodellen. Mobiltelefoni er ein god analogi. Alle som har ein mobiltelefon (hjørne 1 og 4), må knyte seg til ein mobiloperatør (hjørne 2 og 3) for å kunne kommunisere med andre. Kvar brukar kan velje eit abonnement som passar eigne behov, både når det gjeld kostnad og funksjonalitet. Samstundes er det nok å kjenne mobilnummeret til den ein vil kontakte, uansett kva operatør mottakaren brukar. I denne analogien er OpenPeppol organet som fastset krava og reglane mobiloperatørane må følgje: teknisk interoperabilitet (AS4), registrering av kven som har ansvaret for kva brukar (SML/SMP), og økonomiske køyrereglar (fri roaming).
+
+Peppol er difor meir enn teknologi. Det er eit rammeverk av avtalar, krav og spesifikasjonar (Peppol Interoperability Framework) med fleire roller:
+
+* **OpenPeppol** er ein internasjonal medlemsorganisasjon som eig rammeverket og fastset dei felles reglane for heile nettverket.
+* **Peppol-myndigheita** i kvart land følgjer opp tenesteleverandørane og kan stille nasjonale krav. I Noreg er det DFØ.
+* **Tenesteleverandørane** (aksesspunkta, hjørne 2 og 3) har avtale med Peppol-myndigheita og med kundane sine.
+* **Digdir** utviklar og forvaltar spesifikasjonane for meldingsutveksling i offentleg sektor over Peppol (Peppol eGovernment).
+
+Det er denne ansvarsdelinga som gjer at verksemdene berre treng éin tenesteleverandør for å nå alle, og at nye fagområde kan byggje på det som finst (5.5).
 
 eDelivery dør til dør gir altså:
 
@@ -451,6 +463,8 @@ Overgangen til Peppol eGovernment er både ei teknisk migrering og ein del av ei
 
 **Spor 2 – digital transformasjon: frå dokument til strukturerte data.** Arkivmeldinga er i hovudsak ein digital konvolutt rundt dokument. Målet på sikt er meldingar der innhaldet er strukturert, slik at mottakaren kan behandle det automatisk, og der store datamengder blir delte i staden for sende (1.3). Den overgangen kan ikkje vedtakast sentralt. Han må vekse fram i fellesskap mellom dei som sender og tek imot meldingar innanfor eit fagområde, fordi det er dei som veit kva informasjon som trengst. Digdir si rolle er å vere vertskap og orkestrator for desse fellesskapa (5.4): leggje til rette for at nye dokumenttypar blir utvikla og forvalta i fellesskap, tilby testverktøy, og skape insentiv der marknaden ikkje gjer det sjølv. KI gjer det billegare å byggje om fagsystema (2.1), og kan dermed senke terskelen for å ta steget.
 
+Å standardisere innhaldet krev tid og ressursar, og er ein føresetnad for effektiv samhandling. Det er her den største verdien av Peppol kan hentast ut. Når transporten, avtalane og tillitsrammeverket er felles (4.1), kan innsatsen rettast mot innhaldet. Peppol har eit etablert regime for å utvikle og forvalte dokumenttypar, som fagfellesskapa kan byggje på.
+
 Faktura er eit godt døme. Overgangen frå ein digitalisert papirblankett (PDF) til strukturert e-faktura gir meir korrekte data, gjer automatisk behandling mogleg og aukar gjenbruken av dataa, til dømes til rapportering av meirverdiavgift (sjå ViDA i vedlegg C). Same gevinst kan hentast ut for andre meldingar som i dag blir sende som dokument.
 
 **Kvifor skiljet verkar.** Fordi Peppol skil transport frå innhald, kan innhaldet utviklast utan at transporten må endrast. Ein ny, strukturert dokumenttype kan kunngjerast i SMP ved sida av arkivmeldinga. Mottakaren seier kva hen støttar, og avsendaren vel det beste formatet begge kan bruke. Overgangen kan dermed skje éin dokumenttype og éin mottakar om gongen, på same måte som for krypterte prosessar (4.4). Når eit nytt format er godt nok utbreidd, kan arkivmeldinga fasast ut for det aktuelle området.
@@ -589,3 +603,35 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 
 ## Vedlegg D — Bruk av KI
 Sjå [vedlegg-d-bruk-av-ki.md](vedlegg-d-bruk-av-ki.md).
+
+## Vedlegg E — Kva betyr dette for verksemda?
+
+### E.1 Spørsmål å ta stilling til
+
+Overgangen til Peppol eGovernment krev at kvar verksemd tek stilling til nokre spørsmål. Lista er ikkje uttømmande.
+
+| Spørsmål | Kven | Sjå |
+|---|---|---|
+| Kva meldingar sender og tek vi imot i dag, og over kva kanal (DPO, DPV, DPF, DPI)? | Verksemda | 5.1 |
+| Kva tenesteleverandør (aksesspunkt) skal vi bruke? Har vi alt ein, til dømes for e-faktura? | Verksemda | 4.1 |
+| Kva lag treng kvar av tenestene våre: er det nok med lag 1, eller trengst bevis (lag 2) eller ende-til-ende (lag 3)? | Verksemda | Del 4 |
+| Kvar skal ende-til-ende slutte hos oss: i fagsystemet, hos tenesteleverandøren eller på ei plattform? | Verksemda | 4.3, 4.4 |
+| Vil vi ta imot gjennom ei plattform (Altinn, KS, NHN), og er det eit aktivt val? | Verksemda | 4.4 |
+| Krev nokre av tenestene våre løyve for å sende (Maskinporten-scope)? | Tenesteeigaren | 4.1 |
+| Sender vi store meldingar, og kan nokre av dei bli referansar? | Verksemda | 1.3 |
+| Korleis blir meldingar, kvitteringar og bevis arkiverte? | Verksemda | 1.3, 4.2 |
+| Kva krav stiller vi etter eForvaltningsforskrifta § 4, og dekkjer laga dei? | Verksemda | Del 4 |
+| Når må vi vere over frå integrasjonspunktet, og kven tek over det det gjer for oss i dag? | Verksemda | 5.4, 5.5 |
+| Er det område der vi bør gå frå dokument til strukturerte data saman med andre? | Fagfellesskapet | 5.5 |
+| Støttar fagsystemet referanse-API-et, dokumentpakka og krypteringa etter spesifikasjonen? | Fagsystemleverandøren | 4.3, vedlegg B |
+| Kan krypteringa bytast utan å byggje om systemet (kryptoagilitet)? | Fagsystemleverandøren | 4.3 |
+| Kva krav i avtaleverket må vi oppfylle (1 GB, Maskinporten, referanse-API, ERDS-bevis på sikt)? | Tenesteleverandøren | 4.1, 4.2, 1.3 |
+
+### E.2 Vidare lesing
+
+- OpenPeppol: [Peppol Interoperability Framework](https://peppol.org/learn-more/peppol-interoperability-framework/) – firehjørnemodellen, rollene og avtaleverket.
+- OpenPeppol: [eInvoicing: Discovering Peppol](https://peppol.org/wp-content/uploads/2024/06/eInvoicing-Discovering-Peppol-May-2024.pdf) (2024) – kort innføring i Peppol med e-faktura som døme.
+- Digdir: [arbeidsutkastet *eFormidling til Peppol*](https://felleslosninger.github.io/efm-peppol-egovernment-draft/) – løysingsarkitekturen og ADR-ane.
+- Digdir: [dokumentasjonen av eFormidling](https://docs.digdir.no/docs/eFormidling/) – dagens løysing og integrasjonspunktet.
+- Lovdata: [eForvaltningsforskrifta](https://lovdata.no/dokument/SF/forskrift/2004-06-25-988) – mellom anna § 4 om tryggleikstenester og § 9 om reservasjon.
+- EU: [forordning (EU) nr. 910/2014 (eIDAS)](https://eur-lex.europa.eu/eli/reg/2014/910/oj) – art. 43 om rettsverknad av elektronisk rekommandert levering.
