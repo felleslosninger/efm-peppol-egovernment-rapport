@@ -87,6 +87,12 @@ Tilrådinga er å innføre ei tilrådd øvre grense for meldingar på til dømes
 
 Digdir har valt å ikkje støtte eksterne vedlegg i overgangen til Peppol (ADR 0037), fordi eFormidling ikkje har det i dag og overgangen ikkje skal vente på nye spesifikasjonar (ADR 0036). Store meldingar blir i staden handterte innanfor Peppol, opptil 1 GB (ADR 0019). Det er eit forsvarleg val for overgangen. Referansemønsteret er likevel retninga på sikt, og ADR 0037 held døra open for det.
 
+**Kva gjeld i dag, og kva gjeld i Peppol?** I dag varierer grensa med kanalen: 1 GB i eFormidling når både avsendar og mottakar brukar eFormidling 2 (elles 75 MB), 1 GB i KS SvarUt og SvarInn, 250 MB i Altinn Digital Post og 50 MB i Digital post til innbyggjarar (Digdir, dokumentasjonen av eFormidling, «Egenskaper»). Integrasjonspunktet har ein eigen fleirstegsstrategi for meldingar over 5 MB.
+
+I Peppol eGovernment blir kravet om 1 GB stilt til tenesteleverandørane gjennom avtaleverket (ADR 0019). Kravet gjeld altså transporten mellom hjørne 2 og 3. Kor store meldingar som faktisk kjem fram frå avsendar til mottakar, avheng i tillegg av fagsystemet, av API-et mellom verksemda og tenesteleverandøren, og av plattforma som tek imot. Ei grense er berre så høg som det svakaste leddet. Ho må difor gjelde for heile økosystemet, ikkje berre for utvalde delar av det, og spesifikasjonane bør seie kva kvart ledd må tole.
+
+Nokre samhandlingar sender jamt store dokumentmengder, til dømes saksdokument frå Nav til Trygderetten. Før overgangen bør Digdir kartleggje kven som sender store meldingar i dag, og kor ofte. Då kan dei halde fram utan store tilpassingar i overgangen, og oppfølginga av den tilrådde grensa kan rettast mot dei det gjeld. På sikt er referansemønsteret (over) løysinga for desse samhandlingane.
+
 ### 1.4 Konsekvensar for arkitekturen
 
 Meldingsutveksling skjer i eit mange-til-mange-økosystem der deltakarane har ulike digitale kapabilitetar og ulik modenheit. Når ein skal lage ei fellesløysing for meldingsutveksling, handlar utfordringa like mykje om å stille krav til (eller løfte) den enkelte deltakaren opp på eit nivå der både dei minst og dei mest avanserte verksemdene kan vere med i same økosystemet, som om å finne ut kva teknisk løysing som skal brukast. Det er på dette grunnlaget vi har landa på definisjonen av meldingsutveksling, og vi har identifisert følgjande sentrale element som den valde løysinga må støtte:
