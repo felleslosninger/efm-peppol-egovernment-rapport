@@ -196,6 +196,19 @@ Kvar ADR blir vurdert mot prinsippa i vedlegg B.
 
 Diskusjonen om meldingsutveksling er samansett. For å gjere han enklare og meir strukturert legg denne rapporten ein modell med tre lag til grunn. Tenk gjerne på han som ei trapp der eigenskapane og kapabilitetane blir strammare for kvart trinn. Laga utelukkar ikkje kvarandre: alle tre vil truleg eksistere side om side over tid.
 
+**Kva kvart lag tilfører.** Alle tre laga er sikre. Skilnaden ligg i kva for tryggleik som er standardisert, og mellom kven. Kvart lag byggjer på laget under og legg til nye eigenskapar. Tabellen brukar dei fire tryggleiksomgrepa i eForvaltningsforskrifta § 4: autentisering, integritet, konfidensialitet og ikkje-benekting.
+
+| | Lag 1 – eDelivery | Lag 2 – ERDS | Lag 3 – ende-til-ende |
+|---|---|---|---|
+| **Mellom kven** | Tenesteleverandørane (hjørne 2 og 3) | Heile vegen frå avsendar til mottakar, gjennom tenesteleverandørane | Avsendar og mottakar (hjørne 1 og 4) direkte |
+| **Autentisering** | Tenesteleverandørane provar kven dei er med Peppol-sertifikat. Avsendar og mottakar er identifiserte med deltakar-ID | I tillegg: avsendar og mottakar er identifiserte i bevisa | I tillegg: avsendaren signerer innhaldet, og mottakaren kontrollerer signaturen |
+| **Integritet** | Signert transport mellom hjørne 2 og 3 (AS4) | I tillegg: bevisa dokumenterer kva som vart sendt | I tillegg: innhaldet er signert frå hjørne 1 til hjørne 4 |
+| **Konfidensialitet** | Kryptert transport mellom hjørne 2 og 3. Tenesteleverandørane kan sjå innhaldet | Som lag 1 | I tillegg: berre mottakaren kan lese innhaldet |
+| **Ikkje-benekting** | Signerte transportkvitteringar mellom hjørne 2 og 3 (AS4) | I tillegg: standardiserte bevis for sending og mottak (ETSI, eIDAS art. 43) | Som lag 2, i tillegg til signaturen på innhaldet |
+| **Kva verksemda sjølv må ivareta** | Sikker kopling til eigen tenesteleverandør, og avtale med han | I tillegg: ta vare på og bruke bevisa | I tillegg: nøklar, kryptering og signering i eigne system |
+
+**Eitt felles svar på § 4 i staden for eitt per organ.** Etter eForvaltningsforskrifta § 4 kan kvart forvaltningsorgan stille krav til tryggleikstenester for henvendingar til organet, og organet skal då gjere tilgjengeleg løysingar som oppfyller krava, eller vise til kva for løysingar som kan brukast. I eit felles eDelivery-domene blir mykje av dette standardisert: krava til tenesteleverandørane, ansvarsdelinga mellom dei og kva for tryggleik kvart lag gir, står i Peppol-avtaleverket og i domenekrava til Digdir. Etterlevinga av § 4 blir då eit spørsmål for heile økosystemet, ikkje for kvart organ for seg. Den som er kopla til infrastrukturen, kan i prinsippet ta kontakt med kva offentleg verksemd som helst på ein kjend og sikker måte, utan å setje seg inn i krava til kvar enkelt verksemd. Kvitteringa frå mottakaren (ADR 0022) kan på same måte oppfylle kravet i § 6 om å stadfeste at ei henvending er motteken. Verksemda må framleis avgjere kva for lag ei teneste krev, og ivareta sin del av tryggleiken (siste rad i tabellen). Utviklinga i Europa går same veg: med digitale lommebøker blir tillitstenester allemannseige (2.2), og EBW-forslaget krev at offentlege organ kan ta imot gjennom ein sikker kommunikasjonskanal.
+
 ### 4.1 Lag 1 — eDelivery: dør til dør
 
 Grunnmuren i meldingsutveksling er «klassisk» eDelivery: ein postmann som tek imot ein ferdig adressert konvolutt og sørgjer for at han kjem fram til mottakaren han er adressert til. Det gir ein felles infrastruktur for mange-til-mange-kommunikasjon, der avsendar og mottakar ikkje treng å kjenne kvarandre på førehand for å kommunisere digitalt. For å gjere analysen enkel legg vi Peppol-nettverket til grunn (eDelivery er òg ein standard byggjestein i arkitekturen til EU). Poenget er at dette handlar om meir enn teknisk løysing – det handlar like mykje om styrings- og forvaltningsregime.
@@ -253,6 +266,8 @@ Lag 2 i den føreslegne trelagsmodellen er tenkt å gi:
 - Peppol har i dag transportkvitteringar (AS4) og Peppol MLS (Message Level Status), men ikkje ERDS-bevis. Det er likevel mogleg å stille krav til tenesteleverandørane gjennom avtaleverket, slik at gapet blir dekt.
 - Digdir-utkastet gjer transportstatusane til ansvaret til aksesspunktet, og lèt aksesspunkt og kunde avtale om aksesspunktet skal tilby ERDS-bevis (ADR 0023). Kvitteringar frå mottakaren blir eigne Peppol-meldingar (ADR 0022). Det er ei rett ansvarsdeling: transporten er ansvaret til postmannen, kvitteringa frå mottakaren viser at stafettpinnen er teken over. Å krevje ERDS-bevis gjennom avtaleverket er eit seinare steg (5.6), ikkje eit avvik frå ADR 0023.
 
+**Kva ERDS tilfører utover eDelivery.** eDelivery har alt mekanismar for ikkje-benekting: tenesteleverandørane signerer meldingane og kvitteringane seg imellom (AS4). Men kvitteringane dokumenterer berre transporten mellom hjørne 2 og 3, og dei blir verande hos tenesteleverandørane. ERDS styrkjer det juridiske grunnlaget i den same infrastrukturen. Bevisa dekkjer heile vegen frå avsendaren leverer meldinga til mottakaren har fått ho, dei følgjer ein felles europeisk standard (ETSI), og dei er tilgjengelege for avsendaren og mottakaren. Med ikkje-kvalifisert ERDS er dette ei styrking av den tekniske dokumentasjonen, ikkje kvalifisert bevisverdi (sjå over). Nasjonalt kan mykje av det same sikrast gjennom avtaleverket og norsk rett. Den største meirverdien kjem difor over landegrensene, der eit felles bevisformat og felles reglar i eIDAS gjer at bevisa kan brukast utan nasjonale særavtalar (2.3). Kva for meldingar som treng bevis, står under.
+
 **Treng ein krav i forskrift?** Det er drøfta å ta inn krav om ERDS i eForvaltningsforskrifta. Før det bør ein avklare kva eIDAS alt gir:
 
 - eIDAS (2014) gjeld som norsk lov gjennom lov om elektroniske tillitstenester (2018). Rettsverknaden av ERDS-bevis (art. 43) og krava til tilbydarane følgjer difor alt av eIDAS, og treng ikkje gjentakast i ei forskrift.
@@ -273,9 +288,13 @@ Teknisk blir dette løyst med kryptering. Litt forenkla deler mottakaren ein off
 Erfaringa viser at dette laget gir to konkrete utfordringar:
 
 * Utvikling, drift og forvaltning av komponenten som krypterer og dekrypterer, er teknisk komplisert og krevjande.
-* Feilsøking på meldingar som ikkje kjem fram, er komplisert og involverer fleire partar.
+* Feilsøking er komplisert og involverer fleire partar. Feilen blir ofte opplevd som at meldinga «ikkje kjem fram», men årsaka kan like gjerne vere at meldinga er for stor, at innhaldet ikkje er gyldig, eller at mottakaren ikkje kan dekryptere ho.
 
 Utfordringane kjem av det enkle faktum at kryptering og dekryptering må skje heilt ute hos sluttbrukarane av løysinga om sikringa skal vere ekte ende-til-ende. Det er ein evig balansegang i kva «sikker» eigentleg betyr – tryggleik er meir enn konfidensialitet. Løysinga må vere robust nok til at partane stolar på henne.
+
+Feilsøking av sjølve transporten er uavhengig av kryptering. Men når innhaldet er kryptert, kan ingen mellomledd sjå eller kontrollere det. Feil i innhaldet blir då først oppdaga hos mottakaren, og må meldast tilbake til avsendaren, til dømes gjennom kvitteringar frå mottakaren (ADR 0022). Det er same mønster som i overgangen til strukturerte data (5.5): meir av ansvaret blir skuva ut til nodane i nettverket, og det stiller krav til kompetanse hos avsendar og mottakar.
+
+Lag 3 handlar heller ikkje berre om konfidensialitet. Når avsendaren signerer innhaldet og mottakaren kontrollerer signaturen, gir laget òg integritet og autentisitet frå ende til ende. Mottakaren kan sjølv kontrollere kven innhaldet kjem frå, og at det ikkje er endra undervegs, utan å måtte stole på mellomledda. Digdir-utkastet legg opp til dette med eit signert meldingshovud og ei signert dokumentpakke som mottakaren kontrollerer etter dekryptering (ADR 0005, 0027).
 
 Oppsummert:
 
