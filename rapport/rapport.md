@@ -37,6 +37,8 @@ Analogien gir oss tre kjenneteikn for meldingsutveksling:
 2. **Overleveringa har eit tidspunkt og kan provast.** Spørsmålet «når tok du over?» har juridisk tyding (fristar, vedtak, forkynning).
 3. **Mottakaren vel sjølv korleis neste steg blir utført.** Avsendaren skal ikkje trenge å vite korleis mottakaren er organisert internt, berre at mottakaren kan ta imot denne typen ansvar (*kapabilitet*).
 
+**Når same løpar spring begge etappane.** Ikkje all meldingsutveksling overleverer ansvaret for neste steg. Ofte blir ei melding send for å oppfylle ei informasjonsplikt, til dømes ein gjenpart til den det er teke kredittsjekk på, eller informasjon til den registrerte når opplysningar om hen er henta inn frå andre (personvernforordninga art. 14). Her held avsendaren fram med sin eigen prosess. Men ofte kan hen ikkje gå vidare før hen kan dokumentere at informasjonen er send, og gjerne at han er komen fram. Det er same løpar som spring begge etappane, men vekslinga må likevel ha funne stad, og ho må kunne provast. Kjenneteikn 2 gjeld difor fullt ut, og behovet for bevis for overlevering (lag 2) er like stort.
+
 ### 1.2 Skiljet mot datadeling og informasjonsforvaltning
 
 I røynda er biletet litt meir samansett. Difor er det nyttig å trekkje skiljelinjer mellom meldingsutveksling slik ho er definert her, og datadeling og informasjons- eller dokumentforvaltning. Som innleiinga peikar på, er det freistande å leggje ved all dokumentasjon ein trur mottakaren kan trenge. Innanfor forvaltninga er dette ein arv frå forvaltningslova og arkivlova. Litt forenkla seier forvaltningslova at sakshandsamaren skal hente inn nok informasjon til å setje seg objektivt og sjølvstendig inn i saka før vedtak blir gjort. Arkivlova seier, òg litt forenkla, at dei delane av dokumentasjonen som var avgjerande for utfallet av saka, skal takast vare på. I den analoge tida løyste ein dette med eit vedtaksbrev der relevant grunnlag anten vart vist til (ofte lovverk) eller lagt ved saka.
@@ -75,11 +77,13 @@ Når meldingsutveksling er overlevering av ansvar, følgjer det dermed eit tilr�
 - **Dei fleste meldingar er små.** 94 % av DPO-meldingane er under 100 kB, og 89–94 % av DPV-meldingane er under 1 MB (Altinn 3, feb.–sep. 2026). Infrastrukturen bør dimensjonerast for det vanlege, ikkje for unntaket.
 - **Store filer er i praksis datadeling.** Røntgenbilete, kartdata, byggjesaksteikningar og videoopptak er data som blir gjort tilgjengelege — ikkje sjølve overleveringa. Mulighetsstudien opnar alt for dette: ei melding kan bestå av «kun metadata som refererer til dokument(er) lagret et annet sted».
 - **Det er mogleg å sende store filer** — Digdir sin test med strøymande Oxalis-NG klarte opptil 1 GB — men det flyttar kostnad og risiko (diskplass, tidsavbrot, krav til alle aksesspunkt) inn i eit nettverk som er laga for mange små overleveringar. Det grunnleggjande poenget er uansett at det må setjast ei grense, og testinga viser at ho av operasjonelle omsyn ikkje bør vere for høg.
-- **Referansen må vere like trygg som meldinga.** Det krev:
+- **Referansen må vere like trygg som meldinga, og det er avsendaren sitt ansvar.** Den som vel å sende ein referanse i staden for innhaldet, tek på seg å handtere den kompleksiteten sjølv (P3). Avsendaren må sørgje for:
   - tilgangsstyring: berre mottakaren (eller den hen delegerer til) kan hente,
   - integritet: ein hash av fila ligg i den signerte meldinga,
-  - levetid og arkiv: kor lenge fila er tilgjengeleg, og kven som har arkivansvaret (originalen blir hos avsendaren, jf. arkivlova),
+  - levetid og arkiv: kor lenge fila er tilgjengeleg, og at mottakaren kan hente og arkivere det hen treng for sitt eige arkivansvar (originalen blir hos avsendaren, jf. arkivlova),
   - lagring i tråd med lag 3 dersom innhaldet er sensitivt (t.d. kryptert til mottakaren).
+
+  Kva avsendaren lovar, bør stå i spesifikasjonen av tenesta, slik at mottakaren veit kva hen kan rekne med.
 
 Mønsteret gjer at stafettpinnen kan gå raskt og sikkert, medan tunge data går den vegen som passar for dei.
 
