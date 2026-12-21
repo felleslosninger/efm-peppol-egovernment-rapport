@@ -100,6 +100,8 @@ Meldingsutveksling skjer i eit mange-til-mange-økosystem der deltakarane har ul
 ## Del 2 — Trendar som endrar føresetnadene
 Produktgruppestrategien (vedteken 7.12.2023) og mulighetsstudien (januar–juli 2025) peikar begge på EU-initiativ, digitale lommebøker og nye utvekslingsmønster, men tek ikkje stilling til korleis dei påverkar arkitekturen. Studien seier sjølv: «Vi vet i dag for eksempel ikke hvordan innføringen av eIDAS 2.0 forordningen og Digital Lommebok vil kunne påvirke behov og muligheter». Denne rapporten tek difor opp tre trendar som vi no veit meir om, og vurderer korleis dei påverkar meldingsutveksling.
 
+Del 2 grunngir kvifor rapporten blir skriven no. Trendane endrar føresetnadene for vala som blir tekne i overgangen, sjølv om ingen veit nøyaktig korleis. Poenget er ikkje å spå, men å velje ein arkitektur som toler fleire utfall. Difor skil vi mellom det som er i bruk i dag, og moglege framtidige behov. Trendane kjem att i prinsippa (del 3): når kvar part handterer sin eigen kompleksitet, blir koplinga laus (P2, P3), og når ein held dører opne (P4), kan nye løysingar takast i bruk utan omkamp.
+
 ### 2.1 Kunstig intelligens og språkmodellar
 > [!note] Scenario, ikkje prognose
 > Del 2.1 skildrar moglege effektar. Dei er tekne med fordi dei påverkar kva arkitektur som er robust, ikkje fordi dei er sikre.
@@ -125,6 +127,12 @@ Det må presiserast at bruk av slik teknologi ikkje fritek partane som kommunise
 
 * Ein kan leggje meir vekt på å leggje til rette for nye og moderne løysingar, og mindre på utfordringane med eldre fagsystem. God dokumentasjon av integrasjon og bruk gjer det lettare å lage lokale adapterar eller utvikle nye fagløysingar.
 * Ein treng ein strategi for bruk og handtering av KI-agentar.
+
+| Effekt | I dag | Mogleg framtid | Prinsipp |
+|---|---|---|---|
+| 1 Fagsystem kan lagast på ein ny måte | Leverandørane implementerer etter spesifikasjonen med støtte frå KI (ADR 0025) | Fleire og meir skreddarsydde fagsystem | P2, P5: stabile og opne grensesnitt |
+| 2 Agentar kan forhandle | Protokollar som MCP finst, men er ikkje i bruk i meldingsutveksling | Agentar finn rett mottakar undervegs (4.4) | P3, P4 |
+| 3 Agentar kan utføre | Tidleg fase | Store meldingsmengder frå agentar; krav til kontroll og sporbarheit | P1, P6: tilgangsstyring og eksplisitt tillit |
 
 ### 2.2 Tillitstenester blir allemannseige
 eIDAS 2 (forordning (EU) 2024/1183) og forslaget om European Business Wallet (COM(2025) 838) gjer tre ting tilgjengelege for alle på ein ny måte:

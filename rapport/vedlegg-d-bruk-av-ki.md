@@ -110,6 +110,7 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Agentdømet i 4.4 nyansert; andre bruksområde: finne rett mottakar ut frå teksten i brevet, og finne høyringsinstansar og aktørar i randsona | Erlend Klakegg Bergheim (intern QA i Emning) | RK: nyansering av casen utan å drøfte regelmotor; KI: omformulering | 4.4 |
 | Migreringsstrategi i to spor: dagens arkivmelding først, transformasjon til strukturerte data gjennom fagfellesskap; faktura som døme | RK | KI: struktur, kopling til prinsippa og ADR-ane, formulering og nye rader i vegkartet | 5.5, 5.6 |
 | Når hjørne 3 og 4 er éin og same: plattformer som påtvinga standardmottak; skyve kompleksiteten til plattforma i staden for å skjule han i SR-light | RK | KI: formulering, kopling til ADR 0002, 0004 og 0029 | 4.4, 5.4, vedlegg B |
+| Del 2 grunngir kvifor rapporten blir skriven no; skilje mellom i dag og mogleg framtid; kopling til P2–P4 | Høyring (NAV); RK | RK: formålet med kapittelet og koplinga til prinsippa; KI: tabell og formulering | Del 2, 2.1 |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -133,3 +134,4 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 05.12.2026 | v0.9 | Agentdømet i 4.4 nyansert etter innspel frå Erlend Klakegg Bergheim; ny rad i D.2. Intern merknad om kjelde fjerna. |
 | 05.12.2026 | v0.9 | Ny 5.5 Migreringsstrategi (vegkartet er no 5.6); ny rad i D.2. |
 | 05.12.2026 | v0.9 | Ny underbolk i 4.4 om plattformer der hjørne 3 og 4 er slått saman; ny rad i vedlegg B og D.2. |
+| 21.12.2026 | v0.9 | Høyringsinnspel om KI og framtidsperspektiv (Del 2, 2.1). |
