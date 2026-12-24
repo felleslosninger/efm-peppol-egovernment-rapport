@@ -277,6 +277,21 @@ Erfaringa viser at dette laget gir to konkrete utfordringar:
 
 Utfordringane kjem av det enkle faktum at kryptering og dekryptering må skje heilt ute hos sluttbrukarane av løysinga om sikringa skal vere ekte ende-til-ende. Det er ein evig balansegang i kva «sikker» eigentleg betyr – tryggleik er meir enn konfidensialitet. Løysinga må vere robust nok til at partane stolar på henne.
 
+**Kven ber komponenten som krypterer?** I dag gjer integrasjonspunktet dette for begge partar, og mange små og mellomstore verksemder har lent seg på det. Digdir-utkastet legg opp til at integrasjonspunktet blir ei bru i overgangen, med ein sluttdato (ADR 0030, 0034), og at leverandørane implementerer kryptering og dokumentpakke etter spesifikasjonen i staden for å bruke eit felles bibliotek frå Digdir (ADR 0025). Det gjeld samansetjinga av meldinga, ikkje sjølve algoritmane: der bør leverandørane bruke etablerte kryptobibliotek, slik NSM tilrår. Det blir få slike implementasjonar, og dei blir laga av fagsystem- og plattformleverandørane, ikkje av kvar enkelt verksemd. For dei fleste verksemder kjem kapabiliteten med fagsystemet eller plattforma dei brukar. Digdir kan gjere dette enklare med presise spesifikasjonar, testverktøy og validator (vedlegg B), og ved å vere tydeleg på kor lenge integrasjonspunktet skal leve, og kven som forvaltar det fram til då.
+
+**Kryptoagilitet.** Kryptografien må kunne bytast ut, og det kan hende raskare enn ein har rekna med. To utviklingar peikar same veg:
+
+- **Kvantedatamaskiner.** Ei stor nok kvantedatamaskin vil kunne bryte dagens offentlege nøkkelkryptografi. Meldingar som blir kopierte i dag, kan dekrypterast seinare («lagre no, dekryptere seinare»).
+- **KI.** I desember 2026 stadfesta OpenAI og Anthropic at modellane deira har funne svakheiter i noko av kryptografien som er i bruk på internett ([felles fråsegn, 5.12.2026](https://openai.com/index/joint-statement-recent-advances-cryptography/)). Det er ikkje offentleg kva algoritmar det gjeld.
+
+Det er mykje støy om dette, så det er viktig å skilje mellom det vi veit, og det vi ikkje veit. NSM vurderer at det «ikke er umiddelbar trussel mot de kryptografiske algoritmene som er i alminnelig bruk», men at tida ein har til å byte til kvantesikker kryptografi, er «vesentlig kortere enn tidligere antatt» ([NSM, 3.12.2026](https://nsm.no/aktuelt/nsm-anbefaler-en-rask-overgang-til-kvantesikker-kryptografi)). Det [nasjonale vegkartet](https://nsm.no/regelverk-og-hjelp/rad-og-anbefalinger/overgang-til-kvantesikker-kryptografi-nasjonalt-veikart) set fristar: strategi før 1. januar 2028, høgrisikosystem før 2031 og resten før 2035. Ingenting er altså kjent brote, men tidslinja er flytta.
+
+For Digdir-utkastet har dette tre konsekvensar:
+
+1. **Krypteringa er på rett veg.** Utkastet innfører kvantesikker nøkkelinnkapsling med ML-KEM (ADR 0016). Det står att å avgjere om ML-KEM skal brukast åleine eller i hybrid med ein klassisk algoritme. Rapporten tilrår hybrid, slik [NSM](https://nsm.no/regelverk-og-hjelp/veiledere-og-handboker/kryptografiske-anbefalinger-en-veileder-fra-nsm) gjer. Då held krypteringa så lenge éin av algoritmane held.
+2. **Signaturane bør vurderast på nytt.** ADR 0024 utset kvantesikre signaturar fordi det er «ingen fare før kvantedatamaskina finst». Den føresetnaden er svekt når KI kan finne svakheiter i dagens algoritmar utan ei kvantedatamaskin. Det treng ikkje bety at signaturane må bytast no, men avgjerda bør få ein plan og ein frist i tråd med vegkartet frå NSM.
+3. **Evna til å byte er viktigare enn valet av algoritme.** Kva som er trygt, kan endre seg i levetida til løysinga. Spesifikasjonen må difor vere versjonert og testbar, og det må vere avklart kven som avgjer eit byte, og kor raskt alle må følgje etter. Når mange uavhengige implementasjonar følgjer same spesifikasjon, må alle oppdaterast. Formatet er førebudd på dette, sidan algoritmen står i sjølve meldinga (ADR 0016). Det er P4 (hald dører opne) i praksis.
+
 Oppsummert:
 
 - **Prisen for ekte ende-til-ende** er at kapabiliteten må finnast hos både avsendar og mottakar – ikkje berre nøklar, men òg innhald og pakking. Aksesspunktet blir rein transport.
@@ -511,7 +526,7 @@ Tabellen samlar tilrådingane for kvar ADR i Digdir-utkastet, med dei prinsippa 
 | Scope | 0018 | For snever vurdering: berre scope per leveringsveg er vurdert. Vurder scope per teneste eller dokumenttype, krav kunngjort per endepunkt, og attestasjonar i lommebøker på sikt (sjå 4.1 og 2.2) | P1, P2, P4 |
 | Plattformer som mottak | 0002/0004/0029 | Gjer valet av plattform synleg i SMP i staden for ein sentral regel for reserve. La plattforma handtere finkorna adressering ut frå meldinga. SR som overgangsverktøy (sjå 4.4) | P2, P3, P6 |
 | Referanse-API | 0013 | Støtt: éin spesifikasjon frå Digdir, tilbydd av aksesspunkta, gjer det lett å byte leverandør. Vurder framleis om eksisterande API kan flyttast til hj.2 | P2, P5 |
-| PQC | 0016/0024 | Rett for lag 3; lag 1–2 til Peppol; kvantesikre signaturar seinare | P1 |
+| PQC | 0016/0024 | 0016: rett for lag 3; bruk ML-KEM i hybrid med ein klassisk algoritme. 0024: vurder på nytt – føresetnaden «ingen fare før kvantedatamaskina finst» er svekt av KI-utviklinga; set plan og frist etter vegkartet frå NSM. Lag 1–2 til Peppol (4.3) | P1, P4 |
 | Kvitteringar og status | 0022/0023 | Støtt ansvarsdelinga. Lag 2: krev ERDS-bevis gjennom avtaleverket på sikt (4.2, 5.6) | P1, P3 |
 | Implementering | 0025 | Støtt spesifikasjon framfor bibliotek (2.1). Spesifikasjonane må vere presise nok til at uavhengige implementasjonar verkar saman; tilby testverktøy eller validator | P2, P5 |
 | Kryptering | 0026 | Støtt for overgangen. Vurder i tillegg ei standardisert utviding av prosess-ID-en for krypterte variantar (alternativ E): éin regel, inga ny SMP-funksjon, gradvis oppgradering per prosess og mottakar, og mottakarar kan velje å berre støtte den krypterte varianten. Hald døra open for ein eigen kapabilitet for ende-til-ende i SMP på sikt (4.3, 4.4) | P1, P2, P4 |

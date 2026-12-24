@@ -110,6 +110,8 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | Agentdømet i 4.4 nyansert; andre bruksområde: finne rett mottakar ut frå teksten i brevet, og finne høyringsinstansar og aktørar i randsona | Erlend Klakegg Bergheim (intern QA i Emning) | RK: nyansering av casen utan å drøfte regelmotor; KI: omformulering | 4.4 |
 | Migreringsstrategi i to spor: dagens arkivmelding først, transformasjon til strukturerte data gjennom fagfellesskap; faktura som døme | RK | KI: struktur, kopling til prinsippa og ADR-ane, formulering og nye rader i vegkartet | 5.5, 5.6 |
 | Når hjørne 3 og 4 er éin og same: plattformer som påtvinga standardmottak; skyve kompleksiteten til plattforma i staden for å skjule han i SR-light | RK | KI: formulering, kopling til ADR 0002, 0004 og 0029 | 4.4, 5.4, vedlegg B |
+| Kven ber krypteringskomponenten (få implementasjonar, KI-støtta, levetid og forvaltning av integrasjonspunktet); kryptoagilitet | Høyring (NAV); RK | RK: retning (få implementasjonar, agentisk koding, levetid, kryptoagilitet); KI: kopling til ADR 0016, 0024, 0025, 0030, 0034, formulering | 4.3 |
+| KI som trugsmål mot dagens kryptografi, og kva det betyr for ADR 0016 og 0024 | RK | RK: temaet og behovet for å skilje signal frå støy; KI: kjeldesøk (NSM, OpenAI/Anthropic), konsekvensar for ADR 0016 (hybrid) og 0024 (vurder på nytt), formulering. Merk: KI-verktøyet er laga av Anthropic, som er ein av partane bak funna | 4.3, vedlegg B |
 | Rolleskilje mot OpenPeppol | RK | | Vedlegg A |
 | Kunnskapsbasen bygd om etter LLM-Wiki-mønsteret og delt med Digdir saman med rapporten | RK | Struktur og omskriving av KI | Vedlegg D, README |
 | Berre offentlege kjelder i det delte repoet; unnatekne delar av mulighetsstudien blir ikkje gjengitt | RK | | Heile |
@@ -133,3 +135,5 @@ Opphavskodar: **RK** = Rune Kjørlaug; **Digdir** = Digdir-teamet eller ein namn
 | 05.12.2026 | v0.9 | Agentdømet i 4.4 nyansert etter innspel frå Erlend Klakegg Bergheim; ny rad i D.2. Intern merknad om kjelde fjerna. |
 | 05.12.2026 | v0.9 | Ny 5.5 Migreringsstrategi (vegkartet er no 5.6); ny rad i D.2. |
 | 05.12.2026 | v0.9 | Ny underbolk i 4.4 om plattformer der hjørne 3 og 4 er slått saman; ny rad i vedlegg B og D.2. |
+| 21.12.2026 | v0.9 | Høyringsinnspel om ende-til-ende for små og mellomstore verksemder og kryptoagilitet (4.3). |
+| 24.12.2026 | v0.9 | Kryptoagilitet i 4.3 utvida med KI-utviklinga og råda frå NSM; ADR 0016/0024 i vedlegg B endra. |
